@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kaiper · Equipo CanSat · ESA CanSat 2027</title>
-<meta name="description" content="Kaiper es el equipo CanSat de la Escola Vedruna Tona: un mini-satélite del tamaño de una lata que cae 1 km midiendo si el aire que atraviesa podría sostener agua líquida.">
+<meta name="description" content="Kaiper es el equipo CanSat de la Escola Vedruna Tona: un mini-satélite del tamaño de una lata que cae unos 700 m con una IA a bordo que reconoce las capas del aire mientras cae.">
 <meta name="theme-color" content="#04060c">
 <meta property="og:title" content="Kaiper · Equipo CanSat">
 <meta property="og:description" content="Un satélite del tamaño de una lata buscando un océano invisible. ESA CanSat 2027 · Escola Vedruna Tona.">
@@ -549,14 +549,14 @@ footer a:hover{color:var(--text)}
 <div class="ticker" aria-label="Datos clave">
   <div class="ticker-track">
     <ul>
-      <li><b>Ø 66</b>mm</li><li><b>115</b><span data-i18n="tk_h">mm de alto</span></li><li><b>~1 km</b><span data-i18n="tk_drop">de caída</span></li>
-      <li><b>8–11</b><span data-i18n="tk_v">m/s · velocidad objetivo</span></li><li><b>Ø 34</b><span data-i18n="tk_para">cm de paracaídas</span></li><li><b>3</b><span data-i18n="tk_layers">capas de datos</span></li>
-      <li><b>APC220</b><span data-i18n="tk_radio">radio a tierra</span></li><li><b>4</b><span data-i18n="tk_team">personas</span></li>
+      <li><b>Ø 66</b>mm</li><li><b>115</b><span data-i18n="tk_h">mm de alto</span></li><li><b>~700 m</b><span data-i18n="tk_drop">de caída</span></li>
+      <li><b>8–11</b><span data-i18n="tk_v">m/s · velocidad objetivo</span></li><li><b>Ø 34</b><span data-i18n="tk_para">cm de paracaídas</span></li><li><b>3</b><span data-i18n="tk_layers">piezas de misión</span></li>
+      <li><b>LoRa</b><span data-i18n="tk_radio">radio a tierra</span></li><li><b>4</b><span data-i18n="tk_team">personas</span></li>
     </ul>
     <ul aria-hidden="true">
-      <li><b>Ø 66</b>mm</li><li><b>115</b><span data-i18n="tk_h">mm de alto</span></li><li><b>~1 km</b><span data-i18n="tk_drop">de caída</span></li>
-      <li><b>8–11</b><span data-i18n="tk_v">m/s · velocidad objetivo</span></li><li><b>Ø 34</b><span data-i18n="tk_para">cm de paracaídas</span></li><li><b>3</b><span data-i18n="tk_layers">capas de datos</span></li>
-      <li><b>APC220</b><span data-i18n="tk_radio">radio a tierra</span></li><li><b>4</b><span data-i18n="tk_team">personas</span></li>
+      <li><b>Ø 66</b>mm</li><li><b>115</b><span data-i18n="tk_h">mm de alto</span></li><li><b>~700 m</b><span data-i18n="tk_drop">de caída</span></li>
+      <li><b>8–11</b><span data-i18n="tk_v">m/s · velocidad objetivo</span></li><li><b>Ø 34</b><span data-i18n="tk_para">cm de paracaídas</span></li><li><b>3</b><span data-i18n="tk_layers">piezas de misión</span></li>
+      <li><b>LoRa</b><span data-i18n="tk_radio">radio a tierra</span></li><li><b>4</b><span data-i18n="tk_team">personas</span></li>
     </ul>
   </div>
 </div>
@@ -577,7 +577,7 @@ footer a:hover{color:var(--text)}
           <span class="m-label" data-i18n="mp_label">Misión primaria</span>
           <h3 class="m-title" data-i18n="mp_title"></h3>
           <p data-i18n="mp_p"></p>
-          <div class="sensors"><span class="chip">BMP180</span><span class="chip">DHT</span><span class="chip">GPS</span><span class="chip">APC220</span><span class="chip">microSD</span></div>
+          <div class="sensors"><span class="chip">BMP390</span><span class="chip">SHT45</span><span class="chip">GNSS 10 Hz</span><span class="chip">LoRa 433 MHz</span><span class="chip">microSD</span></div>
         </article>
         <p class="m-label rv" style="margin-top:6px" data-i18n="ms_label">Misión secundaria</p>
         <details class="card layer rv d1" open>
@@ -810,20 +810,20 @@ var I18N = {
  es:{
   skip:"Saltar al contenido", nav_mission:"Misión", nav_inside:"El CanSat", nav_log:"Diario", nav_team:"Equipo", nav_connect:"Contacto", nav_cta:"Patrocínanos",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
-  hero_lede:"Un satélite del tamaño de una lata que cae <b>1 km</b> buscando un <b>océano invisible</b>: mide si el aire que atraviesa podría sostener agua líquida.",
+  hero_lede:"Un satélite del tamaño de una lata que cae unos <b>700 m</b> leyendo un <b>océano invisible</b>: su IA reconoce las capas del aire mientras cae y sabe cuándo duda.",
   hero_cta1:"Descubre la misión", hero_cta2:"Ver el progreso", backers:"Con el apoyo de",
   hero_3d:"Modelo 3D de Kaiper Core con su paracaídas", drag:"↻ ARRASTRA PARA GIRAR", v_closed:"Cerrada", v_exploded:"Despiece", v_para:"Paracaídas",
   tag_para:"Paracaídas · Ø ≈ 34 cm", tag_scale:"A escala real",
-  tk_h:"mm de alto", tk_drop:"de caída", tk_v:"m/s · velocidad objetivo", tk_para:"cm de paracaídas", tk_layers:"capas de datos", tk_radio:"radio a tierra", tk_team:"personas",
-  mis_k:"01 — La misión", mis_h:"El índice Kaiper: cartografiar un <em>océano invisible</em>",
-  mis_sub:"Igual que el cinturón de Kuiper esconde océanos bajo el hielo, la atmósfera esconde el suyo. Kaiper lo atraviesa y lo mide en tres capas de datos durante el descenso.",
-  mp_label:"Misión primaria · obligatoria", mp_title:"Temperatura y presión, de 1 km al suelo",
-  mp_p:"Kaiper mide la temperatura y la presión del aire durante la caída y lo envía por radio a nuestra estación de tierra, segundo a segundo.",
-  ms_label:"Misión secundaria · el índice Kaiper",
-  l1_q:"¿Podría existir agua líquida aquí?", l1_t:"Índice de habitabilidad", l1_p:"Humedad, temperatura y radiación UV combinadas en una puntuación propia que valora cada tramo del descenso.", l1_s:"Sensores estándar y probados",
-  l2_q:"¿Es estable este entorno?", l2_t:"Mapa de turbulencia", l2_p:"Un sensor inercial (IMU) registra cómo de movido es el descenso, tramo a tramo: los mismos datos que se usan para diseñar paracaídas y sistemas de reentrada.", l2_s:"Nuestra apuesta más segura",
-  l3_q:"¿Estaría protegido de la radiación?", l3_t:"Gradiente de blindaje cósmico", l3_p:"Medimos cómo cambia la radiación de fondo con la altitud: la misma pregunta que se hacen los astrobiólogos sobre el hielo de los objetos del cinturón de Kuiper.", l3_s:"El interrogante honesto",
-  why_3:"Es lo más difícil de conseguir y calibrar a nuestro nivel. Si no entra en la versión final, la misión se sostiene con las otras dos capas.",
+  tk_h:"mm de alto", tk_drop:"de caída", tk_v:"m/s · velocidad objetivo", tk_para:"cm de paracaídas", tk_layers:"piezas de misión", tk_radio:"radio a tierra", tk_team:"personas",
+  mis_k:"01 — La misión", mis_h:"Una sonda que aprende a leer un <em>océano invisible</em>",
+  mis_sub:"La atmósfera es un océano con capas, corrientes y fronteras que no se ven. Kaiper lo atraviesa y, mientras cae, decide sola dónde cambia el aire, si sube o baja, y cuándo no está segura.",
+  mp_label:"Misión primaria · obligatoria", mp_title:"Temperatura y presión, del cohete al suelo",
+  mp_p:"Kaiper mide la temperatura y la presión del aire durante la caída y lo envía por radio a nuestra estación de tierra cada segundo. Todo queda guardado también en la microSD, pase lo que pase con la radio.",
+  ms_label:"Misión secundaria · una sonda que aprende a leer la atmósfera",
+  l1_q:"¿Qué hay en el aire que atravesamos?", l1_t:"Un instrumento que aprende", l1_p:"Una nariz con sensores rápidos aprende en vuelo cuánto tardan en reaccionar y se corrige sola. Un tubo pitot apuntando al suelo mide si el aire sube o baja: hasta donde sabemos, ningún CanSat lo ha hecho.", l1_s:"Física medible",
+  l2_q:"¿Dónde cambia el aire?", l2_t:"Una IA que decide a bordo", l2_p:"Una IA entrenada por nosotros reconoce las capas, las fronteras y las térmicas durante la caída, mira con más detalle justo allí y avisa por radio. Si no está segura, dice «no lo sé» y decide una regla física.", l2_s:"Autonomía de verdad",
+  l3_q:"¿Teníamos razón?", l3_t:"Predecir y descender", l3_p:"Antes del vuelo publicamos con fecha lo que esperamos encontrar. Después comparamos la predicción, la IA y la regla física con lo que pasó de verdad, y repetimos el vuelo decisión a decisión.", l3_s:"Ciencia que puede fallar",
+  why_3:"Así el vuelo es un experimento de verdad: si acertamos, lo demostramos; si fallamos, sabemos exactamente dónde y por qué.",
   sim_h:"Simulador de descenso", sim_note:"Paracaídas para <b>8–11 m/s</b> · simulado a 9,5 m/s",
   r_alt:"Altitud", r_time:"Tiempo", r_temp:"Temperatura", r_pres:"Presión", r_chart:"Presión registrada",
   hg_k:"02 — El CanSat", hg_h:"Todo un satélite en <em>66 × 115 mm</em>", tab_can:"Kaiper v2", tab_para:"Paracaídas", tab_evo:"Evolución",
@@ -852,20 +852,20 @@ var I18N = {
  ca:{
   skip:"Salta al contingut", nav_mission:"Missió", nav_inside:"El CanSat", nav_log:"Diari", nav_team:"Equip", nav_connect:"Contacte", nav_cta:"Patrocina'ns",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
-  hero_lede:"Un satèl·lit de la mida d'una llauna que cau <b>1 km</b> buscant un <b>oceà invisible</b>: mesura si l'aire que travessa podria sostenir aigua líquida.",
+  hero_lede:"Un satèl·lit de la mida d'una llauna que cau uns <b>700 m</b> llegint un <b>oceà invisible</b>: la seva IA reconeix les capes de l'aire mentre cau i sap quan dubta.",
   hero_cta1:"Descobreix la missió", hero_cta2:"Mira el progrés", backers:"Amb el suport de",
   hero_3d:"Model 3D de Kaiper Core amb el seu paracaigudes", drag:"↻ ARROSSEGA PER GIRAR", v_closed:"Tancada", v_exploded:"Esquema", v_para:"Paracaigudes",
   tag_para:"Paracaigudes · Ø ≈ 34 cm", tag_scale:"A escala real",
-  tk_h:"mm d'alçada", tk_drop:"de caiguda", tk_v:"m/s · velocitat objectiu", tk_para:"cm de paracaigudes", tk_layers:"capes de dades", tk_radio:"ràdio a terra", tk_team:"persones",
-  mis_k:"01 — La missió", mis_h:"L'índex Kaiper: cartografiar un <em>oceà invisible</em>",
-  mis_sub:"Igual que el cinturó de Kuiper amaga oceans sota el gel, l'atmosfera amaga el seu. Kaiper el travessa i el mesura en tres capes de dades durant el descens.",
-  mp_label:"Missió primària · obligatòria", mp_title:"Temperatura i pressió, d'1 km a terra",
-  mp_p:"Kaiper mesura la temperatura i la pressió de l'aire durant la caiguda i ho envia per ràdio a la nostra estació de terra, segon a segon.",
-  ms_label:"Missió secundària · l'índex Kaiper",
-  l1_q:"Podria existir aigua líquida aquí?", l1_t:"Índex d'habitabilitat", l1_p:"Humitat, temperatura i radiació UV combinades en una puntuació pròpia que valora cada tram del descens.", l1_s:"Sensors estàndard i provats",
-  l2_q:"És estable aquest entorn?", l2_t:"Mapa de turbulència", l2_p:"Un sensor inercial (IMU) registra com de mogut és el descens, tram a tram: les mateixes dades que es fan servir per dissenyar paracaigudes i sistemes de reentrada.", l2_s:"La nostra aposta més segura",
-  l3_q:"Estaria protegit de la radiació?", l3_t:"Gradient de blindatge còsmic", l3_p:"Mesurem com canvia la radiació de fons amb l'altitud: la mateixa pregunta que es fan els astrobiòlegs sobre el gel dels objectes del cinturó de Kuiper.", l3_s:"L'interrogant honest",
-  why_3:"És el més difícil d'aconseguir i calibrar al nostre nivell. Si no entra a la versió final, la missió s'aguanta amb les altres dues capes.",
+  tk_h:"mm d'alçada", tk_drop:"de caiguda", tk_v:"m/s · velocitat objectiu", tk_para:"cm de paracaigudes", tk_layers:"peces de missió", tk_radio:"ràdio a terra", tk_team:"persones",
+  mis_k:"01 — La missió", mis_h:"Una sonda que aprèn a llegir un <em>oceà invisible</em>",
+  mis_sub:"L'atmosfera és un oceà amb capes, corrents i fronteres que no es veuen. Kaiper el travessa i, mentre cau, decideix sola on canvia l'aire, si puja o baixa, i quan no n'està segura.",
+  mp_label:"Missió primària · obligatòria", mp_title:"Temperatura i pressió, del coet a terra",
+  mp_p:"Kaiper mesura la temperatura i la pressió de l'aire durant la caiguda i ho envia per ràdio a la nostra estació de terra cada segon. Tot queda guardat també a la microSD, passi el que passi amb la ràdio.",
+  ms_label:"Missió secundària · una sonda que aprèn a llegir l'atmosfera",
+  l1_q:"Què hi ha a l'aire que travessem?", l1_t:"Un instrument que aprèn", l1_p:"Un nas amb sensors ràpids aprèn en vol quant triguen a reaccionar i es corregeix sol. Un tub pitot apuntant a terra mesura si l'aire puja o baixa: pel que sabem, cap CanSat ho ha fet.", l1_s:"Física mesurable",
+  l2_q:"On canvia l'aire?", l2_t:"Una IA que decideix a bord", l2_p:"Una IA entrenada per nosaltres reconeix les capes, les fronteres i les tèrmiques durant la caiguda, mira amb més detall just allà i avisa per ràdio. Si no n'està segura, diu «no ho sé» i decideix una regla física.", l2_s:"Autonomia de veritat",
+  l3_q:"Teníem raó?", l3_t:"Predir i descendir", l3_p:"Abans del vol publiquem amb data el que esperem trobar. Després comparem la predicció, la IA i la regla física amb el que va passar de veritat, i repetim el vol decisió a decisió.", l3_s:"Ciència que pot fallar",
+  why_3:"Així el vol és un experiment de veritat: si encertem, ho demostrem; si fallem, sabem exactament on i per què.",
   sim_h:"Simulador de descens", sim_note:"Paracaigudes per a <b>8–11 m/s</b> · simulat a 9,5 m/s",
   r_alt:"Altitud", r_time:"Temps", r_temp:"Temperatura", r_pres:"Pressió", r_chart:"Pressió registrada",
   hg_k:"02 — El CanSat", hg_h:"Tot un satèl·lit en <em>66 × 115 mm</em>", tab_can:"Kaiper v2", tab_para:"Paracaigudes", tab_evo:"Evolució",
@@ -894,20 +894,20 @@ var I18N = {
  en:{
   skip:"Skip to content", nav_mission:"Mission", nav_inside:"The CanSat", nav_log:"Log", nav_team:"Team", nav_connect:"Contact", nav_cta:"Sponsor us",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
-  hero_lede:"A satellite the size of a soda can, falling <b>1 km</b> in search of an <b>invisible ocean</b>: it measures whether the air it crosses could support liquid water.",
+  hero_lede:"A satellite the size of a soda can, falling about <b>700 m</b> while reading an <b>invisible ocean</b>: its AI recognises the layers of the air as it falls, and knows when it is unsure.",
   hero_cta1:"Explore the mission", hero_cta2:"See our progress", backers:"Supported by",
   hero_3d:"3D model of Kaiper Core with its parachute", drag:"↻ DRAG TO ROTATE", v_closed:"Closed", v_exploded:"Exploded", v_para:"Parachute",
   tag_para:"Parachute · Ø ≈ 34 cm", tag_scale:"True to scale",
-  tk_h:"mm tall", tk_drop:"drop", tk_v:"m/s · target speed", tk_para:"cm parachute", tk_layers:"layers of data", tk_radio:"radio downlink", tk_team:"people",
-  mis_k:"01 — The mission", mis_h:"The Kaiper Index: mapping an <em>invisible ocean</em>",
-  mis_sub:"Just as the Kuiper Belt hides oceans beneath its ice, the atmosphere hides one of its own. Kaiper crosses it and measures it in three layers of data on the way down.",
-  mp_label:"Primary mission · mandatory", mp_title:"Temperature and pressure, from 1 km to the ground",
-  mp_p:"Kaiper measures air temperature and pressure as it falls and radios everything to our ground station, second by second.",
-  ms_label:"Secondary mission · the Kaiper Index",
-  l1_q:"Could liquid water exist here?", l1_t:"Habitability index", l1_p:"Humidity, temperature and UV radiation combined into a custom score that rates each stage of the descent.", l1_s:"Standard, well-tested sensors",
-  l2_q:"Is this environment stable?", l2_t:"Turbulence map", l2_p:"An inertial sensor (IMU) tracks how rough the descent is, stage by stage — the same data engineers use to design parachutes and re-entry systems.", l2_s:"Our safest bet",
-  l3_q:"Would it be shielded from radiation?", l3_t:"Cosmic radiation shielding gradient", l3_p:"We measure how background radiation changes with altitude — the same question astrobiologists ask about the ice on Kuiper Belt objects.", l3_s:"The honest question mark",
-  why_3:"It's the hardest part to source and calibrate at our level. If it doesn't make the final build, the mission still stands on the other two layers.",
+  tk_h:"mm tall", tk_drop:"drop", tk_v:"m/s · target speed", tk_para:"cm parachute", tk_layers:"mission pieces", tk_radio:"radio downlink", tk_team:"people",
+  mis_k:"01 — The mission", mis_h:"A probe that learns to read an <em>invisible ocean</em>",
+  mis_sub:"The atmosphere is an ocean of layers, currents and boundaries you cannot see. Kaiper crosses it and, as it falls, decides by itself where the air changes, whether it rises or sinks, and when it is not sure.",
+  mp_label:"Primary mission · mandatory", mp_title:"Temperature and pressure, from the rocket to the ground",
+  mp_p:"Kaiper measures air temperature and pressure as it falls and radios it to our ground station every second. Everything is also saved on the microSD, whatever happens to the radio.",
+  ms_label:"Secondary mission · a probe that learns to read the atmosphere",
+  l1_q:"What is in the air we cross?", l1_t:"An instrument that learns", l1_p:"A nose of fast sensors learns in flight how slowly they react and corrects itself. A downward-facing pitot tube measures whether the air is rising or sinking: as far as we know, no CanSat has done this.", l1_s:"Measurable physics",
+  l2_q:"Where does the air change?", l2_t:"An AI that decides on board", l2_p:"An AI we trained ourselves recognises layers, boundaries and thermals during the fall, looks more closely right there and sends an alert by radio. If it is not sure, it says “I don't know” and a physics rule decides.", l2_s:"Real autonomy",
+  l3_q:"Were we right?", l3_t:"Predict, then descend", l3_p:"Before the flight we publish, with a date, what we expect to find. Afterwards we compare the prediction, the AI and the physics rule with what really happened, and replay the flight decision by decision.", l3_s:"Science that can fail",
+  why_3:"That makes the flight a real experiment: if we are right, we prove it; if we are wrong, we know exactly where and why.",
   sim_h:"Descent simulator", sim_note:"Parachute built for <b>8–11 m/s</b> · simulated at 9.5 m/s",
   r_alt:"Altitude", r_time:"Time", r_temp:"Temperature", r_pres:"Pressure", r_chart:"Pressure log",
   hg_k:"02 — The CanSat", hg_h:"A whole satellite in <em>66 × 115 mm</em>", tab_can:"Kaiper v2", tab_para:"Parachute", tab_evo:"Evolution",
@@ -936,20 +936,20 @@ var I18N = {
  zh:{
   skip:"跳到正文", nav_mission:"任务", nav_inside:"卫星", nav_log:"日志", nav_team:"团队", nav_connect:"联系", nav_cta:"赞助我们",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
-  hero_lede:"一颗易拉罐大小的卫星，从 <b>1 公里</b> 高空落下，寻找一片<b>看不见的海洋</b>：测量它穿过的空气能否维持液态水。",
+  hero_lede:"一颗易拉罐大小的卫星，下落约 <b>700 米</b>，读取一片<b>看不见的海洋</b>：它的人工智能在下落时识别空气的分层，并且知道自己什么时候不确定。",
   hero_cta1:"了解任务", hero_cta2:"查看进展", backers:"支持我们的",
   hero_3d:"带降落伞的 Kaiper Core 3D 模型", drag:"↻ 拖动旋转", v_closed:"组装", v_exploded:"分解", v_para:"降落伞",
   tag_para:"降落伞 · 直径约 34 厘米", tag_scale:"真实比例",
-  tk_h:"毫米高", tk_drop:"下落高度", tk_v:"米/秒 · 目标速度", tk_para:"厘米降落伞", tk_layers:"层数据", tk_radio:"无线电下行", tk_team:"位成员",
-  mis_k:"01 — 任务", mis_h:"Kaiper 指数：绘制一片<em>看不见的海洋</em>",
-  mis_sub:"就像柯伊伯带在冰层下藏着海洋，大气层也藏着自己的“海洋”。Kaiper 穿过它，在下降过程中用三层数据去测量它。",
-  mp_label:"主要任务 · 必选", mp_title:"从 1 公里到地面的温度与气压",
-  mp_p:"Kaiper 在下落时测量空气的温度和气压，并通过无线电逐秒发送到我们的地面站。",
-  ms_label:"次要任务 · Kaiper 指数",
-  l1_q:"这里可能存在液态水吗？", l1_t:"宜居性指数", l1_p:"把湿度、温度和紫外线辐射结合成我们自己的评分，为下降的每一段打分。", l1_s:"成熟可靠的标准传感器",
-  l2_q:"这个环境稳定吗？", l2_t:"湍流地图", l2_p:"惯性传感器（IMU）逐段记录下降有多颠簸——这正是设计降落伞和再入系统时使用的数据。", l2_s:"我们最有把握的一项",
-  l3_q:"它能免受辐射吗？", l3_t:"宇宙辐射屏蔽梯度", l3_p:"我们测量背景辐射如何随高度变化——这也是天体生物学家对柯伊伯带天体冰层提出的问题。", l3_s:"诚实的问号",
-  why_3:"这是以我们的水平最难获得和校准的部分。即使最终版本没有它，任务依然可以依靠另外两层数据完成。",
+  tk_h:"毫米高", tk_drop:"下落高度", tk_v:"米/秒 · 目标速度", tk_para:"厘米降落伞", tk_layers:"个任务部分", tk_radio:"无线电下行", tk_team:"位成员",
+  mis_k:"01 — 任务", mis_h:"一个学会读懂<em>看不见的海洋</em>的探测器",
+  mis_sub:"大气是一片由看不见的分层、气流和边界组成的海洋。Kaiper 穿过它，在下落时自己判断空气在哪里变化、是上升还是下沉，以及什么时候它不确定。",
+  mp_label:"主要任务 · 必选", mp_title:"从火箭到地面的温度与气压",
+  mp_p:"Kaiper 在下落时测量空气的温度和气压，并每秒通过无线电发送到我们的地面站。无论无线电是否正常，所有数据也都保存在 microSD 卡里。",
+  ms_label:"次要任务 · 一个学会读懂大气的探测器",
+  l1_q:"我们穿过的空气里有什么？", l1_t:"会学习的仪器", l1_p:"装有快速传感器的“鼻子”在飞行中学习传感器的反应延迟并自动修正。一根朝下的皮托管测量空气是上升还是下沉：据我们所知，还没有 CanSat 做过。", l1_s:"可测量的物理",
+  l2_q:"空气在哪里变化？", l2_t:"在星上做决定的人工智能", l2_p:"我们自己训练的人工智能在下落中识别分层、边界和热气流，在那里观察得更仔细，并通过无线电发出提醒。如果不确定，它会说“我不知道”，交给物理规则来决定。", l2_s:"真正的自主",
+  l3_q:"我们说对了吗？", l3_t:"先预测，再下降", l3_p:"飞行前，我们注明日期公开预计会发现什么。飞行后，我们把预测、人工智能和物理规则与真实情况对比，并逐个决策重放整个飞行。", l3_s:"可能失败的科学",
+  why_3:"这让飞行成为真正的实验：如果我们对了，就能证明；如果错了，我们会确切知道错在哪里、为什么。",
   sim_h:"下降模拟器", sim_note:"降落伞设计速度 <b>8–11 米/秒</b> · 模拟速度 9.5 米/秒",
   r_alt:"高度", r_time:"时间", r_temp:"温度", r_pres:"气压", r_chart:"气压记录",
   hg_k:"02 — 卫星", hg_h:"<em>66 × 115 毫米</em>里的一整颗卫星", tab_can:"Kaiper v2", tab_para:"降落伞", tab_evo:"演变",
