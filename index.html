@@ -35,8 +35,8 @@
   --pad:clamp(16px,4vw,48px); --max:1240px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
-body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
 html[lang=zh] body{font-family:var(--body),'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif}
 img,video,canvas,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -409,7 +409,7 @@ footer a:hover{color:var(--text)}
   .hero .wrap{grid-template-columns:1fr}
   .hero h1{font-size:min(19vw,150px)}
   .stage{max-width:540px;aspect-ratio:1/1}
-  .mission,.bay{grid-template-columns:1fr}
+  .mission,.bay{grid-template-columns:minmax(0,1fr)}
   .team{grid-template-columns:repeat(2,1fr)}
   .bento{grid-template-columns:repeat(3,1fr)}
   .b-sp,.b-app{grid-column:1/-1;grid-row:auto}
@@ -430,13 +430,15 @@ footer a:hover{color:var(--text)}
   .story #storyBtn{grid-column:1/-1;justify-self:start}
   .b-app{grid-template-columns:1fr}
   .bento{gap:10px}
-  .b-soc{padding:14px;gap:10px}.b-soc .ic{width:40px;height:40px;border-radius:13px}.b-soc b{font-size:14px}.b-soc span span{display:none}
+  .b-soc{padding:14px 10px;gap:10px;min-width:0}.b-soc .ic{width:40px;height:40px;border-radius:13px}.b-soc b{font-size:clamp(10.5px,3.3vw,14px);letter-spacing:-.01em}.b-soc span span{display:none}
   .t-core,.t-shell,.t-sled,.t-para,.t-para2,.drag-hint{display:none}
   .rail{grid-auto-columns:82%}
   .ver{grid-template-columns:44px 1fr}.ver .chip{grid-column:2;justify-self:start}
   .social .handle{display:none}
   .seg button{padding:9px 13px;font-size:13px}
-  .logos a{min-width:0;flex-basis:140px}.logos .mark{height:60px}.logos img{max-height:40px}
+  .logos a{min-width:0;flex-basis:140px}
+  .gallery figure{aspect-ratio:auto;min-height:140px}.gallery img{height:auto}.gallery figure.cut{aspect-ratio:4/3}.gallery figure.cut img{height:100%}
+  .parts{grid-template-columns:minmax(0,1fr)}.logos .mark{height:60px}.logos img{max-height:40px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -551,12 +553,12 @@ footer a:hover{color:var(--text)}
     <ul>
       <li><b>Ø 66</b>mm</li><li><b>115</b><span data-i18n="tk_h">mm de alto</span></li><li><b>~1 km</b><span data-i18n="tk_drop">de caída</span></li>
       <li><b>8–11</b><span data-i18n="tk_v">m/s · velocidad objetivo</span></li><li><b>Ø 34</b><span data-i18n="tk_para">cm de paracaídas</span></li><li><b>3</b><span data-i18n="tk_layers">piezas de misión</span></li>
-      <li><b>LoRa</b><span data-i18n="tk_radio">radio a tierra</span></li><li><b>4</b><span data-i18n="tk_team">personas</span></li>
+      <li><b>APC220</b><span data-i18n="tk_radio">radio a tierra</span></li><li><b>4</b><span data-i18n="tk_team">personas</span></li>
     </ul>
     <ul aria-hidden="true">
       <li><b>Ø 66</b>mm</li><li><b>115</b><span data-i18n="tk_h">mm de alto</span></li><li><b>~1 km</b><span data-i18n="tk_drop">de caída</span></li>
       <li><b>8–11</b><span data-i18n="tk_v">m/s · velocidad objetivo</span></li><li><b>Ø 34</b><span data-i18n="tk_para">cm de paracaídas</span></li><li><b>3</b><span data-i18n="tk_layers">piezas de misión</span></li>
-      <li><b>LoRa</b><span data-i18n="tk_radio">radio a tierra</span></li><li><b>4</b><span data-i18n="tk_team">personas</span></li>
+      <li><b>APC220</b><span data-i18n="tk_radio">radio a tierra</span></li><li><b>4</b><span data-i18n="tk_team">personas</span></li>
     </ul>
   </div>
 </div>
@@ -1234,7 +1236,7 @@ function renderSponsors(){
     host.appendChild(b);
   });
   var slot = el('a', 'slot'); slot.href = 'mailto:kaiper.cansat@gmail.com?subject=Patrocinio%20Kaiper';
-  slot.innerHTML = '<span class="mark">+</span><span class="nm"><b></b><small>kaiper.cansat@gmail.com</small></span>';
+  slot.innerHTML = '<span class="mark">+</span><span class="nm"><b></b><small>kaiper.cansat<wbr>@gmail.com</small></span>';
   slot.querySelector('b').textContent = t('sp_slot'); host.appendChild(slot);
 }
 
