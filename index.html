@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kaiper · Equipo CanSat · ESA CanSat 2027</title>
-<meta name="description" content="Kaiper es el equipo CanSat de la Escola Vedruna Tona: un mini-satélite del tamaño de una lata que cae unos 700 m con una IA a bordo que reconoce las capas del aire mientras cae.">
+<meta name="description" content="Kaiper es el equipo CanSat de la Escola Vedruna Tona: un mini-satélite del tamaño de una lata que cae 1 km midiendo el ozono para encontrar la tapa de aire que atrapa la contaminación.">
 <meta name="theme-color" content="#04060c">
 <meta property="og:title" content="Kaiper · Equipo CanSat">
 <meta property="og:description" content="Un satélite del tamaño de una lata buscando un océano invisible. ESA CanSat 2027 · Escola Vedruna Tona.">
@@ -549,12 +549,12 @@ footer a:hover{color:var(--text)}
 <div class="ticker" aria-label="Datos clave">
   <div class="ticker-track">
     <ul>
-      <li><b>Ø 66</b>mm</li><li><b>115</b><span data-i18n="tk_h">mm de alto</span></li><li><b>~700 m</b><span data-i18n="tk_drop">de caída</span></li>
+      <li><b>Ø 66</b>mm</li><li><b>115</b><span data-i18n="tk_h">mm de alto</span></li><li><b>~1 km</b><span data-i18n="tk_drop">de caída</span></li>
       <li><b>8–11</b><span data-i18n="tk_v">m/s · velocidad objetivo</span></li><li><b>Ø 34</b><span data-i18n="tk_para">cm de paracaídas</span></li><li><b>3</b><span data-i18n="tk_layers">piezas de misión</span></li>
       <li><b>LoRa</b><span data-i18n="tk_radio">radio a tierra</span></li><li><b>4</b><span data-i18n="tk_team">personas</span></li>
     </ul>
     <ul aria-hidden="true">
-      <li><b>Ø 66</b>mm</li><li><b>115</b><span data-i18n="tk_h">mm de alto</span></li><li><b>~700 m</b><span data-i18n="tk_drop">de caída</span></li>
+      <li><b>Ø 66</b>mm</li><li><b>115</b><span data-i18n="tk_h">mm de alto</span></li><li><b>~1 km</b><span data-i18n="tk_drop">de caída</span></li>
       <li><b>8–11</b><span data-i18n="tk_v">m/s · velocidad objetivo</span></li><li><b>Ø 34</b><span data-i18n="tk_para">cm de paracaídas</span></li><li><b>3</b><span data-i18n="tk_layers">piezas de misión</span></li>
       <li><b>LoRa</b><span data-i18n="tk_radio">radio a tierra</span></li><li><b>4</b><span data-i18n="tk_team">personas</span></li>
     </ul>
@@ -577,7 +577,7 @@ footer a:hover{color:var(--text)}
           <span class="m-label" data-i18n="mp_label">Misión primaria</span>
           <h3 class="m-title" data-i18n="mp_title"></h3>
           <p data-i18n="mp_p"></p>
-          <div class="sensors"><span class="chip">BMP390</span><span class="chip">SHT45</span><span class="chip">GNSS 10 Hz</span><span class="chip">LoRa 433 MHz</span><span class="chip">microSD</span></div>
+          <div class="sensors"><span class="chip">BMP180</span><span class="chip">DHT22</span><span class="chip">GPS</span><span class="chip">APC220</span><span class="chip">microSD</span></div>
         </article>
         <p class="m-label rv" style="margin-top:6px" data-i18n="ms_label">Misión secundaria</p>
         <details class="card layer rv d1" open>
@@ -810,20 +810,20 @@ var I18N = {
  es:{
   skip:"Saltar al contenido", nav_mission:"Misión", nav_inside:"El CanSat", nav_log:"Diario", nav_team:"Equipo", nav_connect:"Contacto", nav_cta:"Patrocínanos",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
-  hero_lede:"Un satélite del tamaño de una lata que cae unos <b>700 m</b> leyendo un <b>océano invisible</b>: su IA reconoce las capas del aire mientras cae y sabe cuándo duda.",
+  hero_lede:"Un satélite del tamaño de una lata que cae <b>1 km</b> leyendo un <b>océano invisible</b>: el aire que respiramos, con una tapa que atrapa la contaminación. Queremos encontrarla midiendo el ozono.",
   hero_cta1:"Descubre la misión", hero_cta2:"Ver el progreso", backers:"Con el apoyo de",
   hero_3d:"Modelo 3D de Kaiper Core con su paracaídas", drag:"↻ ARRASTRA PARA GIRAR", v_closed:"Cerrada", v_exploded:"Despiece", v_para:"Paracaídas",
   tag_para:"Paracaídas · Ø ≈ 34 cm", tag_scale:"A escala real",
   tk_h:"mm de alto", tk_drop:"de caída", tk_v:"m/s · velocidad objetivo", tk_para:"cm de paracaídas", tk_layers:"piezas de misión", tk_radio:"radio a tierra", tk_team:"personas",
-  mis_k:"01 — La misión", mis_h:"Una sonda que aprende a leer un <em>océano invisible</em>",
-  mis_sub:"La atmósfera es un océano con capas, corrientes y fronteras que no se ven. Kaiper lo atraviesa y, mientras cae, decide sola dónde cambia el aire, si sube o baja, y cuándo no está segura.",
+  mis_k:"01 — La misión", mis_h:"Buscando la <em>tapa invisible</em> del aire",
+  mis_sub:"Sobre cada ciudad hay una tapa de aire, a uno o dos kilómetros de altura. Debajo, la contaminación se queda atrapada y mezclada; encima, el aire es otro. Kaiper cae a través de ella midiendo el ozono cada segundo.",
   mp_label:"Misión primaria · obligatoria", mp_title:"Temperatura y presión, del cohete al suelo",
   mp_p:"Kaiper mide la temperatura y la presión del aire durante la caída y lo envía por radio a nuestra estación de tierra cada segundo. Todo queda guardado también en la microSD, pase lo que pase con la radio.",
-  ms_label:"Misión secundaria · una sonda que aprende a leer la atmósfera",
-  l1_q:"¿Qué hay en el aire que atravesamos?", l1_t:"Un instrumento que aprende", l1_p:"Una nariz con sensores rápidos aprende en vuelo cuánto tardan en reaccionar y se corrige sola. Un tubo pitot apuntando al suelo mide si el aire sube o baja: hasta donde sabemos, ningún CanSat lo ha hecho.", l1_s:"Física medible",
-  l2_q:"¿Dónde cambia el aire?", l2_t:"Una IA que decide a bordo", l2_p:"Una IA entrenada por nosotros reconoce las capas, las fronteras y las térmicas durante la caída, mira con más detalle justo allí y avisa por radio. Si no está segura, dice «no lo sé» y decide una regla física.", l2_s:"Autonomía de verdad",
-  l3_q:"¿Teníamos razón?", l3_t:"Predecir y descender", l3_p:"Antes del vuelo publicamos con fecha lo que esperamos encontrar. Después comparamos la predicción, la IA y la regla física con lo que pasó de verdad, y repetimos el vuelo decisión a decisión.", l3_s:"Ciencia que puede fallar",
-  why_3:"Así el vuelo es un experimento de verdad: si acertamos, lo demostramos; si fallamos, sabemos exactamente dónde y por qué.",
+  ms_label:"Misión secundaria · CHEMSENSE: el perfil del ozono",
+  l1_q:"¿Cambia el ozono con la altura?", l1_t:"Un sensor de ozono en la lata", l1_p:"Llevamos un sensor electroquímico de ozono (SPEC 3SP-O3-20) que mide cada segundo y lo envía por radio. También reacciona al NO₂, así que medimos la suma de los dos, los oxidantes (Ox): justo lo que no cambia cuando la contaminación reacciona entre sí.", l1_s:"Medida real",
+  l2_q:"¿Cómo ver claro con un sensor lento?", l2_t:"Enfocar los datos en tierra", l2_p:"El sensor tarda unos 15 s en reaccionar: mientras, la lata baja unos 140 m y el perfil sale borroso. En el ordenador lo «enfocamos» con un algoritmo de deconvolución (Tikhonov) calibrado en laboratorio. La lata solo mide y envía, así que los datos originales nunca se pierden.", l2_s:"Matemáticas, no magia",
+  l3_q:"¿Teníamos razón?", l3_t:"Dos respuestas posibles", l3_p:"A: el ozono es igual de arriba abajo, porque el aire está bien mezclado. B: hay un salto, y eso es la tapa. En primavera, a mediodía, la tapa suele estar por encima de 1 km, así que lo más probable es A. Si sale B, es un descubrimiento.", l3_s:"Ciencia que puede fallar",
+  why_3:"Lo hemos probado con 10.000 caídas simuladas: casi nunca vemos una tapa que no existe (≈5 %), pero de momento solo encontramos la mitad de las que sí existen. Estamos mejorando el detector antes del vuelo.",
   sim_h:"Simulador de descenso", sim_note:"Paracaídas para <b>8–11 m/s</b> · simulado a 9,5 m/s",
   r_alt:"Altitud", r_time:"Tiempo", r_temp:"Temperatura", r_pres:"Presión", r_chart:"Presión registrada",
   hg_k:"02 — El CanSat", hg_h:"Todo un satélite en <em>66 × 115 mm</em>", tab_can:"Kaiper v2", tab_para:"Paracaídas", tab_evo:"Evolución",
@@ -852,20 +852,20 @@ var I18N = {
  ca:{
   skip:"Salta al contingut", nav_mission:"Missió", nav_inside:"El CanSat", nav_log:"Diari", nav_team:"Equip", nav_connect:"Contacte", nav_cta:"Patrocina'ns",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
-  hero_lede:"Un satèl·lit de la mida d'una llauna que cau uns <b>700 m</b> llegint un <b>oceà invisible</b>: la seva IA reconeix les capes de l'aire mentre cau i sap quan dubta.",
+  hero_lede:"Un satèl·lit de la mida d'una llauna que cau <b>1 km</b> llegint un <b>oceà invisible</b>: l'aire que respirem, amb una tapa que atrapa la contaminació. Volem trobar-la mesurant l'ozó.",
   hero_cta1:"Descobreix la missió", hero_cta2:"Mira el progrés", backers:"Amb el suport de",
   hero_3d:"Model 3D de Kaiper Core amb el seu paracaigudes", drag:"↻ ARROSSEGA PER GIRAR", v_closed:"Tancada", v_exploded:"Esquema", v_para:"Paracaigudes",
   tag_para:"Paracaigudes · Ø ≈ 34 cm", tag_scale:"A escala real",
   tk_h:"mm d'alçada", tk_drop:"de caiguda", tk_v:"m/s · velocitat objectiu", tk_para:"cm de paracaigudes", tk_layers:"peces de missió", tk_radio:"ràdio a terra", tk_team:"persones",
-  mis_k:"01 — La missió", mis_h:"Una sonda que aprèn a llegir un <em>oceà invisible</em>",
-  mis_sub:"L'atmosfera és un oceà amb capes, corrents i fronteres que no es veuen. Kaiper el travessa i, mentre cau, decideix sola on canvia l'aire, si puja o baixa, i quan no n'està segura.",
+  mis_k:"01 — La missió", mis_h:"Buscant la <em>tapa invisible</em> de l'aire",
+  mis_sub:"Sobre cada ciutat hi ha una tapa d'aire, a un o dos quilòmetres d'alçada. A sota, la contaminació queda atrapada i barrejada; a sobre, l'aire és un altre. Kaiper cau a través d'ella mesurant l'ozó cada segon.",
   mp_label:"Missió primària · obligatòria", mp_title:"Temperatura i pressió, del coet a terra",
   mp_p:"Kaiper mesura la temperatura i la pressió de l'aire durant la caiguda i ho envia per ràdio a la nostra estació de terra cada segon. Tot queda guardat també a la microSD, passi el que passi amb la ràdio.",
-  ms_label:"Missió secundària · una sonda que aprèn a llegir l'atmosfera",
-  l1_q:"Què hi ha a l'aire que travessem?", l1_t:"Un instrument que aprèn", l1_p:"Un nas amb sensors ràpids aprèn en vol quant triguen a reaccionar i es corregeix sol. Un tub pitot apuntant a terra mesura si l'aire puja o baixa: pel que sabem, cap CanSat ho ha fet.", l1_s:"Física mesurable",
-  l2_q:"On canvia l'aire?", l2_t:"Una IA que decideix a bord", l2_p:"Una IA entrenada per nosaltres reconeix les capes, les fronteres i les tèrmiques durant la caiguda, mira amb més detall just allà i avisa per ràdio. Si no n'està segura, diu «no ho sé» i decideix una regla física.", l2_s:"Autonomia de veritat",
-  l3_q:"Teníem raó?", l3_t:"Predir i descendir", l3_p:"Abans del vol publiquem amb data el que esperem trobar. Després comparem la predicció, la IA i la regla física amb el que va passar de veritat, i repetim el vol decisió a decisió.", l3_s:"Ciència que pot fallar",
-  why_3:"Així el vol és un experiment de veritat: si encertem, ho demostrem; si fallem, sabem exactament on i per què.",
+  ms_label:"Missió secundària · CHEMSENSE: el perfil de l'ozó",
+  l1_q:"Canvia l'ozó amb l'alçada?", l1_t:"Un sensor d'ozó a la llauna", l1_p:"Portem un sensor electroquímic d'ozó (SPEC 3SP-O3-20) que mesura cada segon i ho envia per ràdio. També reacciona al NO₂, així que mesurem la suma dels dos, els oxidants (Ox): just el que no canvia quan la contaminació reacciona entre si.", l1_s:"Mesura real",
+  l2_q:"Com veure-hi clar amb un sensor lent?", l2_t:"Enfocar les dades a terra", l2_p:"El sensor triga uns 15 s a reaccionar: mentrestant, la llauna baixa uns 140 m i el perfil surt borrós. A l'ordinador l'«enfoquem» amb un algorisme de deconvolució (Tikhonov) calibrat al laboratori. La llauna només mesura i envia, així que les dades originals no es perden mai.", l2_s:"Matemàtiques, no màgia",
+  l3_q:"Teníem raó?", l3_t:"Dues respostes possibles", l3_p:"A: l'ozó és igual de dalt a baix, perquè l'aire està ben barrejat. B: hi ha un salt, i això és la tapa. A la primavera, al migdia, la tapa sol estar per sobre d'1 km, així que el més probable és A. Si surt B, és un descobriment.", l3_s:"Ciència que pot fallar",
+  why_3:"Ho hem provat amb 10.000 caigudes simulades: gairebé mai veiem una tapa que no existeix (≈5 %), però de moment només trobem la meitat de les que sí que existeixen. Estem millorant el detector abans del vol.",
   sim_h:"Simulador de descens", sim_note:"Paracaigudes per a <b>8–11 m/s</b> · simulat a 9,5 m/s",
   r_alt:"Altitud", r_time:"Temps", r_temp:"Temperatura", r_pres:"Pressió", r_chart:"Pressió registrada",
   hg_k:"02 — El CanSat", hg_h:"Tot un satèl·lit en <em>66 × 115 mm</em>", tab_can:"Kaiper v2", tab_para:"Paracaigudes", tab_evo:"Evolució",
@@ -894,20 +894,20 @@ var I18N = {
  en:{
   skip:"Skip to content", nav_mission:"Mission", nav_inside:"The CanSat", nav_log:"Log", nav_team:"Team", nav_connect:"Contact", nav_cta:"Sponsor us",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
-  hero_lede:"A satellite the size of a soda can, falling about <b>700 m</b> while reading an <b>invisible ocean</b>: its AI recognises the layers of the air as it falls, and knows when it is unsure.",
+  hero_lede:"A satellite the size of a soda can, falling <b>1 km</b> while reading an <b>invisible ocean</b>: the air we breathe, with a lid that traps pollution. We want to find it by measuring ozone.",
   hero_cta1:"Explore the mission", hero_cta2:"See our progress", backers:"Supported by",
   hero_3d:"3D model of Kaiper Core with its parachute", drag:"↻ DRAG TO ROTATE", v_closed:"Closed", v_exploded:"Exploded", v_para:"Parachute",
   tag_para:"Parachute · Ø ≈ 34 cm", tag_scale:"True to scale",
   tk_h:"mm tall", tk_drop:"drop", tk_v:"m/s · target speed", tk_para:"cm parachute", tk_layers:"mission pieces", tk_radio:"radio downlink", tk_team:"people",
-  mis_k:"01 — The mission", mis_h:"A probe that learns to read an <em>invisible ocean</em>",
-  mis_sub:"The atmosphere is an ocean of layers, currents and boundaries you cannot see. Kaiper crosses it and, as it falls, decides by itself where the air changes, whether it rises or sinks, and when it is not sure.",
+  mis_k:"01 — The mission", mis_h:"Looking for the air's <em>invisible lid</em>",
+  mis_sub:"Above every city there is a lid of air, one or two kilometres up. Below it, pollution stays trapped and mixed; above it, the air is different. Kaiper falls through it, measuring ozone every second.",
   mp_label:"Primary mission · mandatory", mp_title:"Temperature and pressure, from the rocket to the ground",
   mp_p:"Kaiper measures air temperature and pressure as it falls and radios it to our ground station every second. Everything is also saved on the microSD, whatever happens to the radio.",
-  ms_label:"Secondary mission · a probe that learns to read the atmosphere",
-  l1_q:"What is in the air we cross?", l1_t:"An instrument that learns", l1_p:"A nose of fast sensors learns in flight how slowly they react and corrects itself. A downward-facing pitot tube measures whether the air is rising or sinking: as far as we know, no CanSat has done this.", l1_s:"Measurable physics",
-  l2_q:"Where does the air change?", l2_t:"An AI that decides on board", l2_p:"An AI we trained ourselves recognises layers, boundaries and thermals during the fall, looks more closely right there and sends an alert by radio. If it is not sure, it says “I don't know” and a physics rule decides.", l2_s:"Real autonomy",
-  l3_q:"Were we right?", l3_t:"Predict, then descend", l3_p:"Before the flight we publish, with a date, what we expect to find. Afterwards we compare the prediction, the AI and the physics rule with what really happened, and replay the flight decision by decision.", l3_s:"Science that can fail",
-  why_3:"That makes the flight a real experiment: if we are right, we prove it; if we are wrong, we know exactly where and why.",
+  ms_label:"Secondary mission · CHEMSENSE: the ozone profile",
+  l1_q:"Does ozone change with height?", l1_t:"An ozone sensor in the can", l1_p:"We carry an electrochemical ozone sensor (SPEC 3SP-O3-20) that measures every second and radios the data down. It also reacts to NO₂, so we measure the sum of both, the oxidants (Ox): exactly the quantity that does not change when pollutants react with each other.", l1_s:"Real measurement",
+  l2_q:"How do you see clearly with a slow sensor?", l2_t:"Sharpening the data on the ground", l2_p:"The sensor takes about 15 s to react: meanwhile the can drops about 140 m, so the profile comes out blurred. On the computer we “sharpen” it with a deconvolution algorithm (Tikhonov) calibrated in the lab. The can only measures and transmits, so the raw data is never lost.", l2_s:"Maths, not magic",
+  l3_q:"Were we right?", l3_t:"Two possible answers", l3_p:"A: ozone is the same from top to bottom, because the air is well mixed. B: there is a jump, and that is the lid. In spring at midday the lid is usually above 1 km, so A is the most likely result. If we get B, it is a discovery.", l3_s:"Science that can fail",
+  why_3:"We have tested it on 10,000 simulated drops: we almost never see a lid that isn't there (≈5%), but for now we only find half of the ones that are. We are improving the detector before the flight.",
   sim_h:"Descent simulator", sim_note:"Parachute built for <b>8–11 m/s</b> · simulated at 9.5 m/s",
   r_alt:"Altitude", r_time:"Time", r_temp:"Temperature", r_pres:"Pressure", r_chart:"Pressure log",
   hg_k:"02 — The CanSat", hg_h:"A whole satellite in <em>66 × 115 mm</em>", tab_can:"Kaiper v2", tab_para:"Parachute", tab_evo:"Evolution",
@@ -936,20 +936,20 @@ var I18N = {
  zh:{
   skip:"跳到正文", nav_mission:"任务", nav_inside:"卫星", nav_log:"日志", nav_team:"团队", nav_connect:"联系", nav_cta:"赞助我们",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
-  hero_lede:"一颗易拉罐大小的卫星，下落约 <b>700 米</b>，读取一片<b>看不见的海洋</b>：它的人工智能在下落时识别空气的分层，并且知道自己什么时候不确定。",
+  hero_lede:"一颗易拉罐大小的卫星，下落 <b>1 公里</b>，读取一片<b>看不见的海洋</b>：我们呼吸的空气，以及困住污染的那层“盖子”。我们想通过测量臭氧找到它。",
   hero_cta1:"了解任务", hero_cta2:"查看进展", backers:"支持我们的",
   hero_3d:"带降落伞的 Kaiper Core 3D 模型", drag:"↻ 拖动旋转", v_closed:"组装", v_exploded:"分解", v_para:"降落伞",
   tag_para:"降落伞 · 直径约 34 厘米", tag_scale:"真实比例",
   tk_h:"毫米高", tk_drop:"下落高度", tk_v:"米/秒 · 目标速度", tk_para:"厘米降落伞", tk_layers:"个任务部分", tk_radio:"无线电下行", tk_team:"位成员",
-  mis_k:"01 — 任务", mis_h:"一个学会读懂<em>看不见的海洋</em>的探测器",
-  mis_sub:"大气是一片由看不见的分层、气流和边界组成的海洋。Kaiper 穿过它，在下落时自己判断空气在哪里变化、是上升还是下沉，以及什么时候它不确定。",
+  mis_k:"01 — 任务", mis_h:"寻找空气中<em>看不见的盖子</em>",
+  mis_sub:"每座城市上空一到两公里处都有一层空气“盖子”。盖子下面，污染被困住并混合；盖子上面，空气截然不同。Kaiper 穿过它下落，每秒测量一次臭氧。",
   mp_label:"主要任务 · 必选", mp_title:"从火箭到地面的温度与气压",
   mp_p:"Kaiper 在下落时测量空气的温度和气压，并每秒通过无线电发送到我们的地面站。无论无线电是否正常，所有数据也都保存在 microSD 卡里。",
-  ms_label:"次要任务 · 一个学会读懂大气的探测器",
-  l1_q:"我们穿过的空气里有什么？", l1_t:"会学习的仪器", l1_p:"装有快速传感器的“鼻子”在飞行中学习传感器的反应延迟并自动修正。一根朝下的皮托管测量空气是上升还是下沉：据我们所知，还没有 CanSat 做过。", l1_s:"可测量的物理",
-  l2_q:"空气在哪里变化？", l2_t:"在星上做决定的人工智能", l2_p:"我们自己训练的人工智能在下落中识别分层、边界和热气流，在那里观察得更仔细，并通过无线电发出提醒。如果不确定，它会说“我不知道”，交给物理规则来决定。", l2_s:"真正的自主",
-  l3_q:"我们说对了吗？", l3_t:"先预测，再下降", l3_p:"飞行前，我们注明日期公开预计会发现什么。飞行后，我们把预测、人工智能和物理规则与真实情况对比，并逐个决策重放整个飞行。", l3_s:"可能失败的科学",
-  why_3:"这让飞行成为真正的实验：如果我们对了，就能证明；如果错了，我们会确切知道错在哪里、为什么。",
+  ms_label:"次要任务 · CHEMSENSE：臭氧垂直廓线",
+  l1_q:"臭氧会随高度变化吗？", l1_t:"罐体里的臭氧传感器", l1_p:"我们搭载一个电化学臭氧传感器（SPEC 3SP-O3-20），每秒测量一次并通过无线电发送。它也会对 NO₂ 产生反应，所以我们测量两者之和，即氧化剂（Ox）：这正是污染物相互反应时保持不变的量。", l1_s:"真实测量",
+  l2_q:"传感器反应慢，怎么看清楚？", l2_t:"在地面上“对焦”数据", l2_p:"传感器大约需要 15 秒才能反应：这段时间罐体下降约 140 米，廓线因此变得模糊。我们在电脑上用经过实验室标定的反卷积算法（Tikhonov）把它“对焦”。罐体只负责测量和发送，原始数据永远不会丢失。", l2_s:"是数学，不是魔法",
+  l3_q:"我们说对了吗？", l3_t:"两种可能的答案", l3_p:"A：臭氧从上到下都一样，因为空气混合均匀。B：存在一个跳变，那就是盖子。春季中午，盖子通常高于 1 公里，所以最可能是 A。如果出现 B，那就是一个发现。", l3_s:"可能失败的科学",
+  why_3:"我们用 10,000 次模拟下落进行了测试：几乎不会把不存在的盖子误判为存在（约 5%），但目前只能找到真实存在的盖子中的一半。我们正在飞行前改进检测器。",
   sim_h:"下降模拟器", sim_note:"降落伞设计速度 <b>8–11 米/秒</b> · 模拟速度 9.5 米/秒",
   r_alt:"高度", r_time:"时间", r_temp:"温度", r_pres:"气压", r_chart:"气压记录",
   hg_k:"02 — 卫星", hg_h:"<em>66 × 115 毫米</em>里的一整颗卫星", tab_can:"Kaiper v2", tab_para:"降落伞", tab_evo:"演变",
