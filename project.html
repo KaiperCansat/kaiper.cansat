@@ -48,25 +48,25 @@ footer{margin:64px 0 40px;padding-top:24px;border-top:1px solid var(--line);colo
 
 <p>We're <strong>Team Kaiper</strong>: Matias, Aleix, Eloi and Àlex, four 15-year-old students (4th ESO) from Escola Vedruna Tona, near Barcelona (Spain). We're building a CanSat for <strong>ESA CanSat 2027</strong> (run in Spain by ESERO): a satellite the size of a soda can (Ø66 × 115 mm, 300–350 g) that a rocket launches to about 1 km. It falls back under its own parachute while it measures the air and radios everything to a ground station we built ourselves.</p>
 <figure><img src="images/pcbway/01-hero.jpg" alt="Kaiper v2 and its parachute" width="1400" height="800"></figure>
-<p>The name: "Kai" means ocean in Hawaiian, plus the Kuiper Belt, a region that may hide oceans under its ice. Our mission asks a similar question about the air Kaiper falls through: could liquid water exist here?</p>
+<p>The name: "Kai" means ocean in Hawaiian, plus the Kuiper Belt, a region that may hide oceans under its ice. On the way down through that invisible ocean, the air, Kaiper plays a surveillance satellite looking for space debris.</p>
 <div class="specs">
   <div><b>Ø66 × 115</b><span>mm, competition size</span></div>
   <div><b>~1 km</b><span>release altitude</span></div>
   <div><b>8–11 m/s</b><span>target descent speed</span></div>
-  <div><b>3</b><span>layers of mission data</span></div>
+  <div><b>3</b><span>steps: detect, identify, locate</span></div>
 </div>
 
 <h2>The mission</h2>
 <p><strong>Primary mission (mandatory):</strong> measure air temperature and pressure from about 1 km down to the ground and send every reading by radio, second by second.</p>
-<p><strong>Secondary mission, the Kaiper Index:</strong> three layers of data on the way down.</p>
+<p><strong>Secondary mission, space debris detection:</strong> Kaiper acts as a surveillance satellite and the other 5 CanSats on the flight play the debris.</p>
 <ul>
-  <li><strong>Habitability index:</strong> humidity, temperature and UV radiation combined into our own score for each stage of the descent.</li>
-  <li><strong>Turbulence map:</strong> an IMU tracks how rough the descent is, stage by stage, the same kind of data used to design parachutes and re-entry systems.</li>
-  <li><strong>Radiation shielding gradient:</strong> how background radiation changes with altitude. This is our honest question mark: the hardest sensor to source and calibrate at our level. If it doesn't make the final build, the mission still stands on the other two layers.</li>
+  <li><strong>Detect:</strong> an ESP32-CAM takes one photo per second, and a CC1101 receiver (433 MHz) listens to the other teams' channels in turn.</li>
+  <li><strong>Identify:</strong> each team is recognised by its parachute or radio channel and counted once. Success metric: how many of the 5 we identify, photos alone versus photos plus radio.</li>
+  <li><strong>Locate:</strong> direction from the photo and the BNO055 IMU (magnetometer), distance from the size of the parachute in the image.</li>
 </ul>
 
 <h2>Electronics</h2>
-<p>Built around the school kit: <strong>Arduino Uno</strong>, a <strong>microSD shield</strong> (onboard backup of every reading), <strong>APC220 radio + GPS</strong>, <strong>BMP180</strong> (pressure) and <strong>DHT</strong> (humidity and temperature), powered by a 9 V battery. We keep a version log of the base board:</p>
+<p>Built around the school kit: <strong>Arduino Uno</strong>, a <strong>microSD shield</strong> (onboard backup of every reading), <strong>APC220 radio + GPS</strong>, <strong>BMP180</strong> (pressure) and <strong>DHT</strong> (humidity and temperature), powered by a 9 V battery. The secondary mission adds an <strong>ESP32-CAM</strong> with its own microSD, a <strong>CC1101</strong> receiver and a <strong>BNO055</strong> IMU. We keep a version log of the base board:</p>
 <ul>
   <li><strong>v01 (2 Nov):</strong> every practice that already worked, merged on one board. Our first signal on the serial monitor: "Hola, soc el CanSat Kaiper!"… and our first real bug: "SD card not found".</li>
   <li><strong>v02 (in progress):</strong> adds GPS, radio communications, DHT and BMP180.</li>
