@@ -284,6 +284,7 @@ section.block{padding:clamp(70px,9vw,120px) 0;position:relative;scroll-margin-to
 .entry .cover.studio-c img{object-fit:contain;padding:18px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
 .entry .cover .count{position:absolute;right:12px;bottom:12px;font:600 12px var(--mono);padding:6px 10px;border-radius:999px;background:rgba(4,6,12,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
 .entry .cover .badge{position:absolute;left:12px;top:12px;font:700 11px var(--mono);padding:5px 10px;border-radius:999px;background:var(--orange);color:#1a0b02;letter-spacing:.04em}
+.entry.special{border-color:rgba(134,172,255,.7);box-shadow:0 0 0 1px rgba(112,112,255,.5),0 0 38px rgba(80,120,255,.45),0 20px 50px rgba(0,0,0,.5)}.entry.special .cover{background:radial-gradient(ellipse 70% 70% at 50% 65%,rgba(112,112,255,.6),transparent 70%),radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 75% 22%,#cfe0ff,transparent),radial-gradient(1px 1px at 60% 80%,#fff,transparent),linear-gradient(180deg,#0f1a42,#050913)}.entry.special .badge{background:linear-gradient(90deg,#7070ff,#4aa3ff);color:#fff}
 .entry .meta{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
 .entry .date{font:500 12px var(--mono);color:var(--blue-2);letter-spacing:.04em;text-transform:uppercase}
 .entry h3{font:700 18px/1.25 var(--display);letter-spacing:-.01em}
@@ -1025,7 +1026,12 @@ var EVO = [
 
 /* Mission log — newest first. photos: [src, 1 if it's a cut-out render]. */
 var LOG = [
- {date:"2026-12-16", new:true, cover:"images/wip/el9nou-1.jpg",
+ {date:"2026-12-21", new:true, special:true, cut:true, cover:"images/kai.svg?v=2",
+  badge:L("NUEVO MIEMBRO","NOU MEMBRE","NEW MEMBER","新成员"),
+  title:L("kAI se une a la familia KAIPER","kAI s'uneix a la família KAIPER","kAI joins the KAIPER family","kAI 加入 KAIPER 大家庭"),
+  text:L("Somos cuatro humanos y desde hoy, cinco miembros. kAI es nuestra mascota y nuestra propia IA: una latita con paracaídas de sombrero que nació de la idea de buscar un océano invisible. Vive en esta web, cae del cielo, pasea por la página, se deja arrastrar, se echa a dormir y te cuenta cosas del equipo. Si le haces clic, charla contigo en tu idioma sobre el CanSat, la misión EchoSight y todo KAIPER. Bienvenido a la familia, kAI.","Som quatre humans i des d'avui, cinc membres. kAI és la nostra mascota i la nostra pròpia IA: una llauna amb paracaigudes de barret que va néixer de la idea de buscar un oceà invisible. Viu en aquesta web, cau del cel, passeja per la pàgina, es deixa arrossegar, s'adorm i t'explica coses de l'equip. Si hi fas clic, xerra amb tu en el teu idioma sobre el CanSat, la missió EchoSight i tot KAIPER. Benvingut a la família, kAI.","There are four humans of us, and from today, five members. kAI is our mascot and our very own AI: a little can with a parachute for a hat, born from the idea of searching for an invisible ocean. It lives on this site, drops from the sky, wanders the page, lets you drag it around, falls asleep and tells you things about the team. Click it and it chats with you in your language about the CanSat, the EchoSight mission and all of KAIPER. Welcome to the family, kAI.","我们是四个人，从今天起变成五位成员。kAI 是我们的吉祥物，也是我们自己的 AI：一只把降落伞当帽子的小罐子，灵感来自寻找“看不见的海洋”。它住在这个网站里，从天而降，在页面上散步，可以被拖来拖去，还会打瞌睡，并给你讲团队的故事。点击它，它会用你的语言和你聊 CanSat、EchoSight 任务和整个 KAIPER。欢迎加入大家庭，kAI。"),
+  photos:[["images/kai.svg?v=2",1]]},
+ {date:"2026-12-16", cover:"images/wip/el9nou-1.jpg",
   title:L("EL 9 NOU nos entrevista","EL 9 NOU ens entrevista","EL 9 NOU interviews us","EL 9 NOU 采访了我们"),
   text:L("EL 9 NOU ha venido al aula a entrevistarnos, con cámara y micrófono. Les enseñamos las latas impresas, la electrónica y el merch, y les contamos el proyecto KAIPER.","EL 9 NOU ha vingut a l'aula a entrevistar-nos, amb càmera i micròfon. Els vam ensenyar les llaunes impreses, l'electrònica i el marxandatge, i els vam explicar el projecte KAIPER.","EL 9 NOU came to our classroom to interview us, with camera and microphone. We showed them the printed cans, the electronics and the merch, and told them about the KAIPER project.","EL 9 NOU 带着摄像机和麦克风来到教室采访我们。我们向他们展示了打印的罐体、电子设备和周边产品，并介绍了 KAIPER 项目。"),
   photos:[["images/wip/el9nou-1.jpg"],["images/wip/el9nou-2.jpg"],["images/wip/el9nou-3.jpg"],["images/wip/el9nou-4.jpg"],["images/wip/el9nou-5.jpg"],["images/wip/el9nou-6.jpg"],["images/wip/el9nou-7.jpg"]]},
@@ -1191,10 +1197,10 @@ $('#see3d').addEventListener('click', function(){
 function renderLog(){
   var rail = $('#rail'); rail.innerHTML = '';
   LOG.forEach(function(p, i){
-    var c = el('button', 'card entry'); c.type = 'button';
+    var c = el('button', 'card entry' + (p.special ? ' special' : '')); c.type = 'button';
     var cv = el('div', 'cover' + (p.cut ? ' studio-c' : ''));
     var im = el('img'); im.src = p.cover; im.alt = ''; im.loading = 'lazy'; cv.appendChild(im);
-    if(p.new) cv.appendChild(el('span', 'badge', t('new')));
+    if(p.new) cv.appendChild(el('span', 'badge', p.badge ? pick(p.badge) : t('new')));
     var n = (p.photos || []).length;
     if(n > 1) cv.appendChild(el('span', 'count', n + ' ' + t('photos')));
     if(p.video) cv.appendChild(el('span', 'count', '▶ video'));
