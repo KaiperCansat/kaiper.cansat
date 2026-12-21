@@ -37,7 +37,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
 body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
-html[lang=zh] body{font-family:var(--body),'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif}
+html[lang=ar] body{font-family:var(--body),'Geeza Pro','Noto Sans Arabic',sans-serif}html[lang=hi] body{font-family:var(--body),'Kohinoor Devanagari','Noto Sans Devanagari',sans-serif}html[lang=ja] body{font-family:var(--body),'Hiragino Sans','Yu Gothic',sans-serif}html[lang=zh] body{font-family:var(--body),'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif}
 img,video,canvas,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -501,6 +501,14 @@ footer a:hover{color:var(--text)}
           <li><button type="button" data-lang="ca" lang="ca">Català</button></li>
           <li><button type="button" data-lang="en" lang="en">English</button></li>
           <li><button type="button" data-lang="zh" lang="zh">中文</button></li>
+          <li><button type="button" data-lang="fr" lang="fr">Français</button></li>
+          <li><button type="button" data-lang="de" lang="de">Deutsch</button></li>
+          <li><button type="button" data-lang="ar" lang="ar">العربية</button></li>
+          <li><button type="button" data-lang="pt" lang="pt">Português</button></li>
+          <li><button type="button" data-lang="hi" lang="hi">हिन्दी</button></li>
+          <li><button type="button" data-lang="ru" lang="ru">Русский</button></li>
+          <li><button type="button" data-lang="ja" lang="ja">日本語</button></li>
+          <li><button type="button" data-lang="it" lang="it">Italiano</button></li>
         </ul>
       </div>
       <a class="lg sm blue cta-top" href="#conecta" data-i18n="nav_cta">Patrocínanos</a>
@@ -821,6 +829,7 @@ footer a:hover{color:var(--text)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/liquid-glass.js"></script>
+<script src="i18n-extra.js"></script>
 <script>
 /* =========================================================
    CONTENT — edit texts here (es · ca · en · zh)
@@ -995,6 +1004,7 @@ var I18N = {
   title:"Kaiper · CanSat 团队 · ESA CanSat 2027"
  }
 };
+for(var xk in (window.I18N_X || {})) I18N[xk] = window.I18N_X[xk];
 function L(es, ca, en, zh){ return {es:es, ca:ca, en:en, zh:zh}; }
 
 /* Hangar views (cut-out renders, transparent background) */
@@ -1106,9 +1116,9 @@ var LANG = 'es';
 var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-function t(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.es[k] || ''; }
-function pick(o){ return o ? (o[LANG] || o.es || '') : ''; }
-function locale(){ return {es:'es-ES', ca:'ca-ES', en:'en-GB', zh:'zh-CN'}[LANG]; }
+function t(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || I18N.es[k] || ''; }
+function pick(o){ return o ? (o[LANG] || o.en || o.es || '') : ''; }
+function locale(){ return {es:'es-ES', ca:'ca-ES', en:'en-GB', zh:'zh-CN', fr:'fr-FR', de:'de-DE', ar:'ar', pt:'pt-BR', hi:'hi-IN', ru:'ru-RU', ja:'ja-JP', it:'it-IT'}[LANG]; }
 function fmtDate(s){
   var m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(s || ''); if(!m) return s || '';
   var d = new Date(+m[1], +m[2] - 1, m[3] ? +m[3] : 1);
@@ -1136,12 +1146,12 @@ window.addEventListener('resize', allThumbs);
 /* ---------- language ---------- */
 function setLang(l){
   if(!I18N[l]) l = 'es'; LANG = l;
-  document.documentElement.lang = l;
+  document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
   document.title = t('title');
   $$('[data-i18n]').forEach(function(e){ var v = t(e.getAttribute('data-i18n')); if(v) e.innerHTML = v; });
   $$('[data-i18n-aria]').forEach(function(e){ e.setAttribute('aria-label', t(e.getAttribute('data-i18n-aria'))); });
   $$('#lang li button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false'); });
-  $('#langCur').textContent = l === 'zh' ? '中文' : l.toUpperCase();
+  $('#langCur').textContent = {zh:'中文', ar:'عربي', hi:'हिन्दी', ja:'日本語'}[l] || l.toUpperCase();
   $('#storyBtn').textContent = t($('#story').classList.contains('open') ? 'story_close' : 'story_btn');
   try{ localStorage.setItem('kaiper-lang', l); }catch(e){}
   renderViews(); renderEvo(); renderLog(); renderSponsors();
@@ -1387,7 +1397,7 @@ $('#copy').addEventListener('click', function(){
 /* ---------- init ---------- */
 (function(){
   var l = null; try{ l = localStorage.getItem('kaiper-lang'); }catch(e){}
-  if(!l){ var n = (navigator.language || 'es').slice(0, 2); l = I18N[n] ? n : 'es'; }
+  if(!l){ l = 'es'; (navigator.languages || [navigator.language]).some(function(x){ x = String(x).slice(0, 2).toLowerCase(); if(I18N[x]){ l = x; return true; } }); }
   setLang(l);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(allThumbs);
   /* real refraction (Chromium) on every glass surface; frosted fallback elsewhere */
