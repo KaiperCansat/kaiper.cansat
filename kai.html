@@ -152,6 +152,7 @@ q.addEventListener("keydown",function(e){if(e.key=="Enter"&&!e.shiftKey){e.preve
 q.addEventListener("input",function(){q.style.height="auto";q.style.height=Math.min(q.scrollHeight,140)+"px"});
 t.chips.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){send(c)};$("chips").appendChild(b)});
 add("k",md(t.hi));
+var pq=new URLSearchParams(location.search).get("q");if(pq)send(pq.slice(0,300));
 // estrellas
 var cv=$("stars"),cx=cv.getContext("2d"),S=[];function rs(){cv.width=innerWidth;cv.height=innerHeight;S=[];for(var i=0;i<90;i++)S.push([Math.random()*cv.width,Math.random()*cv.height,Math.random()*1.4+.3,Math.random()*6])}
 rs();addEventListener("resize",rs);(function d(n){cx.clearRect(0,0,cv.width,cv.height);S.forEach(function(s){cx.globalAlpha=.25+.55*Math.abs(Math.sin(n/1500+s[3]));cx.fillStyle="#cfe0ff";cx.fillRect(s[0],s[1],s[2],s[2])});requestAnimationFrame(d)})(0);
