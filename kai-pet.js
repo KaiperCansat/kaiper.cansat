@@ -30,10 +30,10 @@
 
   var el = document.createElement('div');
   el.id = 'kaiPet'; el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'kAI');
-  el.innerHTML = '<div class="sh"></div><img src="images/kai.svg" alt="">';
+  el.innerHTML = '<div class="sh"></div><img src="images/kai.svg?v=2" alt="">';
   var img = el.querySelector('img'), sh = el.querySelector('.sh');
   var say = document.createElement('div'); say.id = 'kaiSay';
-  var wake = document.createElement('button'); wake.id = 'kaiWake'; wake.innerHTML = '<img src="images/kai.svg" alt=""><span></span>';
+  var wake = document.createElement('button'); wake.id = 'kaiWake'; wake.innerHTML = '<img src="images/kai.svg?v=2" alt=""><span></span>';
   document.body.appendChild(el); document.body.appendChild(say); document.body.appendChild(wake);
 
   var x = Math.random() * Math.max(100, innerWidth - W), y = -H - 20, vx = 0, vy = 0, dir = 1;
