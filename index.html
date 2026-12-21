@@ -446,6 +446,19 @@ footer a:hover{color:var(--text)}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+
+/* kAI widget */
+.kai-fab{position:fixed;right:20px;bottom:20px;z-index:90;display:flex;align-items:center;gap:10px;border:1px solid rgba(134,172,255,.35);background:rgba(10,16,34,.88);backdrop-filter:blur(10px);color:#eef3ff;border-radius:99px;padding:6px 18px 6px 8px;cursor:pointer;font:700 13px var(--body);box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 0 0 rgba(61,123,255,.5);animation:kaiping 3s infinite}
+.kai-fab img{width:44px;height:52px;object-fit:contain;animation:kaibob 4s ease-in-out infinite}
+.kai-fab:hover{border-color:#3d7bff}
+@keyframes kaibob{50%{transform:translateY(-4px)}}
+@keyframes kaiping{70%{box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 0 14px rgba(61,123,255,0)}}
+.kai-win{position:fixed;right:20px;bottom:20px;z-index:91;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100vh - 40px));border-radius:22px;overflow:hidden;border:1px solid rgba(134,172,255,.3);box-shadow:0 30px 90px rgba(0,0,0,.7);background:#03050b;display:none}
+.kai-win.on{display:block;animation:kaiin .25s ease}
+@keyframes kaiin{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.kai-win iframe{width:100%;height:100%;border:0}
+.kai-x{position:absolute;top:10px;right:12px;z-index:2;width:32px;height:32px;border-radius:50%;border:0;background:rgba(10,16,34,.9);color:#eef3ff;font-size:18px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.kai-fab,.kai-fab img{animation:none}}
 </style>
 </head>
 <body>
@@ -1502,6 +1515,16 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
+</script>
+
+<button class="kai-fab" id="kaiFab" aria-label="Chat con kAI"><img src="images/kai.svg" alt=""><span id="kaiLbl">Pregunta a kAI</span></button>
+<div class="kai-win" id="kaiWin" role="dialog" aria-label="kAI"><button class="kai-x" id="kaiX" aria-label="Cerrar">×</button></div>
+<script>
+(function(){var f=document.getElementById('kaiFab'),w=document.getElementById('kaiWin'),l=(navigator.language||'es').slice(0,2);
+document.getElementById('kaiLbl').textContent={ca:"Pregunta a kAI",en:"Ask kAI",zh:"问 kAI"}[l]||"Pregunta a kAI";
+function o(){if(!w.querySelector('iframe')){var i=document.createElement('iframe');i.src='kai.html?embed=1';i.title='kAI';w.appendChild(i)}w.classList.add('on');f.style.display='none'}
+function c(){w.classList.remove('on');f.style.display=''}
+f.onclick=o;document.getElementById('kaiX').onclick=c;document.addEventListener('keydown',function(e){if(e.key=='Escape')c()})})();
 </script>
 </body>
 </html>
