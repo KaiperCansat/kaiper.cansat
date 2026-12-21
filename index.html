@@ -448,11 +448,6 @@ footer a:hover{color:var(--text)}
 }
 
 /* kAI widget */
-.kai-fab{position:fixed;right:20px;bottom:20px;z-index:90;display:flex;align-items:center;gap:10px;border:1px solid rgba(134,172,255,.35);background:rgba(10,16,34,.88);backdrop-filter:blur(10px);color:#eef3ff;border-radius:99px;padding:6px 18px 6px 8px;cursor:pointer;font:700 13px var(--body);box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 0 0 rgba(61,123,255,.5);animation:kaiping 3s infinite}
-.kai-fab img{width:44px;height:52px;object-fit:contain;animation:kaibob 4s ease-in-out infinite}
-.kai-fab:hover{border-color:#3d7bff}
-@keyframes kaibob{50%{transform:translateY(-4px)}}
-@keyframes kaiping{70%{box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 0 14px rgba(61,123,255,0)}}
 .kai-win{position:fixed;right:20px;bottom:20px;z-index:91;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100vh - 40px));border-radius:22px;overflow:hidden;border:1px solid rgba(134,172,255,.3);box-shadow:0 30px 90px rgba(0,0,0,.7);background:#03050b;display:none}
 .kai-win.on{display:block;animation:kaiin .25s ease}
 @keyframes kaiin{from{opacity:0;transform:translateY(16px) scale(.97)}}
@@ -460,20 +455,6 @@ footer a:hover{color:var(--text)}
 .kai-x{position:absolute;top:10px;right:12px;z-index:2;width:32px;height:32px;border-radius:50%;border:0;background:rgba(10,16,34,.9);color:#eef3ff;font-size:18px;cursor:pointer}
 
 .kaibtn img{display:block}
-.kai-grid{display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(24px,4vw,44px);border-radius:32px;background:linear-gradient(145deg,rgba(61,123,255,.14),rgba(10,16,34,.7));box-shadow:inset 0 0 0 1px rgba(134,172,255,.22)}
-.kai-art{position:relative;display:grid;place-items:center}
-.kai-art img{position:relative;width:min(300px,70%);animation:kaibob 4.5s ease-in-out infinite;filter:drop-shadow(0 24px 40px rgba(0,0,0,.5))}
-.kai-glow{position:absolute;width:75%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(61,123,255,.5),transparent 68%);filter:blur(10px)}
-.kai-h{font:700 clamp(32px,5vw,56px)/1.05 var(--display);letter-spacing:-.02em;margin:16px 0 12px}
-.kai-p{color:var(--muted);font-size:clamp(15px,1.6vw,18px);max-width:56ch;margin:0 0 20px}
-.kai-qs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.kai-qs button{font:600 13.5px var(--body);color:var(--ice);background:rgba(61,123,255,.1);border:1px solid rgba(134,172,255,.28);padding:9px 15px;border-radius:99px;cursor:pointer;transition:.2s}
-.kai-qs button:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
-@media(max-width:760px){.kai-grid{grid-template-columns:1fr;text-align:center}.kai-qs{justify-content:center}.kai-art img{width:min(200px,60%)}}
-.kai-hi{position:fixed;right:24px;bottom:84px;z-index:89;max-width:230px;background:#eef3ff;color:#06101f;font:700 13px/1.35 var(--body);padding:11px 30px 11px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 12px 40px rgba(0,0,0,.5);display:none;animation:kaiin .3s ease}
-.kai-hi.on{display:block}
-.kai-hi b{position:absolute;top:4px;right:8px;cursor:pointer;font-size:16px;opacity:.6}
-@media(prefers-reduced-motion:reduce){.kai-fab,.kai-fab img,.kai-art img{animation:none}}
 </style>
 </head>
 <body>
@@ -505,7 +486,6 @@ footer a:hover{color:var(--text)}
   <div class="bar">
     <a class="brand" href="#inicio" aria-label="Kaiper"><img src="images/isotipo-small.png" alt="">KAIPER</a>
     <nav class="nav" aria-label="Principal">
-      <a href="#kai" data-i18n="nav_kai">kAI</a>
       <a href="#mision" data-i18n="nav_mission">Misión</a>
       <a href="#hangar" data-i18n="nav_inside">El CanSat</a>
       <a href="#diario" data-i18n="nav_log">Diario</a>
@@ -596,24 +576,6 @@ footer a:hover{color:var(--text)}
 </div>
 
 <!-- ================= 01 MISSION + SIM ================= -->
-<section class="block kai-sec" id="kai" style="padding-bottom:0">
-  <div class="wrap kai-grid">
-    <div class="kai-art" aria-hidden="true"><div class="kai-glow"></div><img src="images/kai.svg" alt=""></div>
-    <div>
-      <span class="eyebrow"><i></i><span data-i18n="kai_eyebrow">La mascota · la IA del equipo</span></span>
-      <h2 class="kai-h" data-i18n="kai_h">Hola, soy kAI</h2>
-      <p class="kai-p" data-i18n="kai_p">Soy la lata con paracaídas de sombrero y la IA de KAIPER.</p>
-      <div class="kai-qs">
-        <button type="button" data-i18n="kai_q1">¿Qué misión tiene KAIPER?</button>
-        <button type="button" data-i18n="kai_q2">¿Cómo detecta el CanSat la basura espacial?</button>
-        <button type="button" data-i18n="kai_q3">¿Quién forma el equipo?</button>
-        <button type="button" data-i18n="kai_q4">¿Cómo se comunica la lata con tierra?</button>
-      </div>
-      <button class="lg blue" type="button" onclick="kaiOpen()"><span data-i18n="kai_btn">Charla con kAI</span><svg class="ico"><use href="#i-arrow"/></svg></button>
-    </div>
-  </div>
-</section>
-
 <section class="block" id="mision">
   <div class="wrap">
     <div class="head">
@@ -866,8 +828,7 @@ var I18N = {
  es:{
   skip:"Saltar al contenido", nav_mission:"Misión", nav_inside:"El CanSat", nav_log:"Diario", nav_team:"Equipo", nav_connect:"Contacto", nav_cta:"Patrocínanos",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
-  hero_lede:"Un satélite del tamaño de una lata que cae <b>1 km</b> por un <b>océano invisible</b>: el aire. Mientras cae, juega a ser satélite de vigilancia y busca basura espacial: es la misión <b>EchoSight</b>.",
-  nav_kai:"kAI", hero_cta3:"Habla con kAI", kai_eyebrow:"La mascota · la IA del equipo", kai_h:"Hola, soy kAI", kai_p:"Soy la lata con paracaídas de sombrero y la IA de KAIPER. Me sé el CanSat, la misión de basura espacial, al equipo y mucho de ingeniería aeroespacial. Pregúntame lo que quieras, en el idioma que quieras.", kai_q1:"¿Qué misión tiene KAIPER?", kai_q2:"¿Cómo detecta el CanSat la basura espacial?", kai_q3:"¿Quién forma el equipo?", kai_q4:"¿Cómo se comunica la lata con tierra?", kai_btn:"Charla con kAI", kai_hi:"¡Hola! Soy kAI. ¿Te cuento la misión?",
+  hero_lede:"Un satélite del tamaño de una lata que cae <b>1 km</b> por un <b>océano invisible</b>: el aire. Mientras cae, juega a ser satélite de vigilancia y busca basura espacial: es la misión <b>EchoSight</b>.", hero_cta3:"Habla con kAI",
   hero_cta1:"Descubre la misión", hero_cta2:"Ver el progreso", backers:"Con el apoyo de",
   hero_3d:"Modelo 3D de Kaiper Core con su paracaídas", drag:"↻ ARRASTRA PARA GIRAR", v_closed:"Cerrada", v_exploded:"Despiece", v_para:"Paracaídas",
   tag_para:"Paracaídas · Ø ≈ 34 cm", tag_scale:"A escala real",
@@ -909,8 +870,7 @@ var I18N = {
  ca:{
   skip:"Salta al contingut", nav_mission:"Missió", nav_inside:"El CanSat", nav_log:"Diari", nav_team:"Equip", nav_connect:"Contacte", nav_cta:"Patrocina'ns",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
-  hero_lede:"Un satèl·lit de la mida d'una llauna que cau <b>1 km</b> per un <b>oceà invisible</b>: l'aire. Mentre cau, fa de satèl·lit de vigilància i busca brossa espacial: és la missió <b>EchoSight</b>.",
-  nav_kai:"kAI", hero_cta3:"Parla amb kAI", kai_eyebrow:"La mascota · la IA de l'equip", kai_h:"Hola, soc kAI", kai_p:"Soc la llauna amb paracaigudes de barret i la IA de KAIPER. Conec el CanSat, la missió de brossa espacial, l'equip i molta enginyeria aeroespacial. Pregunta'm el que vulguis, en l'idioma que vulguis.", kai_q1:"Quina missió té KAIPER?", kai_q2:"Com detecta el CanSat la brossa espacial?", kai_q3:"Qui forma l'equip?", kai_q4:"Com es comunica la llauna amb terra?", kai_btn:"Xerra amb kAI", kai_hi:"Hola! Soc kAI. T'explico la missió?",
+  hero_lede:"Un satèl·lit de la mida d'una llauna que cau <b>1 km</b> per un <b>oceà invisible</b>: l'aire. Mentre cau, fa de satèl·lit de vigilància i busca brossa espacial: és la missió <b>EchoSight</b>.", hero_cta3:"Parla amb kAI",
   hero_cta1:"Descobreix la missió", hero_cta2:"Mira el progrés", backers:"Amb el suport de",
   hero_3d:"Model 3D de Kaiper Core amb el seu paracaigudes", drag:"↻ ARROSSEGA PER GIRAR", v_closed:"Tancada", v_exploded:"Esquema", v_para:"Paracaigudes",
   tag_para:"Paracaigudes · Ø ≈ 34 cm", tag_scale:"A escala real",
@@ -952,8 +912,7 @@ var I18N = {
  en:{
   skip:"Skip to content", nav_mission:"Mission", nav_inside:"The CanSat", nav_log:"Log", nav_team:"Team", nav_connect:"Contact", nav_cta:"Sponsor us",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
-  hero_lede:"A satellite the size of a soda can, falling <b>1 km</b> through an <b>invisible ocean</b>: the air. On the way down it plays a surveillance satellite, looking for space debris: mission <b>EchoSight</b>.",
-  nav_kai:"kAI", hero_cta3:"Talk to kAI", kai_eyebrow:"The mascot · the team's AI", kai_h:"Hi, I'm kAI", kai_p:"I'm the can with a parachute for a hat and KAIPER's AI. I know the CanSat, the space-debris mission, the team and lots of aerospace engineering. Ask me anything, in any language.", kai_q1:"What is KAIPER's mission?", kai_q2:"How does the CanSat detect space debris?", kai_q3:"Who is on the team?", kai_q4:"How does the can talk to the ground?", kai_btn:"Chat with kAI", kai_hi:"Hi! I'm kAI. Want to hear about the mission?",
+  hero_lede:"A satellite the size of a soda can, falling <b>1 km</b> through an <b>invisible ocean</b>: the air. On the way down it plays a surveillance satellite, looking for space debris: mission <b>EchoSight</b>.", hero_cta3:"Talk to kAI",
   hero_cta1:"Explore the mission", hero_cta2:"See our progress", backers:"Supported by",
   hero_3d:"3D model of Kaiper Core with its parachute", drag:"↻ DRAG TO ROTATE", v_closed:"Closed", v_exploded:"Exploded", v_para:"Parachute",
   tag_para:"Parachute · Ø ≈ 34 cm", tag_scale:"True to scale",
@@ -995,8 +954,7 @@ var I18N = {
  zh:{
   skip:"跳到正文", nav_mission:"任务", nav_inside:"卫星", nav_log:"日志", nav_team:"团队", nav_connect:"联系", nav_cta:"赞助我们",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
-  hero_lede:"一颗易拉罐大小的卫星，穿过一片<b>看不见的海洋</b>——空气，下落 <b>1 公里</b>。下落途中，它扮演监视卫星，寻找太空垃圾：这就是 <b>EchoSight</b> 任务。",
-  nav_kai:"kAI", hero_cta3:"和 kAI 聊聊", kai_eyebrow:"吉祥物 · 团队的 AI", kai_h:"你好，我是 kAI", kai_p:"我是头顶降落伞的易拉罐，也是 KAIPER 的 AI。我了解 CanSat、太空垃圾任务、团队和很多航天工程知识。想问什么都行，用什么语言都行。", kai_q1:"KAIPER 的任务是什么？", kai_q2:"CanSat 如何探测太空垃圾？", kai_q3:"团队有哪些成员？", kai_q4:"罐子如何与地面通信？", kai_btn:"和 kAI 聊天", kai_hi:"你好！我是 kAI。想听听任务吗？",
+  hero_lede:"一颗易拉罐大小的卫星，穿过一片<b>看不见的海洋</b>——空气，下落 <b>1 公里</b>。下落途中，它扮演监视卫星，寻找太空垃圾：这就是 <b>EchoSight</b> 任务。", hero_cta3:"和 kAI 聊聊",
   hero_cta1:"了解任务", hero_cta2:"查看进展", backers:"支持我们的",
   hero_3d:"带降落伞的 Kaiper Core 3D 模型", drag:"↻ 拖动旋转", v_closed:"组装", v_exploded:"分解", v_para:"降落伞",
   tag_para:"降落伞 · 直径约 34 厘米", tag_scale:"真实比例",
@@ -1556,21 +1514,15 @@ function loop(now){
 requestAnimationFrame(loop);
 </script>
 
-<button class="kai-fab" id="kaiFab" aria-label="Chat con kAI"><img src="images/kai.svg" alt=""><span id="kaiLbl">Pregunta a kAI</span></button>
-<div class="kai-hi" id="kaiHi"><span data-i18n="kai_hi">¡Hola! Soy kAI. ¿Te cuento la misión?</span><b id="kaiHiX" aria-label="×">×</b></div>
 <div class="kai-win" id="kaiWin" role="dialog" aria-label="kAI"><button class="kai-x" id="kaiX" aria-label="Cerrar">×</button></div>
 <script>
-(function(){var f=document.getElementById('kaiFab'),w=document.getElementById('kaiWin'),h=document.getElementById('kaiHi'),l=(navigator.language||'es').slice(0,2);
-document.getElementById('kaiLbl').textContent={ca:"Pregunta a kAI",en:"Ask kAI",zh:"问 kAI"}[l]||"Pregunta a kAI";
-function hide(){h.classList.remove('on');try{sessionStorage.kaiHi=1}catch(e){}}
-window.kaiOpen=function(q){hide();var i=w.querySelector('iframe');if(i&&q){i.remove();i=null}
- if(!i){i=document.createElement('iframe');i.src='kai.html?embed=1'+(q?'&q='+encodeURIComponent(q):'');i.title='kAI';w.appendChild(i)}w.classList.add('on');f.style.display='none'};
-function c(){w.classList.remove('on');f.style.display=''}
-f.onclick=function(){kaiOpen()};document.getElementById('kaiX').onclick=c;document.getElementById('kaiHiX').onclick=hide;
-h.firstChild.onclick=function(){kaiOpen()};
-document.addEventListener('keydown',function(e){if(e.key=='Escape')c()});
-document.querySelectorAll('.kai-qs button').forEach(function(b){b.onclick=function(){kaiOpen(b.textContent)}});
-try{if(!sessionStorage.kaiHi)setTimeout(function(){if(!w.classList.contains('on'))h.classList.add('on')},5000)}catch(e){}})();
+(function(){var w=document.getElementById('kaiWin');
+window.kaiOpen=function(q){var i=w.querySelector('iframe');if(i&&q){i.remove();i=null}
+ if(!i){i=document.createElement('iframe');i.src='kai.html?embed=1'+(q?'&q='+encodeURIComponent(q):'');i.title='kAI';w.appendChild(i)}w.classList.add('on')};
+function c(){w.classList.remove('on')}
+document.getElementById('kaiX').onclick=c;
+document.addEventListener('keydown',function(e){if(e.key=='Escape')c()})})();
 </script>
+<script src="kai-pet.js" defer></script>
 </body>
 </html>
