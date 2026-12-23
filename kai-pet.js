@@ -1,23 +1,23 @@
 /* kAI desktop pet: camina por la web, se deja arrastrar y abre el chat al pulsarlo. Sin dependencias. */
 (function () {
-  var W = 76, H = 91, G = 1500, CHUTE_V = 150, SPEED = 46;
+  var W = 76, H = 91, CHUTE_V = 150, SPEED = 46;
   var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
   var T = {
     es: { talk: 'Charlar', fact: 'Dato', sleep: 'Dormir', wake: 'Despierta a kAI', hi: '¡Hola! Soy kAI 👋', pick: '¡Suéltame, que tengo paracaídas!', land: '¡Aterrizaje perfecto!', zz: 'Zzz…',
-      facts: ['Mi lata mide Ø66 × 115 mm y pesa unos 330 g.', 'Caigo a 8–11 m/s gracias al paracaídas de 34 cm.', 'La misión: detectar a los otros 5 CanSats como si fueran basura espacial.', 'Mi radio trabaja cerca de 433 MHz.', 'KAIPER = «Kai» (océano) + cinturón de Kuiper.', 'Somos 4 alumnos de 4.º ESO en Vedruna Tona.', 'Mi placa la fabrica PCBWay. ¡Gracias!', 'Pulsa en mí y charlamos de lo que quieras.'] },
+      facts: ['Mi lata mide Ø66 × 115 mm y pesa unos 330 g.', 'Caigo a 8–11 m/s gracias al paracaídas de 34 cm.', 'La misión: detectar a los otros 5 CanSats como si fueran basura espacial.', 'Mi radio trabaja cerca de 433 MHz.', 'KAIPER = «Kai» (océano) + cinturón de Kuiper.', 'Somos 4 alumnos de 4.º ESO en Vedruna Tona.', 'Mi placa la fabrica PCBWay. ¡Gracias!', 'Nos apoyan PCBWay, Ausatel, CASIO, REALFUDŌ, STAEDTLER, Lightstick Officiel, BricoGeek y ReciclaTecnología. ¡Gracias!', 'EL 9 NOU nos entrevistó en el aula.', 'Mi misión se llama EchoSight.', 'Pulsa en mí y charlamos de lo que quieras.'] },
     ca: { talk: 'Xerrar', fact: 'Dada', sleep: 'Dormir', wake: 'Desperta en kAI', hi: 'Hola! Soc kAI 👋', pick: 'Deixa’m anar, que tinc paracaigudes!', land: 'Aterratge perfecte!', zz: 'Zzz…',
-      facts: ['La meva llauna fa Ø66 × 115 mm i pesa uns 330 g.', 'Caic a 8–11 m/s gràcies al paracaigudes de 34 cm.', 'La missió: detectar els altres 5 CanSats com si fossin brossa espacial.', 'La meva ràdio treballa prop dels 433 MHz.', 'KAIPER = «Kai» (oceà) + cinturó de Kuiper.', 'Som 4 alumnes de 4t ESO a Vedruna Tona.', 'La meva placa la fabrica PCBWay. Gràcies!', 'Prem-me i parlem del que vulguis.'] },
+      facts: ['La meva llauna fa Ø66 × 115 mm i pesa uns 330 g.', 'Caic a 8–11 m/s gràcies al paracaigudes de 34 cm.', 'La missió: detectar els altres 5 CanSats com si fossin brossa espacial.', 'La meva ràdio treballa prop dels 433 MHz.', 'KAIPER = «Kai» (oceà) + cinturó de Kuiper.', 'Som 4 alumnes de 4t ESO a Vedruna Tona.', 'La meva placa la fabrica PCBWay. Gràcies!', 'Ens donen suport PCBWay, Ausatel, CASIO, REALFUDŌ, STAEDTLER, Lightstick Officiel, BricoGeek i ReciclaTecnología. Gràcies!', 'EL 9 NOU ens va entrevistar a l’aula.', 'La meva missió es diu EchoSight.', 'Prem-me i parlem del que vulguis.'] },
     en: { talk: 'Chat', fact: 'Fact', sleep: 'Sleep', wake: 'Wake kAI up', hi: 'Hi! I\'m kAI 👋', pick: 'Put me down, I have a parachute!', land: 'Perfect landing!', zz: 'Zzz…',
-      facts: ['My can is Ø66 × 115 mm and weighs about 330 g.', 'I fall at 8–11 m/s thanks to a 34 cm parachute.', 'The mission: spot the other 5 CanSats as if they were space debris.', 'My radio works around 433 MHz.', 'KAIPER = "Kai" (ocean) + Kuiper belt.', 'We are 4 students in 4th year of ESO at Vedruna Tona.', 'My board is made by PCBWay. Thanks!', 'Click me and ask anything.'] },
+      facts: ['My can is Ø66 × 115 mm and weighs about 330 g.', 'I fall at 8–11 m/s thanks to a 34 cm parachute.', 'The mission: spot the other 5 CanSats as if they were space debris.', 'My radio works around 433 MHz.', 'KAIPER = "Kai" (ocean) + Kuiper belt.', 'We are 4 students in 4th year of ESO at Vedruna Tona.', 'My board is made by PCBWay. Thanks!', 'Our sponsors: PCBWay, Ausatel, CASIO, REALFUDŌ, STAEDTLER, Lightstick Officiel, BricoGeek and ReciclaTecnología. Thank you!', 'The newspaper EL 9 NOU interviewed us in class.', 'My mission is called EchoSight.', 'Click me and ask anything.'] },
     zh: { talk: '聊天', fact: '小知识', sleep: '睡觉', wake: '叫醒 kAI', hi: '你好！我是 kAI 👋', pick: '放我下来，我有降落伞！', land: '完美着陆！', zz: 'Zzz…',
-      facts: ['我的罐体 Ø66 × 115 毫米，约 330 克。', '靠 34 厘米的降落伞，我以 8–11 米/秒下落。', '任务：把另外 5 颗 CanSat 当作太空垃圾找出来。', '我的无线电工作在 433 MHz 附近。', 'KAIPER = “Kai”（海洋）+ 柯伊伯带。', '我们是 Vedruna Tona 的 4 名学生。', '我的电路板由 PCBWay 制造，谢谢！', '点我，问什么都行。'] }
+      facts: ['我的罐体 Ø66 × 115 毫米，约 330 克。', '靠 34 厘米的降落伞，我以 8–11 米/秒下落。', '任务：把另外 5 颗 CanSat 当作太空垃圾找出来。', '我的无线电工作在 433 MHz 附近。', 'KAIPER = “Kai”（海洋）+ 柯伊伯带。', '我们是 Vedruna Tona 的 4 名学生。', '我的电路板由 PCBWay 制造，谢谢！', '感谢赞助商：PCBWay、Ausatel、CASIO、REALFUDŌ、STAEDTLER、Lightstick Officiel、BricoGeek、ReciclaTecnología！', '我的任务叫 EchoSight。', '点我，问什么都行。'] }
   };
-  function tr() { return T[document.documentElement.lang] || T.es; }
+  function tr() { return T[document.documentElement.lang] || T.en; }
 
   var css = document.createElement('style');
   css.textContent =
     '#kaiPet{position:fixed;left:0;top:0;z-index:92;width:' + W + 'px;height:' + H + 'px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform}' +
-    '#kaiPet.grab{cursor:grabbing}#kaiPet img{width:100%;height:100%;display:block;pointer-events:none;transform-origin:50% 100%;-webkit-user-drag:none}' +
+    '#kaiPet.grab{cursor:grabbing}#kaiPet svg{width:100%;height:100%;display:block;overflow:visible;pointer-events:none}' +
     '#kaiPet .sh{position:absolute;left:14%;right:14%;bottom:-3px;height:7px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(3px)}' +
     '#kaiSay{position:fixed;z-index:93;max-width:210px;background:#eef3ff;color:#06101f;font:700 13px/1.35 Manrope,system-ui,sans-serif;padding:9px 12px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none}' +
     '#kaiSay.on{opacity:1;transform:none}#kaiSay.menu{pointer-events:auto;padding:8px}' +
@@ -30,8 +30,22 @@
 
   var el = document.createElement('div');
   el.id = 'kaiPet'; el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'kAI');
-  el.innerHTML = '<div class="sh"></div><img src="images/kai.svg?v=2" alt="">';
-  var img = el.querySelector('img'), sh = el.querySelector('.sh');
+  // mismo dibujo que images/kai.svg, en piezas para poder moverlas
+  var K = ' stroke="#0a1022" stroke-width="2.5"', arm = function (x) { return '<rect x="' + x + '" y="172" width="12" height="24" rx="6" fill="#eef3ff"' + K + '/>'; };
+  var gores = [28, 52, 76, 100, 124, 148].map(function (a, i) {
+    var b = a + 24, ca = (100 + (a - 100) * .55).toFixed(1), cb = (100 + (b - 100) * .55).toFixed(1);
+    return '<path d="M' + a + ' 92C' + a + ' 62 ' + ca + ' 44 100 38C' + cb + ' 44 ' + b + ' 62 ' + b + ' 92Q' + (a + 12) + ' 100 ' + a + ' 92Z" fill="' + (i % 2 ? '#eef3ff' : '#3d7bff') + '" stroke="#0a1022" stroke-width="1.75" stroke-linejoin="round"/>';
+  }).join('');
+  el.innerHTML = '<div class="sh"></div><svg viewBox="0 0 200 240" aria-hidden="true"><g data-p="all">' +
+    '<g data-p="legL"><rect x="72" y="206" width="22" height="18" rx="7" fill="#3d7bff"' + K + '/></g><g data-p="legR"><rect x="106" y="206" width="22" height="18" rx="7" fill="#3d7bff"' + K + '/></g>' +
+    '<g data-p="armL">' + arm(50) + '</g><g data-p="armR">' + arm(138) + '</g>' +
+    '<g data-p="hat"><path d="M52 92L74 126M76 92L84 126M124 92L116 126M148 92L126 126" stroke="#8fa6c9" stroke-width="1.6"/>' + gores + '</g>' +
+    '<rect x="58" y="124" width="84" height="92" rx="26" fill="#eef3ff"' + K + '/><rect x="67" y="136" width="66" height="42" rx="16" fill="#0a1022"/>' +
+    '<g data-p="face"><g data-p="eyes"><circle cx="86" cy="156" r="7" fill="#a8d8ff"/><circle cx="114" cy="156" r="7" fill="#a8d8ff"/><circle cx="88.5" cy="153.5" r="2.3" fill="#fff"/><circle cx="116.5" cy="153.5" r="2.3" fill="#fff"/></g><path d="M93 169Q100 174 107 169" fill="none" stroke="#a8d8ff" stroke-width="2.6" stroke-linecap="round"/></g>' +
+    '<text x="100" y="203" text-anchor="middle" font-family="Unbounded,Arial Black,Helvetica,sans-serif" font-weight="800" font-size="17" fill="#0a1022">k<tspan fill="#3d7bff">AI</tspan></text><circle cx="130" cy="190" r="3.5" fill="#ff7a3d"/></g></svg>';
+  var part = {}, sh = el.querySelector('.sh');
+  el.querySelectorAll('[data-p]').forEach(function (n) { part[n.getAttribute('data-p')] = n; });
+  function pose(n, v) { part[n].setAttribute('transform', v); }
   var say = document.createElement('div'); say.id = 'kaiSay';
   var wake = document.createElement('button'); wake.id = 'kaiWake'; wake.innerHTML = '<img src="images/kai.svg?v=2" alt=""><span></span>';
   document.body.appendChild(el); document.body.appendChild(say); document.body.appendChild(wake);
@@ -40,8 +54,10 @@
   var mode = 'fall', t = 0, until = 0, mouseX = null, drag = null, lastTalk = performance.now(), sayTimer = 0, menuOpen = false, chatOpen = false, hidden = false;
   try { hidden = localStorage.kaiPetOff === '1'; } catch (e) {}
 
-  function dock() { var d = document.querySelector('.dock'); if (!d) return null; var r = d.getBoundingClientRect(); return r.width && r.top < innerHeight - H ? r : null; }
+  function dock() { var d = document.querySelector('.dock'); if (!d) return null; var r = d.getBoundingClientRect(); return r.width && r.top < innerHeight - 20 ? r : null; }
   function ground(px) { var d = dock(), c = px + W / 2; if (d && c > d.left + 6 && c < d.right - 6) return d.top - H + 6; return innerHeight - H - 2; }
+  var jump = null;
+  function hop(to) { jump = { from: y, to: to }; setMode('jump'); }
   function chatIsOpen() { var w = document.getElementById('kaiWin'); return w && w.classList.contains('on'); }
 
   function speak(txt, ms, menu) {
@@ -78,11 +94,11 @@
   function sleepNow() { setMode('sleep', 12000 + Math.random() * 8000); speak(tr().zz, 2500); }
 
   function hideForever() { hidden = true; try { localStorage.kaiPetOff = '1'; } catch (e) {} }
-  wake.querySelector('span').textContent = tr().wake;
   wake.onclick = function () { hidden = false; try { localStorage.kaiPetOff = '0'; } catch (e) {} wake.style.display = 'none'; x = Math.random() * (innerWidth - W); y = -H; setMode('fall'); };
 
   /* Pointer: arrastrar o pulsar */
   el.addEventListener('pointerdown', function (e) {
+    if (e.button) return;
     el.setPointerCapture(e.pointerId);
     drag = { dx: e.clientX - x, dy: e.clientY - y, sx: e.clientX, sy: e.clientY, moved: false, lx: e.clientX, v: 0 };
   });
@@ -99,50 +115,69 @@
     else { setMode('idle', 6000); speak('', 0, true); }
   }
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-  el.addEventListener('contextmenu', function (e) { e.preventDefault(); hideForever(); });
+  // en táctil, mantener pulsado también lanza contextmenu: ahí es arrastrar, no ocultar
+  var touch = false; el.addEventListener('pointerdown', function (e) { touch = e.pointerType !== 'mouse'; }, true);
+  el.addEventListener('contextmenu', function (e) { e.preventDefault(); if (!touch) { drag = null; el.classList.remove('grab'); hideForever(); } });
   addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') mouseX = e.clientX; });
   document.addEventListener('pointerdown', function (e) { if (menuOpen && !say.contains(e.target) && !el.contains(e.target)) closeSay(); });
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-i18n="hero_cta3"],.kaibtn'); if (b) closeSay(); });
 
-  var last = performance.now(), landedSaid = false;
-  setTimeout(function () { speak(tr().hi, 3000); }, 2500);
+  var last = performance.now(), landedSaid = false, blinkAt = last + 2000;
+  var P = { rot: 0, sy: 1, walk: 0, wave: 0, up: 0, eye: 1, hat: 1, look: 0, sway: 1 };
+  setTimeout(function () { if (!hidden && !menuOpen) speak(tr().hi, 3000); }, 2500);
   function frame(now) {
     var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt * 1000;
     var shown = !hidden && !chatIsOpen();
     el.style.display = shown ? '' : 'none';
-    if (!shown) { if (!chatIsOpen()) { say.classList.remove('on'); wake.style.display = hidden ? 'flex' : 'none'; } else say.classList.remove('on'); requestAnimationFrame(frame); return; }
+    if (!shown) { if (!chatIsOpen()) { say.classList.remove('on'); wake.style.display = hidden ? 'flex' : 'none'; wake.lastChild.textContent = tr().wake; } else say.classList.remove('on'); requestAnimationFrame(frame); return; }
     wake.style.display = 'none';
 
-    var rot = 0, sx = 1, sy = 1, bob = 0;
-    var g = ground(x + vx * 0);
+    // tg = postura objetivo; P se acerca a ella poco a poco para que ningún cambio sea brusco
+    var tg = { rot: 0, sy: 1, walk: 0, wave: 0, up: 0, eye: 1, hat: 1, look: 0, sway: 1 }, g = ground(x);
+    if (reduce && (mode === 'walk' || mode === 'follow' || mode === 'wave')) setMode('idle', 4000);
     if (mode === 'fall') {
-      vy = Math.min(vy + G * dt, y < g ? (vy > CHUTE_V ? Math.max(CHUTE_V, vy - 2200 * dt) : CHUTE_V + 30) : 2000);
-      if (vy < CHUTE_V * 0.4 && vy >= 0) vy += G * dt;
-      y += vy * dt; x += vx * dt; vx *= 1 - Math.min(1, 1.5 * dt);
-      rot = Math.sin(now / 260) * 9 + vx * .02;
-      if (y >= g) { y = g; vy = 0; vx = 0; setMode('idle', 900); sy = .8; sx = 1.12; if (!landedSaid || Math.random() < .3) { landedSaid = true; speak(tr().land, 1800); } }
+      vy += (CHUTE_V - vy) * Math.min(1, 3 * dt);
+      y += vy * dt; x += vx * dt; vx *= Math.exp(-1.5 * dt);
+      tg.hat = 1.22; tg.up = 1; tg.sway = 5; tg.rot = Math.max(-20, Math.min(20, vx * .03));
+      if (y > g + 12) hop(g);
+      else if (y >= g) { y = g; vy = vx = 0; setMode('idle', 900); P.sy = .74; if (!landedSaid || Math.random() < .3) { landedSaid = true; speak(tr().land, 1800); } }
     } else if (mode === 'held') {
-      rot = Math.max(-25, Math.min(25, (drag ? drag.v : 0) * 1.6)) + Math.sin(now / 120) * 4;
+      drag && (drag.v *= Math.exp(-8 * dt));
+      tg.rot = Math.max(-25, Math.min(25, (drag ? drag.v : 0) * 1.6)); tg.up = 1; tg.walk = .6; tg.sway = 3;
+    } else if (mode === 'jump') {
+      var q = Math.min(1, t / 420);
+      y = jump.from + (jump.to - jump.from) * q - 60 * 4 * q * (1 - q); x += dir * SPEED * dt; tg.up = .8; tg.hat = 1.1; tg.look = dir * 4;
+      if (q === 1) { vy = 0; P.sy = .82; setMode('idle', 500); }
     } else {
-      // de pie sobre el suelo o el dock; si el suelo desaparece, cae
-      var gg = ground(x);
-      if (y < gg - 3) { setMode('fall'); vy = 0; }
-      else y = gg;
+      // de pie sobre el suelo o la barra: si desaparece, cae; si está más alta, salta
+      if (y < g - 3) { setMode('fall'); vy = vx = 0; }
+      else if (y > g + 3) hop(g);
+      else y = g;
       if (mode === 'walk' || mode === 'follow') {
         if (mode === 'follow' && mouseX !== null) { dir = mouseX > x + W / 2 ? 1 : -1; if (Math.abs(mouseX - (x + W / 2)) < 40) setMode('sit', 2500); }
-        x += dir * SPEED * dt; bob = -Math.abs(Math.sin(now / 130)) * 5; rot = Math.sin(now / 130) * 4;
+        x += dir * SPEED * dt; tg.walk = 1; tg.look = dir * 5; tg.rot = dir * 3; tg.sway = 2;
         if (x < 4) { x = 4; dir = 1; } if (x > innerWidth - W - 4) { x = innerWidth - W - 4; dir = -1; }
-      } else if (mode === 'sit') { sy = .84; sx = 1.08; bob = 0; }
-      else if (mode === 'wave') { rot = Math.sin(now / 90) * 10; bob = -Math.abs(Math.sin(now / 150)) * 6; }
-      else if (mode === 'sleep') { rot = 14; sy = .9; if (mouseX !== null && Math.abs(mouseX - (x + W / 2)) < 60 && Math.random() < dt * .6) { setMode('wave', 1200); } }
-      else { bob = Math.sin(now / 600) * 1.5; }
+      } else if (mode === 'sit') tg.sy = .86;
+      else if (mode === 'wave') { tg.wave = 1; tg.sway = 2; }
+      else if (mode === 'sleep') { tg.rot = 12; tg.sy = .9; tg.eye = .1; tg.sway = .4; if (mouseX !== null && Math.abs(mouseX - (x + W / 2)) < 60 && Math.random() < dt * .6) setMode('wave', 1200); }
       if (until && t > until) { if (mode === 'sleep') setMode('wave', 1200); else idle(); }
     }
-    if (reduce) { rot = 0; bob = 0; }
+    if (reduce) { tg.sway = 0; tg.walk = 0; }
     x = Math.max(-W / 2, Math.min(innerWidth - W / 2, x));
+    var ease = 1 - Math.exp(-11 * dt); for (var k in tg) P[k] += (tg[k] - P[k]) * ease;
+    if (now > blinkAt + 130) blinkAt = now + 2200 + Math.random() * 3000;
+    var ph = now / 105, step = Math.sin(ph) * P.walk, sway = Math.sin(now / 420) * P.sway, breathe = reduce ? 0 : Math.sin(now / 650) * .012;
+    var eye = now > blinkAt ? .08 : P.eye;
     el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
-    img.style.transform = 'translateY(' + bob.toFixed(1) + 'px) scale(' + (dir * sx).toFixed(2) + ',' + sy.toFixed(2) + ') rotate(' + (dir * rot).toFixed(1) + 'deg)';
-    sh.style.opacity = mode === 'fall' || mode === 'held' ? .15 : .7;
+    pose('all', 'translate(100 224) rotate(' + (P.rot + sway * .5).toFixed(2) + ') scale(' + (1 + (1 - P.sy) * .6).toFixed(3) + ' ' + (P.sy + breathe).toFixed(3) + ') translate(-100 ' + (-224 - Math.abs(step) * 5).toFixed(2) + ')');
+    pose('legL', 'translate(' + (step * 6).toFixed(2) + ' ' + (Math.min(0, -Math.cos(ph) * 9) * P.walk).toFixed(2) + ')');
+    pose('legR', 'translate(' + (-step * 6).toFixed(2) + ' ' + (Math.min(0, Math.cos(ph) * 9) * P.walk).toFixed(2) + ')');
+    pose('armL', 'rotate(' + (12 + step * 24 + P.up * 105).toFixed(2) + ' 58 176)');
+    pose('armR', 'rotate(' + (-12 + step * 24 - Math.max(P.up * 105, P.wave * (125 + Math.sin(now / 95) * 22))).toFixed(2) + ' 142 176)');
+    pose('hat', 'translate(100 126) rotate(' + (-sway * 1.1 - P.rot * .3).toFixed(2) + ') scale(' + P.hat.toFixed(3) + ') translate(-100 -126)');
+    pose('face', 'translate(' + P.look.toFixed(2) + ' 0)');
+    pose('eyes', 'translate(0 156) scale(1 ' + eye.toFixed(3) + ') translate(0 -156)');
+    sh.style.opacity = mode === 'fall' || mode === 'held' || mode === 'jump' ? .1 : .7;
     if (say.classList.contains('on')) place();
     if (!menuOpen && say.classList.contains('on') === false && now - lastTalk > 30000 && (mode === 'walk' || mode === 'idle' || mode === 'sit')) { lastTalk = now; speak(pick(tr().facts), 5000); }
     if (say.classList.contains('on')) lastTalk = Math.max(lastTalk, now - 20000);
