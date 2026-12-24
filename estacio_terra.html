@@ -6,54 +6,54 @@
 <title>Estació de terra Kaiper</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <style>
-  :root{ --bg:#04060c; --navy:#0a1220; --deep:#0d1b2e; --ice:#8fd9e8; --ice-soft:#c9edf3; --foam:#eef8f8; --coral:#ff6f4d; --mint:#9be08f; --mute:#6f8a96; --line:rgba(143,217,232,0.16); --card:rgba(13,27,46,0.62); }
+  :root{ --bg:#03040c; --navy:#090c2c; --deep:#0d1033; --ice:#aeb6ff; --ice-soft:#cdd3ff; --foam:#eef0ff; --coral:#7070ff; --mint:#9be08f; --mute:#969dc4; --line:rgba(160,170,255,0.28); --card:rgba(20,24,58,0.62); }
   *{ box-sizing:border-box; margin:0; padding:0; }
   [hidden]{ display:none !important; }
   html{ scroll-behavior:smooth; }
-  body{ background:radial-gradient(900px 520px at 6% -4%,rgba(143,217,232,0.15),transparent 60%),radial-gradient(700px 520px at 100% 32%,rgba(255,111,77,0.07),transparent 60%),var(--bg); background-attachment:fixed; color:var(--foam); font-family:'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
-  h1,h2,.kv{ font-family:'Space Grotesk','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif; }
+  body{ background:radial-gradient(900px 520px at 6% -4%,rgba(112,112,255,0.15),transparent 60%),radial-gradient(700px 520px at 100% 32%,rgba(112,112,255,0.12),transparent 60%),var(--bg); background-attachment:fixed; color:var(--foam); font-family:'Manrope','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  h1,h2,.kv{ font-family:'Unbounded','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif; }
   .nav{ position:sticky; top:0; z-index:20; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); background:rgba(4,6,12,0.72); border-bottom:1px solid var(--line); }
-  .nav .in{ max-width:1180px; margin:0 auto; padding:0.7rem 5vw; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
-  .brand{ display:flex; align-items:center; gap:0.6rem; font-family:'Space Grotesk',sans-serif; font-weight:700; letter-spacing:0.04em; }
+  .nav .in{ max-width:1180px; margin:0 auto; padding:0.82rem 5vw; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+  .brand{ display:flex; align-items:center; gap:0.6rem; font-family:'Unbounded',sans-serif; font-weight:700; letter-spacing:0.04em; }
   .brand img{ width:26px; height:26px; object-fit:contain; }
-  .brand .tag{ font:600 0.66rem 'Inter',sans-serif; letter-spacing:0.18em; color:var(--ice); border:1px solid var(--line); border-radius:999px; padding:0.2rem 0.65rem; margin-left:0.4rem; text-transform:uppercase; }
-  .langs button{ background:transparent; color:var(--ice-soft); border:1px solid var(--line); padding:0.3rem 0.65rem; border-radius:999px; cursor:pointer; font:500 0.8rem 'Inter',sans-serif; margin-left:0.3rem; }
+  .brand .tag{ font:600 0.82rem 'Manrope',sans-serif; letter-spacing:0.04em; color:var(--ice); border:1px solid var(--line); border-radius:999px; padding:0.2rem 0.65rem; margin-left:0.4rem; text-transform:uppercase; }
+  .langs button{ background:transparent; color:var(--ice-soft); border:1px solid var(--line); padding:0.3rem 0.65rem; border-radius:999px; cursor:pointer; font:500 0.8rem 'Manrope',sans-serif; margin-left:0.3rem; }
   .langs button[aria-pressed="true"]{ color:var(--bg); background:var(--ice); border-color:var(--ice); }
   .wrap{ max-width:1180px; margin:0 auto; padding:0 5vw 4rem; }
   .hero{ padding:2.6rem 0 1.4rem; }
-  .eyebrow{ font:600 0.72rem 'Inter',sans-serif; letter-spacing:0.22em; text-transform:uppercase; color:var(--ice); }
-  h1{ font-size:clamp(2.4rem,7vw,4.4rem); line-height:1.02; font-weight:700; letter-spacing:-0.02em; margin-top:0.6rem; background:linear-gradient(120deg,#fff 30%,var(--ice)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .eyebrow{ font:600 0.82rem 'Manrope',sans-serif; letter-spacing:0.06em; text-transform:uppercase; color:var(--ice); }
+  h1{ font-size:clamp(2rem,5.4vw,3.9rem); line-height:1.02; font-weight:700; letter-spacing:-0.02em; margin-top:0.6rem; background:linear-gradient(120deg,#fff 40%,#7070ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
   .sub{ color:var(--ice-soft); max-width:620px; margin-top:0.8rem; font-size:1.02rem; }
   .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.1rem 1.2rem; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
   .ctrl{ display:flex; flex-wrap:wrap; gap:1rem 2rem; align-items:center; }
   .grp{ display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; }
-  .gl{ font:600 0.68rem 'Inter',sans-serif; letter-spacing:0.18em; text-transform:uppercase; color:var(--mute); margin-right:0.3rem; }
-  .btn{ display:inline-flex; align-items:center; gap:0.4rem; background:rgba(255,255,255,0.03); color:var(--foam); border:1px solid var(--line); border-radius:10px; padding:0.55rem 0.95rem; cursor:pointer; font:500 0.88rem 'Inter',sans-serif; text-decoration:none; transition:border-color .15s, background .15s; }
-  .btn:hover{ border-color:var(--ice); background:rgba(143,217,232,0.08); }
-  .btn.main{ background:var(--coral); border-color:var(--coral); color:#1a0b06; font-weight:600; }
+  .gl{ font:600 0.82rem 'Manrope',sans-serif; letter-spacing:0.04em; text-transform:uppercase; color:var(--mute); margin-right:0.3rem; }
+  .btn{ display:inline-flex; align-items:center; gap:0.4rem; background:rgba(255,255,255,0.03); color:var(--foam); border:1px solid var(--line); border-radius:10px; padding:0.55rem 0.95rem; cursor:pointer; font:500 0.88rem 'Manrope',sans-serif; text-decoration:none; transition:border-color .15s, background .15s; }
+  .btn:hover{ border-color:var(--ice); background:rgba(112,112,255,0.08); }
+  .btn.main{ background:var(--coral); border-color:var(--coral); color:#05061a; font-weight:600; }
   .btn.ext::after{ content:'↗'; opacity:0.7; }
   .btn.off, .btn[disabled]{ opacity:0.35; pointer-events:none; cursor:not-allowed; }
   .status{ width:100%; display:flex; align-items:center; flex-wrap:wrap; gap:0.55rem; font-size:0.88rem; color:var(--ice-soft); padding-top:0.9rem; border-top:1px solid var(--line); }
   .dot{ width:10px; height:10px; border-radius:50%; background:#6f8a96; flex:none; }
   .dot.live{ background:#39ff6a; box-shadow:0 0 8px #39ff6a; }
-  .dot.err{ background:var(--coral); }
+  .dot.err{ background:#ff6f6f; }
   .dot.hit{ animation:hit .6s ease-out; }
   @keyframes hit{ 0%{ box-shadow:0 0 0 0 rgba(57,255,106,0.9); } 100%{ box-shadow:0 0 0 12px rgba(57,255,106,0); } }
   .age{ margin-left:auto; font-size:0.8rem; color:var(--mute); font-variant-numeric:tabular-nums; }
-  .age.stale{ color:var(--coral); }
+  .age.stale{ color:#ff8f8f; }
   .sec{ margin-top:3rem; }
   .sec h2{ font-size:clamp(1.4rem,3vw,1.9rem); font-weight:600; margin:0.3rem 0 1rem; }
   .kpis{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:0.8rem; }
-  .kpi{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:0.9rem 1rem 0.7rem; }
-  .kl{ font-size:0.72rem; letter-spacing:0.07em; text-transform:uppercase; color:var(--ice-soft); }
-  .kv{ display:flex; align-items:baseline; gap:0.35rem; margin-top:0.15rem; font-size:2.1rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  .kpi{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:0.9rem 1rem 0.82rem; }
+  .kl{ font-size:0.82rem; letter-spacing:0.07em; text-transform:uppercase; color:var(--ice-soft); }
+  .kv{ display:flex; align-items:baseline; gap:0.35rem; margin-top:0.15rem; font-size:1.7rem; font-weight:600; font-variant-numeric:tabular-nums; }
   .kv small{ font-size:0.85rem; color:var(--mute); font-weight:500; }
   .kpi svg{ width:100%; height:28px; margin-top:0.4rem; display:block; }
   .pills{ display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.9rem; }
-  .pill{ background:transparent; color:var(--ice-soft); border:1px solid var(--line); border-radius:999px; padding:0.35rem 0.85rem; cursor:pointer; font:500 0.82rem 'Inter',sans-serif; }
+  .pill{ background:transparent; color:var(--ice-soft); border:1px solid var(--line); border-radius:999px; padding:0.35rem 0.85rem; cursor:pointer; font:500 0.82rem 'Manrope',sans-serif; }
   .pill:hover{ border-color:var(--ice); }
   .pill.on{ background:var(--ice); color:var(--bg); border-color:var(--ice); font-weight:600; }
   .chartbox svg, #track svg{ width:100%; height:auto; display:block; }
@@ -64,7 +64,7 @@
   .opts select{ width:auto; max-width:100%; }
   .maphead{ display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; }
   .segs{ display:inline-flex; margin-right:0.6rem; }
-  .seg{ background:transparent; border:1px solid var(--line); color:var(--ice-soft); padding:0.5rem 0.9rem; cursor:pointer; font:500 0.85rem 'Inter',sans-serif; }
+  .seg{ background:transparent; border:1px solid var(--line); color:var(--ice-soft); padding:0.5rem 0.9rem; cursor:pointer; font:500 0.85rem 'Manrope',sans-serif; }
   .seg:first-child{ border-radius:10px 0 0 10px; } .seg:last-child{ border-radius:0 10px 10px 0; border-left:0; }
   .seg.on{ background:var(--ice); color:var(--bg); border-color:var(--ice); font-weight:600; }
   .mapgrid{ display:grid; grid-template-columns:1.3fr 1fr; gap:1rem; margin-top:1rem; }
@@ -77,15 +77,15 @@
   .geo{ display:flex; gap:1rem; align-items:center; margin-top:0.8rem; }
   .geol{ flex:1; display:grid; grid-template-columns:1fr 1fr; gap:0.5rem 0.9rem; font-size:0.85rem; }
   .geol div{ display:flex; flex-direction:column; }
-  .geol span{ color:var(--mute); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em; }
+  .geol span{ color:var(--mute); font-size:0.82rem; text-transform:uppercase; letter-spacing:0.05em; }
   .geol b{ font-weight:600; font-variant-numeric:tabular-nums; }
-  .mapnote{ margin-top:0.7rem; font-size:0.78rem; color:var(--mute); }
+  .mapnote{ margin-top:0.82rem; font-size:0.78rem; color:var(--mute); }
   .cols{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
-  .card h3{ font:600 0.95rem 'Space Grotesk',sans-serif; margin-bottom:0.7rem; }
+  .card h3{ font:600 0.95rem 'Unbounded',sans-serif; margin-bottom:0.82rem; }
   table{ width:100%; border-collapse:collapse; font-size:0.85rem; }
   th,td{ text-align:left; padding:0.4rem 0.4rem; border-bottom:1px solid var(--line); }
   td+td,th+th{ text-align:right; font-variant-numeric:tabular-nums; }
-  th{ color:var(--mute); font-weight:500; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; }
+  th{ color:var(--mute); font-weight:500; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.06em; }
   .scroll{ max-height:300px; overflow:auto; }
   .logline{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.78rem; color:var(--ice-soft); padding:0.2rem 0; border-bottom:1px solid var(--line); word-break:break-word; }
   .empty{ color:var(--mute); font-size:0.85rem; }
@@ -96,11 +96,12 @@
   .note{ margin-top:0.6rem; font-size:0.8rem; color:var(--mute); }
   body.embedded .nav, body.embedded .hero{ display:none; }
   body.embedded .wrap{ padding-top:1rem; }
+  .brand{ text-decoration:none; color:inherit; }
 </style>
 </head>
 <body>
 <header class="nav"><div class="in">
-  <div class="brand"><img src="images/isotipo-small.png" alt="" onerror="this.style.display='none'">KAIPER<span class="tag" data-i="app"></span></div>
+  <a class="brand" href="index.html"><img src="images/isotipo-small.png" alt="" onerror="this.style.display='none'">KAIPER<span class="tag" data-i="app"></span></a>
   <div class="langs" id="langs">
     <button type="button" data-l="ca">CA</button><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button>
   </div>
