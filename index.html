@@ -238,7 +238,7 @@ section.block{padding:clamp(70px,9vw,120px) 0;position:relative;scroll-margin-to
 .thumbs::-webkit-scrollbar{display:none}
 .thumbs button{flex:none;width:76px;height:76px;border-radius:18px;display:grid;place-items:center;padding:8px;transition:transform .4s var(--spring),box-shadow .3s;
   background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.08)}
-.thumbs button img{max-width:100%;max-height:100%;object-fit:contain}
+.thumbs button img{max-width:100%;max-height:60px;object-fit:contain}
 .thumbs button:hover{transform:translateY(-3px)}
 .thumbs button[aria-pressed=true]{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 2px rgba(134,172,255,.9),0 8px 22px -6px rgba(61,123,255,.7)}
 .info{padding:26px;display:flex;flex-direction:column;gap:16px}
@@ -254,8 +254,19 @@ section.block{padding:clamp(70px,9vw,120px) 0;position:relative;scroll-margin-to
 .spec{padding:16px;border-radius:16px;background:rgba(3,6,14,.45);box-shadow:inset 0 0 0 1px var(--line)}
 .spec b{display:block;font:700 26px/1.1 var(--display);letter-spacing:-.02em}
 .spec b small{font:500 13px var(--mono);color:var(--muted)}
-.spec span{font-size:13px;color:var(--muted)}
-.evo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
+.spec > span{font-size:13px;color:var(--muted)}
+.pieces-h{font:700 20px/1.25 var(--display);letter-spacing:-.01em;margin:30px 0 14px}
+.pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.piece{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.piece .pic{height:170px;padding:16px;display:grid;place-items:center;cursor:zoom-in;background:radial-gradient(ellipse 70% 70% at 50% 60%,rgba(112,112,255,.3),transparent 70%)}
+.piece .pic img{max-width:100%;max-height:138px;object-fit:contain}
+.piece .tx{padding:14px 16px 18px}
+.piece b{display:flex;align-items:baseline;gap:8px;font:600 15px/1.3 var(--display)}
+.piece b small{font:600 12px var(--mono);color:var(--blue-2)}
+.piece p{font-size:13.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+#pcb .shot{padding-bottom:14px}#pcb .shot img{max-height:470px;-webkit-box-reflect:unset}#pcb .studio::after{display:none}
+#mText{white-space:pre-line}
+.evo{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
 .evo-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
 .evo-card .studio{min-height:340px;border-radius:0;box-shadow:none}
 .evo-card .studio::after{bottom:30px}
@@ -415,6 +426,7 @@ footer a:hover{color:var(--text)}
   .mission,.bay{grid-template-columns:minmax(0,1fr)}
   .team{grid-template-columns:repeat(2,1fr)}
   .bento{grid-template-columns:repeat(3,1fr)}
+  .evo{grid-template-columns:repeat(2,1fr)}
   .b-sp,.b-app{grid-column:1/-1;grid-row:auto}
 }
 @media (max-width:700px){
@@ -422,6 +434,7 @@ footer a:hover{color:var(--text)}
   .top{top:8px}
   .top .bar{padding-left:12px}
   .hero{padding-top:92px}
+  .pieces{grid-template-columns:1fr 1fr;gap:10px}.piece .pic{height:140px;padding:12px}.piece .pic img{max-height:116px}.piece .tx{padding:12px 13px 15px}
   .evo{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--pad));padding:0 var(--pad) 10px;scrollbar-width:none}
   .evo-card{scroll-snap-align:start}
   .sim{grid-template-columns:78px 1fr;padding:16px;gap:14px}
@@ -489,6 +502,7 @@ footer a:hover{color:var(--text)}
     <nav class="nav" aria-label="Principal">
       <a href="#mision" data-i18n="nav_mission">Misión</a>
       <a href="#hangar" data-i18n="nav_inside">El CanSat</a>
+      <a href="#pcb">PCB</a>
       <a href="#diario" data-i18n="nav_log">Diario</a>
       <a href="#equipo" data-i18n="nav_team">Equipo</a>
       <a href="#conecta" data-i18n="nav_connect">Contacto</a>
@@ -520,6 +534,7 @@ footer a:hover{color:var(--text)}
 <nav class="sheetnav" id="sheetnav" aria-label="Menú">
   <a href="#mision" data-i18n="nav_mission">Misión</a>
   <a href="#hangar" data-i18n="nav_inside">El CanSat</a>
+  <a href="#pcb">PCB</a>
   <a href="#diario" data-i18n="nav_log">Diario</a>
   <a href="#equipo" data-i18n="nav_team">Equipo</a>
   <a href="#conecta" data-i18n="nav_connect">Contacto</a>
@@ -653,13 +668,39 @@ footer a:hover{color:var(--text)}
       </div>
       <div class="seg hangar-tabs rv d2" role="tablist" id="hgTabs">
         <span class="thumb" aria-hidden="true"></span>
-        <button role="tab" type="button" aria-selected="true" data-tab="can" data-i18n="tab_can">Kaiper v2</button>
+        <button role="tab" type="button" aria-selected="true" data-tab="v4">Core v4</button>
+        <button role="tab" type="button" aria-selected="false" data-tab="can" data-i18n="tab_can">Kaiper v2</button>
         <button role="tab" type="button" aria-selected="false" data-tab="para" data-i18n="tab_para">Paracaídas</button>
         <button role="tab" type="button" aria-selected="false" data-tab="evo" data-i18n="tab_evo">Evolución</button>
       </div>
     </div>
 
-    <div class="panel" data-panel="can">
+    <div class="panel" data-panel="v4">
+      <div class="bay">
+        <div class="studio rv">
+          <p class="cap"><b id="v4CapT"></b><span id="v4CapD"></span></p>
+          <div class="shot"><img id="v4Shot" src="images/v4/v4-glow.webp" alt=""></div>
+          <div class="thumbs" id="v4Thumbs"></div>
+        </div>
+        <div class="card info rv d1">
+          <h3 data-i18n="v4_h"></h3>
+          <p data-i18n="v4_p"></p>
+          <div class="specs">
+            <div class="spec"><b><span class="n" data-i18n="v4_d1">65,6</span><small> mm</small></b><span data-i18n="v4_s1"></span></div>
+            <div class="spec"><b><span class="n" data-i18n="v4_d2">114,7</span><small> mm</small></b><span data-i18n="v4_s2"></span></div>
+            <div class="spec"><b>14</b><span data-i18n="v4_s3"></span></div>
+            <div class="spec"><b>2</b><span data-i18n="v4_s4"></span></div>
+          </div>
+          <div class="kit"><span class="chip ok" data-i18n="v4_ok"></span><span class="chip wip" data-i18n="v4_wip"></span></div>
+          <p data-i18n="v4_note"></p>
+          <div><a class="lg blue" href="lata3d.html" target="_blank" rel="noopener"><span data-i18n="v4_3d"></span><svg class="ico"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </div>
+      <h3 class="pieces-h" data-i18n="v4_parts"></h3>
+      <div class="pieces" id="pieces"></div>
+    </div>
+
+    <div class="panel" data-panel="can" hidden>
       <div class="bay">
         <div class="studio rv">
           <p class="cap"><b id="canCapT"></b><span id="canCapD"></span></p>
@@ -704,7 +745,7 @@ footer a:hover{color:var(--text)}
             <div class="spec"><b>2<small> ×</small></b><span data-i18n="pa_s4"></span></div>
           </div>
           <div class="kit"><span class="chip ok" data-i18n="pa_ok"></span><span class="chip ok" data-i18n="pa_wip"></span></div>
-          <div><button class="lg blue" type="button" id="see3d"><span data-i18n="pa_3d"></span><svg class="ico"><use href="#i-arrow"/></svg></button></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="lg blue" type="button" id="see3d"><span data-i18n="pa_3d"></span><svg class="ico"><use href="#i-arrow"/></svg></button><a class="lg" href="paracaidas.html" target="_blank" rel="noopener" data-i18n="pa_sim"></a></div>
         </div>
       </div>
     </div>
@@ -715,12 +756,45 @@ footer a:hover{color:var(--text)}
   </div>
 </section>
 
-<!-- ================= 03 LOG ================= -->
+<!-- ================= 03 PCB ================= -->
+<section class="block" id="pcb" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="kicker rv" data-i18n="pcb_k"></p>
+        <h2 class="h2 rv d1" data-i18n="pcb_h"></h2>
+        <p class="sub rv d2" data-i18n="pcb_sub"></p>
+      </div>
+    </div>
+    <div class="bay">
+      <div class="studio rv">
+        <p class="cap"><b id="pcbCapT"></b><span id="pcbCapD"></span></p>
+        <div class="shot"><img id="pcbShot" src="images/pcb/pcb-front.webp" alt=""></div>
+        <div class="thumbs" id="pcbThumbs"></div>
+      </div>
+      <div class="card info rv d1">
+        <h3 data-i18n="pcb_t"></h3>
+        <p data-i18n="pcb_p"></p>
+        <div class="parts">
+          <div class="part"><b><i style="background:#2fa866"></i>Raspberry Pi Pico</b><span data-i18n="pcb_1"></span></div>
+          <div class="part"><b><i style="background:#7070ff"></i>BNO055</b><span data-i18n="pcb_2"></span></div>
+          <div class="part"><b><i style="background:#3d7bff"></i>RFM69HCW</b><span data-i18n="pcb_3"></span></div>
+          <div class="part"><b><i style="background:#c0392b"></i>microSD</b><span data-i18n="pcb_4"></span></div>
+          <div class="part"><b><i style="background:#f1c40f"></i>2 × 5 V</b><span data-i18n="pcb_5"></span></div>
+          <div class="part"><b><i style="background:#e9edf5"></i><span data-i18n="pcb_6t"></span></b><span data-i18n="pcb_6"></span></div>
+        </div>
+        <div class="kit"><span class="chip">50 × 90 mm</span><span class="chip" data-i18n="pcb_lay"></span><span class="chip">KiCad</span><span class="chip">PCBWay</span><span class="chip ok" data-i18n="pcb_ok"></span><span class="chip wip" data-i18n="pcb_wip"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 LOG ================= -->
 <section class="block" id="diario" style="padding-top:0">
   <div class="wrap">
     <div class="head">
       <div>
-        <p class="kicker rv" data-i18n="log_k">03 — Work in progress</p>
+        <p class="kicker rv" data-i18n="log_k">04 — Work in progress</p>
         <h2 class="h2 rv d1" data-i18n="log_h">Diario de misión</h2>
         <p class="sub rv d2" data-i18n="log_sub"></p>
       </div>
@@ -733,12 +807,12 @@ footer a:hover{color:var(--text)}
   </div>
 </section>
 
-<!-- ================= 04 TEAM ================= -->
+<!-- ================= 05 TEAM ================= -->
 <section class="block" id="equipo" style="padding-top:0">
   <div class="wrap">
     <div class="head">
       <div>
-        <p class="kicker rv" data-i18n="team_k">04 — Equipo</p>
+        <p class="kicker rv" data-i18n="team_k">05 — Equipo</p>
         <h2 class="h2 rv d1" data-i18n="team_h"></h2>
         <p class="sub rv d2" data-i18n="team_sub"></p>
       </div>
@@ -761,12 +835,12 @@ footer a:hover{color:var(--text)}
   </div>
 </section>
 
-<!-- ================= 05 CONNECT ================= -->
+<!-- ================= 06 CONNECT ================= -->
 <section class="block" id="conecta" style="padding-top:0">
   <div class="wrap">
     <div class="head">
       <div>
-        <p class="kicker rv" data-i18n="ct_k">05 — Conecta</p>
+        <p class="kicker rv" data-i18n="ct_k">06 — Conecta</p>
         <h2 class="h2 rv d1" data-i18n="ct_h"></h2>
       </div>
     </div>
@@ -836,6 +910,7 @@ footer a:hover{color:var(--text)}
    ========================================================= */
 var I18N = {
  es:{
+  v4_h:"La lata nueva: cada milímetro tiene su porqué", v4_p:"Rediseñada de cero alrededor de nuestra propia placa. Corteza negra facetada con el nombre KAIPER calado de lado a lado, que se ilumina en azul al encenderla. Dentro, un núcleo que sujeta la placa, dos cámaras opuestas, la radio, el GPS y cuatro pilas AA.", v4_s1:"de diámetro (máximo 66)", v4_s2:"de alto (máximo 115)", v4_s3:"piezas para imprimir en 3D", v4_d1:"65,6", v4_d2:"114,7", v4_s4:"cámaras, delante y detrás", v4_ok:"Diseño 3D listo", v4_wip:"Pendiente de imprimir", v4_note:"Lo que nos falta: el peso estimado es de unos 355 g y el máximo es 350 g, así que toca adelgazarla. La resistencia está calculada, todavía no probada.", v4_3d:"Abrirla en 3D", v4_parts:"Las 14 piezas, una a una", pcb_k:"03 — La placa", pcb_h:"Nuestra propia <em>PCB</em>", pcb_sub:"Adiós a los cables sueltos. La KAIPER EchoSight v1.0 es la placa que hemos diseñado para que toda la electrónica viva en una sola pieza, hecha a medida de la lata.", pcb_t:"Un cerebro de 50 × 90 mm", pcb_p:"Va de pie en el centro de la lata, atornillada al núcleo. Delante, los módulos sobre un dibujo de nuestro satélite y su planeta; detrás, los conectores con bloqueo para que nada se suelte en el lanzamiento.", pcb_1:"El cerebro. Sustituye al Arduino Uno: más memoria y menos peso.", pcb_2:"La brújula: dice hacia dónde miran las cámaras.", pcb_3:"Escucha a los otros CanSats a 433 MHz. Solo recibe.", pcb_4:"Guarda todos los datos a bordo, pase lo que pase con la radio.", pcb_5:"Dos reguladores separados: si fallan las cámaras, la misión primaria sigue.", pcb_6t:"Conectores", pcb_6:"Para la radio APC220, el GPS, el BME280, las dos cámaras y la tapa.", pcb_lay:"2 capas", pcb_ok:"Diseño terminado", pcb_wip:"Pendiente de fabricar",
   skip:"Saltar al contenido", nav_mission:"Misión", nav_inside:"El CanSat", nav_log:"Diario", nav_team:"Equipo", nav_connect:"Contacto", nav_cta:"Patrocínanos",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
   hero_lede:"Un satélite del tamaño de una lata que cae <b>1 km</b> por un <b>océano invisible</b>: el aire. Mientras cae, juega a ser satélite de vigilancia y busca basura espacial: es la misión <b>EchoSight</b>.", hero_cta3:"Habla con kAI",
@@ -863,14 +938,14 @@ var I18N = {
   k_batt:"Pila 9 V", k_print:"Impreso en Bambu Lab P1S",
   pa_h:"El paracaídas: frenar a 8–11 m/s", pa_p:"Lo hemos diseñado y modelado en 3D nosotros: una cúpula de gajos negros y azules con el borde reforzado, un faldón de malla y un único punto de anclaje a la tapa de la lata.",
   pa_s1:"velocidad de descenso objetivo", pa_s2:"diámetro de la cúpula", pa_s3:"de cordaje hasta el anclaje", pa_s4:"tonos: satén negro + azul Kaiper",
-  pa_ok:"Diseño 3D listo", pa_wip:"Primeras pruebas de caída hechas", pa_3d:"Verlo en 3D sobre la lata",
-  log_k:"03 — Work in progress", log_h:"Diario de <em>misión</em>", log_sub:"Lo que hemos construido, probado y aprendido. Desliza y toca una tarjeta para ver todas las fotos.",
+  pa_ok:"Diseño 3D listo", pa_wip:"Primeras pruebas de caída hechas", pa_3d:"Verlo en 3D sobre la lata", pa_sim:"Simulador de paracaídas",
+  log_k:"04 — Work in progress", log_h:"Diario de <em>misión</em>", log_sub:"Lo que hemos construido, probado y aprendido. Desliza y toca una tarjeta para ver todas las fotos.",
   photos:"fotos", open:"Ver entrada", new:"Nuevo", works:"Funciona", inprog:"En curso",
-  team_k:"04 — Equipo", team_h:"Cuatro personas, <em>una lata</em>", team_sub:"Estudiantes de 4.º de ESO de la Escola Vedruna Tona: electrónica, estructura, programación y análisis de datos.",
+  team_k:"05 — Equipo", team_h:"Cuatro personas, <em>una lata</em>", team_sub:"Estudiantes de 4.º de ESO de la Escola Vedruna Tona: electrónica, estructura, programación y análisis de datos.",
   story_s:"«Kai» significa océano en hawaiano; el cinturón de Kuiper podría esconder océanos bajo el hielo.", story_btn:"Leer la carta", story_close:"Cerrar la carta",
   letter:"Hola, soy Matias. Este proyecto empezó con un nombre antes que con un sensor. «Kai» significa océano en hawaiano, y además es el nombre que mi pareja y yo querríamos ponerle a nuestro futuro hijo algún día. Así que cuando supe que el cinturón de Kuiper podría esconder océanos bajo el hielo, en un lugar que nadie puede ver, sentí que este proyecto tenía que llevar ese nombre. Cada lectura que envía durante el descenso es nuestra manera, pequeña, de preguntar si hay un océano escondido en algún sitio donde nadie ha mirado todavía.",
   sign:"— Matias, equipo Kaiper",
-  ct_k:"05 — Conecta con Kaiper", ct_h:"Síguenos, escríbenos, <em>súbete a bordo</em>",
+  ct_k:"06 — Conecta con Kaiper", ct_h:"Síguenos, escríbenos, <em>súbete a bordo</em>",
   sp_k:"Patrocinadores", sp_h:"Ayuda a Kaiper a llegar más lejos", sp_sub:"Gracias a quienes ya nos apoyan. Tu logo viaja en nuestra web, en la camiseta del equipo y en la competición.",
   sp_cta:"Quiero patrocinar", sp_slot:"Tu logo aquí", copy:"Copiar email", copied:"Email copiado",
   app_k:"Kaiper apps", app_h:"Nuestra propia estación de tierra", app_sub:"Recibe los datos por radio, los dibuja en directo y los guarda en Excel. Funciona en Chrome o Edge.", app_open:"Abrir la app",
@@ -878,6 +953,7 @@ var I18N = {
   title:"Kaiper · Equipo CanSat · ESA CanSat 2027"
  },
  ca:{
+  v4_h:"La llauna nova: cada mil·límetre té el seu perquè", v4_p:"Redissenyada de zero al voltant de la nostra pròpia placa. Escorça negra facetada amb el nom KAIPER calat de banda a banda, que s'il·lumina en blau quan s'encén. A dins, un nucli que subjecta la placa, dues càmeres oposades, la ràdio, el GPS i quatre piles AA.", v4_s1:"de diàmetre (màxim 66)", v4_s2:"d'alçada (màxim 115)", v4_s3:"peces per imprimir en 3D", v4_d1:"65,6", v4_d2:"114,7", v4_s4:"càmeres, davant i darrere", v4_ok:"Disseny 3D llest", v4_wip:"Pendent d'imprimir", v4_note:"El que ens falta: el pes estimat és d'uns 355 g i el màxim és 350 g, així que toca aprimar-la. La resistència està calculada, encara no provada.", v4_3d:"Obre-la en 3D", v4_parts:"Les 14 peces, una a una", pcb_k:"03 — La placa", pcb_h:"La nostra pròpia <em>PCB</em>", pcb_sub:"Adeu als cables solts. La KAIPER EchoSight v1.0 és la placa que hem dissenyat perquè tota l'electrònica visqui en una sola peça, feta a mida de la llauna.", pcb_t:"Un cervell de 50 × 90 mm", pcb_p:"Va dreta al centre de la llauna, cargolada al nucli. Al davant, els mòduls sobre un dibuix del nostre satèl·lit i el seu planeta; al darrere, els connectors amb bloqueig perquè res no es deixi anar en el llançament.", pcb_1:"El cervell. Substitueix l'Arduino Uno: més memòria i menys pes.", pcb_2:"La brúixola: diu cap on miren les càmeres.", pcb_3:"Escolta els altres CanSats a 433 MHz. Només rep.", pcb_4:"Desa totes les dades a bord, passi el que passi amb la ràdio.", pcb_5:"Dos reguladors separats: si fallen les càmeres, la missió primària continua.", pcb_6t:"Connectors", pcb_6:"Per a la ràdio APC220, el GPS, el BME280, les dues càmeres i la tapa.", pcb_lay:"2 capes", pcb_ok:"Disseny acabat", pcb_wip:"Pendent de fabricar",
   skip:"Salta al contingut", nav_mission:"Missió", nav_inside:"El CanSat", nav_log:"Diari", nav_team:"Equip", nav_connect:"Contacte", nav_cta:"Patrocina'ns",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
   hero_lede:"Un satèl·lit de la mida d'una llauna que cau <b>1 km</b> per un <b>oceà invisible</b>: l'aire. Mentre cau, fa de satèl·lit de vigilància i busca brossa espacial: és la missió <b>EchoSight</b>.", hero_cta3:"Parla amb kAI",
@@ -905,14 +981,14 @@ var I18N = {
   k_batt:"Pila 9 V", k_print:"Imprès amb Bambu Lab P1S",
   pa_h:"El paracaigudes: frenar a 8–11 m/s", pa_p:"L'hem dissenyat i modelat en 3D nosaltres: una cúpula de gaies negres i blaves amb la vora reforçada, un faldó de malla i un únic punt d'ancoratge a la tapa de la llauna.",
   pa_s1:"velocitat de descens objectiu", pa_s2:"diàmetre de la cúpula", pa_s3:"de cordatge fins a l'ancoratge", pa_s4:"tons: setí negre + blau Kaiper",
-  pa_ok:"Disseny 3D llest", pa_wip:"Primeres proves de caiguda fetes", pa_3d:"Veure'l en 3D sobre la llauna",
-  log_k:"03 — Work in progress", log_h:"Diari de <em>missió</em>", log_sub:"El que hem construït, provat i après. Llisca i toca una targeta per veure totes les fotos.",
+  pa_ok:"Disseny 3D llest", pa_wip:"Primeres proves de caiguda fetes", pa_3d:"Veure'l en 3D sobre la llauna", pa_sim:"Simulador de paracaigudes",
+  log_k:"04 — Work in progress", log_h:"Diari de <em>missió</em>", log_sub:"El que hem construït, provat i après. Llisca i toca una targeta per veure totes les fotos.",
   photos:"fotos", open:"Veure l'entrada", new:"Nou", works:"Funciona", inprog:"En curs",
-  team_k:"04 — Equip", team_h:"Quatre persones, <em>una llauna</em>", team_sub:"Alumnes de 4t d'ESO de l'Escola Vedruna Tona: electrònica, estructura, programació i anàlisi de dades.",
+  team_k:"05 — Equip", team_h:"Quatre persones, <em>una llauna</em>", team_sub:"Alumnes de 4t d'ESO de l'Escola Vedruna Tona: electrònica, estructura, programació i anàlisi de dades.",
   story_s:"«Kai» vol dir oceà en hawaià; el cinturó de Kuiper podria amagar oceans sota el gel.", story_btn:"Llegeix la carta", story_close:"Tanca la carta",
   letter:"Hola, sóc el Matias. Aquest projecte va començar amb un nom abans que amb un sensor. «Kai» vol dir oceà en hawaià, i també és el nom que la meva parella i jo voldríem posar al nostre futur fill algun dia. Així que quan vaig saber que el cinturó de Kuiper podria amagar oceans sota el gel, en un lloc que ningú pot veure, vaig sentir que aquest projecte havia de portar aquest nom. Cada mesura que envia durant el descens és la nostra manera, petita, de preguntar si hi ha un oceà amagat en algun lloc on ningú ha mirat encara.",
   sign:"— Matias, equip Kaiper",
-  ct_k:"05 — Connecta amb Kaiper", ct_h:"Segueix-nos, escriu-nos, <em>puja a bord</em>",
+  ct_k:"06 — Connecta amb Kaiper", ct_h:"Segueix-nos, escriu-nos, <em>puja a bord</em>",
   sp_k:"Patrocinadors", sp_h:"Ajuda Kaiper a arribar més lluny", sp_sub:"Gràcies a qui ja ens dona suport. El teu logo viatja a la nostra web, a la samarreta de l'equip i a la competició.",
   sp_cta:"Vull patrocinar", sp_slot:"El teu logo aquí", copy:"Copia l'email", copied:"Email copiat",
   app_k:"Kaiper apps", app_h:"La nostra pròpia estació de terra", app_sub:"Rep les dades per ràdio, les dibuixa en directe i les desa en un Excel. Funciona amb Chrome o Edge.", app_open:"Obre l'app",
@@ -920,6 +996,7 @@ var I18N = {
   title:"Kaiper · Equip CanSat · ESA CanSat 2027"
  },
  en:{
+  v4_h:"The new can: every millimetre has a reason", v4_p:"Redesigned from scratch around our own circuit board. A faceted black shell with the KAIPER name cut right through both sides, glowing blue at power-on. Inside, a core holds the board, two opposite cameras, the radio, the GPS and four AA cells.", v4_s1:"diameter (66 max)", v4_s2:"height (115 max)", v4_s3:"parts to 3D-print", v4_d1:"65.6", v4_d2:"114.7", v4_s4:"cameras, front and back", v4_ok:"3D design ready", v4_wip:"Not printed yet", v4_note:"Still to do: the estimated mass is about 355 g and the limit is 350 g, so it has to slim down. Strength is calculated, not yet tested.", v4_3d:"Open it in 3D", v4_parts:"All 14 parts, one by one", pcb_k:"03 — The board", pcb_h:"Our very own <em>PCB</em>", pcb_sub:"Goodbye, loose wires. KAIPER EchoSight v1.0 is the board we designed so all the electronics live on a single piece, made to fit the can.", pcb_t:"A 50 × 90 mm brain", pcb_p:"It stands upright in the middle of the can, screwed to the core. On the front, the modules sit over artwork of our satellite and its planet; on the back, locking connectors so nothing comes loose at launch.", pcb_1:"The brain. It replaces the Arduino Uno: more memory, less weight.", pcb_2:"The compass: tells us where the cameras are pointing.", pcb_3:"Listens to the other CanSats at 433 MHz. Receive only.", pcb_4:"Saves all the data on board, whatever happens to the radio.", pcb_5:"Two separate regulators: if the cameras fail, the primary mission carries on.", pcb_6t:"Connectors", pcb_6:"For the APC220 radio, GPS, BME280, both cameras and the lid.", pcb_lay:"2 layers", pcb_ok:"Design finished", pcb_wip:"Not manufactured yet",
   skip:"Skip to content", nav_mission:"Mission", nav_inside:"The CanSat", nav_log:"Log", nav_team:"Team", nav_connect:"Contact", nav_cta:"Sponsor us",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
   hero_lede:"A satellite the size of a soda can, falling <b>1 km</b> through an <b>invisible ocean</b>: the air. On the way down it plays a surveillance satellite, looking for space debris: mission <b>EchoSight</b>.", hero_cta3:"Talk to kAI",
@@ -947,14 +1024,14 @@ var I18N = {
   k_batt:"9 V battery", k_print:"Printed on a Bambu Lab P1S",
   pa_h:"The parachute: braking to 8–11 m/s", pa_p:"We designed and modelled it in 3D ourselves: a canopy of black and blue gores with a reinforced hem, a mesh skirt and a single anchor point on the can's lid.",
   pa_s1:"target descent speed", pa_s2:"canopy diameter", pa_s3:"of rigging to the anchor", pa_s4:"tones: black satin + Kaiper blue",
-  pa_ok:"3D design ready", pa_wip:"First drop tests done", pa_3d:"See it in 3D on the can",
-  log_k:"03 — Work in progress", log_h:"Mission <em>log</em>", log_sub:"What we've built, tested and learned. Swipe, and tap a card to see every photo.",
+  pa_ok:"3D design ready", pa_wip:"First drop tests done", pa_3d:"See it in 3D on the can", pa_sim:"Parachute simulator",
+  log_k:"04 — Work in progress", log_h:"Mission <em>log</em>", log_sub:"What we've built, tested and learned. Swipe, and tap a card to see every photo.",
   photos:"photos", open:"Open entry", new:"New", works:"Works", inprog:"In progress",
-  team_k:"04 — Team", team_h:"Four people, <em>one can</em>", team_sub:"Year-10 (4th ESO) students at Escola Vedruna Tona: electronics, structure, programming and data analysis.",
+  team_k:"05 — Team", team_h:"Four people, <em>one can</em>", team_sub:"Year-10 (4th ESO) students at Escola Vedruna Tona: electronics, structure, programming and data analysis.",
   story_s:"“Kai” means ocean in Hawaiian; the Kuiper Belt might hide oceans beneath its ice.", story_btn:"Read the letter", story_close:"Close the letter",
   letter:"Hi, I'm Matias. This project started with a name before it started with a sensor. “Kai” means ocean in Hawaiian, and it's also the name my partner and I would love to give our future son one day. So when I learned that the Kuiper Belt might hide oceans under its ice, in a place nobody can see, it felt like this project was meant to carry that name. Every reading it sends on the way down is our own small way of asking whether there's an ocean hiding somewhere nobody has looked yet.",
   sign:"— Matias, Team Kaiper",
-  ct_k:"05 — Connect with Kaiper", ct_h:"Follow us, write to us, <em>come on board</em>",
+  ct_k:"06 — Connect with Kaiper", ct_h:"Follow us, write to us, <em>come on board</em>",
   sp_k:"Sponsors", sp_h:"Help Kaiper go further", sp_sub:"Thank you to those already supporting us. Your logo travels on our website, the team T-shirt and at the competition.",
   sp_cta:"Become a sponsor", sp_slot:"Your logo here", copy:"Copy email", copied:"Email copied",
   app_k:"Kaiper apps", app_h:"Our own ground station", app_sub:"Receives the data by radio, plots it live and saves it to Excel. Works in Chrome or Edge.", app_open:"Open the app",
@@ -962,6 +1039,7 @@ var I18N = {
   title:"Kaiper · CanSat Team · ESA CanSat 2027"
  },
  zh:{
+  v4_h:"全新罐体：每一毫米都有理由", v4_p:"围绕我们自己的电路板从零重新设计。黑色菱面外壳，两侧镂空 KAIPER 字样，开机时亮起蓝光。内部的核心固定着电路板、两台相对的相机、无线电、GPS 和四节 AA 电池。", v4_s1:"直径（上限 66）", v4_s2:"高度（上限 115）", v4_s3:"个待 3D 打印的零件", v4_d1:"65.6", v4_d2:"114.7", v4_s4:"台相机，前后各一台", v4_ok:"3D 设计完成", v4_wip:"尚未打印", v4_note:"待完成：估计重量约 355 克，上限为 350 克，还需要减重。强度只是计算结果，尚未实测。", v4_3d:"打开 3D 模型", v4_parts:"全部 14 个零件", pcb_k:"03 — 电路板", pcb_h:"我们自己的 <em>PCB</em>", pcb_sub:"告别散乱的导线。KAIPER EchoSight v1.0 是我们为罐体量身设计的电路板，把所有电子元件集中在一块板上。", pcb_t:"50 × 90 毫米的大脑", pcb_p:"它竖立在罐体中央，用螺丝固定在核心上。正面是各个模块，背景是我们的卫星和行星图案；背面是带锁扣的连接器，发射时不会松脱。", pcb_1:"大脑。取代 Arduino Uno：内存更大，重量更轻。", pcb_2:"罗盘：告诉我们相机朝向哪里。", pcb_3:"在 433 MHz 监听其他 CanSat，只接收。", pcb_4:"无论无线电是否正常，都在板上保存全部数据。", pcb_5:"两个独立稳压器：即使相机故障，主要任务仍继续。", pcb_6t:"连接器", pcb_6:"连接 APC220 无线电、GPS、BME280、两台相机和顶盖。", pcb_lay:"双层", pcb_ok:"设计完成", pcb_wip:"尚未制造",
   skip:"跳到正文", nav_mission:"任务", nav_inside:"卫星", nav_log:"日志", nav_team:"团队", nav_connect:"联系", nav_cta:"赞助我们",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
   hero_lede:"一颗易拉罐大小的卫星，穿过一片<b>看不见的海洋</b>——空气，下落 <b>1 公里</b>。下落途中，它扮演监视卫星，寻找太空垃圾：这就是 <b>EchoSight</b> 任务。", hero_cta3:"和 kAI 聊聊",
@@ -989,14 +1067,14 @@ var I18N = {
   k_batt:"9V 电池", k_print:"Bambu Lab P1S 打印",
   pa_h:"降落伞：减速到 8–11 米/秒", pa_p:"我们自己设计并建模：黑蓝相间的伞面、加固的伞边、网状裙边，以及连接罐体顶盖的单一锚点。",
   pa_s1:"目标下降速度", pa_s2:"伞面直径", pa_s3:"到锚点的伞绳长度", pa_s4:"种颜色：黑色缎面 + Kaiper 蓝",
-  pa_ok:"3D 设计完成", pa_wip:"首次跌落测试已完成", pa_3d:"在罐体上查看 3D 效果",
-  log_k:"03 — 进行中", log_h:"任务<em>日志</em>", log_sub:"我们制作、测试和学到的东西。左右滑动，点击卡片查看全部照片。",
+  pa_ok:"3D 设计完成", pa_wip:"首次跌落测试已完成", pa_3d:"在罐体上查看 3D 效果", pa_sim:"降落伞模拟器",
+  log_k:"04 — 进行中", log_h:"任务<em>日志</em>", log_sub:"我们制作、测试和学到的东西。左右滑动，点击卡片查看全部照片。",
   photos:"张照片", open:"查看", new:"最新", works:"可用", inprog:"进行中",
-  team_k:"04 — 团队", team_h:"四个人，<em>一个罐</em>", team_sub:"Escola Vedruna Tona 的初中四年级学生：电子、结构、编程和数据分析。",
+  team_k:"05 — 团队", team_h:"四个人，<em>一个罐</em>", team_sub:"Escola Vedruna Tona 的初中四年级学生：电子、结构、编程和数据分析。",
   story_s:"“Kai”在夏威夷语中意为海洋；柯伊伯带的冰层下可能藏着海洋。", story_btn:"阅读信件", story_close:"关闭信件",
   letter:"大家好，我是 Matias。这个项目是先有名字，后有传感器的。“Kai”在夏威夷语中是“海洋”的意思，也是我和我的伴侣将来想给儿子取的名字。所以当我得知柯伊伯带的冰层下可能藏着海洋，而且在没人看得到的地方，我觉得这个项目就应该叫这个名字。它在下降过程中传回的每一个数据，都是我们用自己的小小方式在问：在某个还没有人查看过的地方，是不是藏着一片海洋？",
   sign:"— Matias，Kaiper 团队",
-  ct_k:"05 — 联系 Kaiper", ct_h:"关注我们，联系我们，<em>加入我们</em>",
+  ct_k:"06 — 联系 Kaiper", ct_h:"关注我们，联系我们，<em>加入我们</em>",
   sp_k:"赞助商", sp_h:"帮助 Kaiper 走得更远", sp_sub:"感谢已经支持我们的伙伴。您的标志将出现在我们的网站、团队 T 恤和比赛中。",
   sp_cta:"成为赞助商", sp_slot:"您的标志", copy:"复制邮箱", copied:"邮箱已复制",
   app_k:"Kaiper 应用", app_h:"我们自己的地面站", app_sub:"通过无线电接收数据，实时绘图并保存为 Excel。支持 Chrome 或 Edge。", app_open:"打开应用",
@@ -1015,6 +1093,33 @@ var CAN_VIEWS = [
  {img:"images/cut/v3-exploded.webp", t:L("Despiece","Esquema","Exploded","分解"), d:L("Bandeja · núcleo · portapilas · corteza","Safata · nucli · portapiles · escorça","Sled · core · battery holder · shell","托盘 · 核心 · 电池座 · 外壳")},
  {img:"images/cut/v3-lid.webp", t:L("Tapa","Tapa","Lid","顶盖"), d:L("Letras de 4 mm · SMA · interruptor","Lletres de 4 mm · SMA · interruptor","4 mm lettering · SMA · switch","4 毫米刻字 · SMA · 开关")}
 ];
+var V4_VIEWS = [
+ {img:"images/v4/v4-glow.webp", t:L("Encendida","Encesa","Powered on","开机"), d:L("El nombre brilla al arrancar","El nom brilla en engegar","The name glows at start-up","启动时名字发光")},
+ {img:"images/v4/v4-closed.webp", t:L("Cerrada","Tancada","Closed","组装"), d:L("Ventana de cámara y rejillas de aire","Finestra de càmera i reixes d'aire","Camera window and air louvres","相机窗口和通风百叶")},
+ {img:"images/v4/v4-xray.webp", t:L("Por dentro","Per dins","Inside","内部"), d:L("Placa, cámara, sensores y luces","Placa, càmera, sensors i llums","Board, camera, sensors and lights","电路板、相机、传感器和灯")},
+ {img:"images/v4/v4-cut.webp", t:L("Cortada","Tallada","Cutaway","剖面"), d:L("Las pilas detrás de la placa","Les piles darrere la placa","The cells sit behind the board","电池位于电路板后方")},
+ {img:"images/v4/v4-exploded.webp", t:L("Despiece","Esquema","Exploded","分解"), d:L("Todas las piezas y componentes","Totes les peces i components","Every part and component","所有零件与元件")},
+ {img:"images/v4/v4-lid.webp", t:L("Tapa","Tapa","Lid","顶盖"), d:L("Dos interruptores, luz, antena y anclaje","Dos interruptors, llum, antena i ancoratge","Two switches, light, antenna and anchor","两个开关、指示灯、天线和锚点")}
+];
+var PCB_VIEWS = [
+ {img:"images/pcb/pcb-front.webp", t:L("Cara delantera","Cara davantera","Front","正面"), d:L("Impresión a color sobre negro","Impressió a color sobre negre","Colour print on black","黑底彩色印刷")},
+ {img:"images/pcb/pcb-back.webp", t:L("Cara trasera","Cara posterior","Back","背面"), d:L("Conectores y componentes pequeños · render","Connectors i components petits · render","Connectors and small parts · render","连接器和小元件 · 渲染图")}
+];
+/* The 14 printed parts of Core v4 (mirrored pairs share a card) */
+var PIECES = [
+ {img:"images/v4/p-shell.webp", n:"01", t:L("Carcasa","Carcassa","Shell","外壳"), d:L("Lo protege todo. Letras caladas, rejillas y dos ventanas de cámara.","Ho protegeix tot. Lletres calades, reixes i dues finestres de càmera.","Protects everything. Cut-through letters, louvres and two camera windows.","保护一切。镂空字母、百叶和两个相机窗口。")},
+ {img:"images/v4/p-core.webp", n:"02", t:L("Núcleo y tapa","Nucli i tapa","Core and lid","核心与顶盖"), d:L("El esqueleto, en una sola pieza. De aquí cuelga el paracaídas.","L'esquelet, en una sola peça. D'aquí penja el paracaigudes.","The skeleton, in one piece. The parachute hangs from it.","一体成型的骨架，降落伞就挂在这里。")},
+ {img:"images/v4/p-battery_block.webp", n:"03", t:L("Portapilas","Portapiles","Battery holder","电池座"), d:L("Guarda las cuatro pilas AA de pie.","Guarda les quatre piles AA dretes.","Holds the four AA cells upright.","竖直固定四节 AA 电池。")},
+ {img:"images/v4/p-battery_door.webp", n:"04", t:L("Tapa de las pilas","Tapa de les piles","Battery door","电池盖"), d:L("Se quita para cambiarlas.","Es treu per canviar-les.","Comes off to swap them.","拆下即可更换电池。")},
+ {img:"images/v4/p-camera_front.webp", n:"05", t:L("Soporte de la cámara A","Suport de la càmera A","Camera A cradle","相机 A 支架"), d:L("Mira hacia delante, 10° hacia arriba.","Mira endavant, 10° amunt.","Faces forward, tilted 10° up.","朝前，上仰 10°。")},
+ {img:"images/v4/p-camera_rear.webp", n:"06", t:L("Soporte de la cámara B","Suport de la càmera B","Camera B cradle","相机 B 支架"), d:L("Mira hacia atrás, 15° hacia abajo.","Mira enrere, 15° avall.","Faces back, tilted 15° down.","朝后，下倾 15°。")},
+ {img:"images/v4/p-front_bracket.webp", n:"07", t:L("Soporte del BME280","Suport del BME280","BME280 bracket","BME280 支架"), d:L("Pone el sensor junto a las rejillas de aire.","Posa el sensor al costat de les reixes d'aire.","Puts the sensor next to the air louvres.","让传感器紧贴通风百叶。")},
+ {img:"images/v4/p-gps_tray.webp", n:"08", t:L("Bandeja del GPS","Safata del GPS","GPS tray","GPS 托盘"), d:L("Deja la antena bajo la tapa, mirando al cielo.","Deixa l'antena sota la tapa, mirant al cel.","Keeps the antenna under the lid, facing the sky.","天线置于顶盖下方，朝向天空。")},
+ {img:"images/v4/p-pcb_bar.webp", n:"09", t:L("Travesaño de la placa","Travesser de la placa","Board crossbar","电路板横梁"), d:L("Sujeta la PCB por abajo.","Subjecta la PCB per sota.","Holds the PCB from below.","从下方固定 PCB。")},
+ {img:"images/v4/p-glow_right.webp", n:"10 · 11", t:L("Cajas de luz","Caixes de llum","Light boxes","灯箱"), d:L("Dos, una por lado. Reparten la luz detrás del nombre.","Dues, una per banda. Reparteixen la llum darrere el nom.","Two, one per side. They spread light behind the name.","两个，每侧一个，在名字后方均匀布光。")},
+ {img:"images/v4/p-front_right.webp", n:"12 · 13", t:L("Difusores","Difusors","Diffusers","柔光片"), d:L("Dos, translúcidos. Hacen brillar KAIPER.","Dos, translúcids. Fan brillar KAIPER.","Two, translucent. They make KAIPER glow.","两片半透明件，让 KAIPER 发光。")},
+ {img:"images/v4/p-buzzer_holder.webp", n:"14", t:L("Soporte del zumbador","Suport del brunzidor","Buzzer holder","蜂鸣器支架"), d:L("El sonido ayuda a encontrar la lata al aterrizar.","El so ajuda a trobar la llauna en aterrar.","The sound helps us find the can after landing.","着陆后，声音帮助我们找到罐体。")}
+];
 var PARA_VIEWS = [
  {img:"images/cut/para-34.webp", t:L("Vista 3/4","Vista 3/4","3/4 view","3/4 视图"), d:L("Cúpula de gajos negros y azules","Cúpula de gaies negres i blaves","Canopy of black and blue gores","黑蓝相间的伞面")},
  {img:"images/cut/para-side.webp", t:L("Lateral","Lateral","Side","侧面"), d:L("Faldón de malla bajo el borde","Faldó de malla sota la vora","Mesh skirt under the hem","伞边下的网状裙边")},
@@ -1029,13 +1134,20 @@ var EVO = [
  {v:"v2 · 04 NOV", img:"images/cut/v2-closed.webp", alt:"images/cut/v2-cutaway.webp",
   t:L("Kaiper Core · tres piezas","Kaiper Core · tres peces","Kaiper Core · three parts","Kaiper Core · 三个部件"),
   p:L("Corteza facetada, núcleo azul con panel perforado y bandeja naranja. Es el modelo 3D de la portada.","Escorça facetada, nucli blau amb panell perforat i safata taronja. És el model 3D de la portada.","Faceted shell, blue core with a perforated panel and an orange sled. It's the 3D model on the home screen.","菱面外壳、带打孔板的蓝色核心和橙色托盘。就是首页的 3D 模型。")},
- {v:"v3 · 10 NOV", img:"images/cut/v3-closed.webp", alt:"images/cut/v3-exploded.webp", now:true,
+ {v:"v3 · 10 NOV", img:"images/cut/v3-closed.webp", alt:"images/cut/v3-exploded.webp",
   t:L("Kaiper v2 · todo encaja","Kaiper v2 · tot encaixa","Kaiper v2 · everything fits","Kaiper v2 · 完美契合"),
-  p:L("Diseñada alrededor del kit real: portapilas de 9 V, bandeja de sensores y tapa grabada «ESA CanSat 2027».","Dissenyada al voltant del kit real: portapiles de 9 V, safata de sensors i tapa gravada «ESA CanSat 2027».","Designed around the real kit: 9 V battery holder, sensor tray and a lid engraved “ESA CanSat 2027”.","围绕真实套件设计：9V 电池座、传感器托盘和刻有“ESA CanSat 2027”的顶盖。")}
+  p:L("Diseñada alrededor del kit real: portapilas de 9 V, bandeja de sensores y tapa grabada «ESA CanSat 2027».","Dissenyada al voltant del kit real: portapiles de 9 V, safata de sensors i tapa gravada «ESA CanSat 2027».","Designed around the real kit: 9 V battery holder, sensor tray and a lid engraved “ESA CanSat 2027”.","围绕真实套件设计：9V 电池座、传感器托盘和刻有“ESA CanSat 2027”的顶盖。")},
+ {v:"v4 · 24 DIC", img:"images/v4/v4-closed.webp", alt:"images/v4/v4-exploded.webp", now:true,
+  t:L("Kaiper Core v4 · el nombre brilla","Kaiper Core v4 · el nom brilla","Kaiper Core v4 · the name glows","Kaiper Core v4 · 名字会发光"),
+  p:L("14 piezas alrededor de nuestra propia PCB, con dos cámaras, cuatro pilas AA y KAIPER iluminado en los lados.","14 peces al voltant de la nostra pròpia PCB, amb dues càmeres, quatre piles AA i KAIPER il·luminat als costats.","14 parts built around our own PCB, with two cameras, four AA cells and KAIPER lit up on the sides.","围绕自研 PCB 的 14 个零件，配两台相机、四节 AA 电池，两侧 KAIPER 发光。")}
 ];
 
 /* Mission log — newest first. photos: [src, 1 if it's a cut-out render]. */
 var LOG = [
+ {date:"2026-12-24", new:true, cover:"images/ausatel/taller-1.jpg",
+  title:L("Un día en Ausatel: placa propia y lata nueva","Un dia a Ausatel: placa pròpia i llauna nova","A day at Ausatel: our own board and a new can","在 Ausatel 的一天：自研电路板与新罐体"),
+  text:L("Hemos pasado el día trabajando en las oficinas de Ausatel, nuestro patrocinador, y ha sido uno de los días que más ha avanzado el CanSat. Gracias por abrirnos la puerta.\n\nLo que hemos hecho hoy:\n• EchoSight, versión final. La pregunta ahora es si un satélite pequeño y barato puede detectar un objeto, localizarlo y saber si está activo o es candidato a basura espacial. Pasamos a dos cámaras opuestas, una Raspberry Pi Pico en lugar del Arduino Uno y cuatro pilas AA en lugar de la de 9 V.\n• Nuestra PCB. Diseño completo de la KAIPER EchoSight v1.0, de 50 × 90 mm y dos capas, con los archivos de fabricación preparados para PCBWay.\n• Los componentes. Lista de compra cerrada, pieza a pieza.\n• La lata nueva, Kaiper Core v4. 14 piezas para imprimir, hueco para cada componente y el nombre KAIPER que se ilumina. Los archivos ya están listos para la impresora.\n• Un visualizador 3D para abrirla, cortarla y montarla paso a paso.\n• Un simulador 3D del paracaídas para cortarlo, coserlo, plegarlo y soltarlo.\n\nLo que falta: fabricar la placa, imprimir la lata, bajar unos gramos (estimamos 355 y el máximo es 350) y probarlo todo de verdad.","Hem passat el dia treballant a les oficines d'Ausatel, el nostre patrocinador, i ha estat un dels dies que més ha avançat el CanSat. Gràcies per obrir-nos la porta.\n\nEl que hem fet avui:\n• EchoSight, versió final. La pregunta ara és si un satèl·lit petit i barat pot detectar un objecte, localitzar-lo i saber si està actiu o és candidat a brossa espacial. Passem a dues càmeres oposades, una Raspberry Pi Pico en lloc de l'Arduino Uno i quatre piles AA en lloc de la de 9 V.\n• La nostra PCB. Disseny complet de la KAIPER EchoSight v1.0, de 50 × 90 mm i dues capes, amb els fitxers de fabricació preparats per a PCBWay.\n• Els components. Llista de compra tancada, peça a peça.\n• La llauna nova, Kaiper Core v4. 14 peces per imprimir, un lloc per a cada component i el nom KAIPER que s'il·lumina. Els fitxers ja estan llestos per a la impressora.\n• Un visualitzador 3D per obrir-la, tallar-la i muntar-la pas a pas.\n• Un simulador 3D del paracaigudes per tallar-lo, cosir-lo, plegar-lo i deixar-lo anar.\n\nEl que falta: fabricar la placa, imprimir la llauna, baixar uns grams (n'estimem 355 i el màxim és 350) i provar-ho tot de debò.","We spent the day working at the offices of Ausatel, our sponsor, and it was one of the days the CanSat has moved forward the most. Thank you for opening your doors to us.\n\nWhat we did today:\n• EchoSight, final version. The question is now whether a small, cheap satellite can detect an object, locate it and tell whether it is active or a space debris candidate. We are moving to two opposite cameras, a Raspberry Pi Pico instead of the Arduino Uno and four AA cells instead of the 9 V battery.\n• Our PCB. Complete design of KAIPER EchoSight v1.0, 50 × 90 mm and two layers, with the manufacturing files prepared for PCBWay.\n• The components. A final shopping list, part by part.\n• The new can, Kaiper Core v4. 14 parts to print, a place for every component and a KAIPER name that lights up. The files are ready for the printer.\n• A 3D viewer to open it, slice it and assemble it step by step.\n• A 3D parachute simulator to cut, sew, fold and drop it.\n\nStill to do: manufacture the board, print the can, lose a few grams (we estimate 355 and the limit is 350) and test everything for real.","今天我们在赞助商 Ausatel 的办公室工作了一天，这是 CanSat 进展最大的日子之一。感谢你们为我们敞开大门。\n\n今天完成的工作：\n• EchoSight 最终版。现在的问题是：一颗小而便宜的卫星，能否发现并定位一个物体，并判断它是仍在工作，还是可能的太空垃圾？我们改用两台相对的相机，用 Raspberry Pi Pico 取代 Arduino Uno，用四节 AA 电池取代 9V 电池。\n• 我们的 PCB。完成 KAIPER EchoSight v1.0 的设计：50 × 90 毫米，双层，制造文件已为 PCBWay 准备好。\n• 元件。采购清单已逐项确定。\n• 新罐体 Kaiper Core v4。14 个待打印零件，每个元件都有位置，KAIPER 名字会发光。文件已可打印。\n• 3D 查看器，可以拆开、剖切并一步步组装。\n• 降落伞 3D 模拟器，可以裁剪、缝制、折叠并投放。\n\n待完成：制造电路板、打印罐体、减重几克（估计 355 克，上限 350 克），并进行真正的测试。"),
+  photos:[["images/ausatel/taller-1.jpg"],["images/ausatel/taller-2.jpg"],["images/ausatel/ausatel.jpg"],["images/pcb/pcb-front.webp",1],["images/pcb/pcb-back.webp",1],["images/v4/v4-glow.webp",1],["images/v4/v4-xray.webp",1],["images/v4/v4-cut.webp",1],["images/v4/v4-exploded.webp",1]]},
  {date:"2026-12-21", new:true, special:true, cut:true, cover:"images/kai.svg?v=2",
   badge:L("NUEVO MIEMBRO","NOU MEMBRE","NEW MEMBER","新成员"),
   title:L("kAI se une a la familia KAIPER","kAI s'uneix a la família KAIPER","kAI joins the KAIPER family","kAI 加入 KAIPER 大家庭"),
@@ -1156,7 +1268,7 @@ function setLang(l){
   $('#langCur').textContent = {zh:'中文', ar:'عربي', hi:'हिन्दी', ja:'日本語'}[l] || l.toUpperCase();
   $('#storyBtn').textContent = t($('#story').classList.contains('open') ? 'story_close' : 'story_btn');
   try{ localStorage.setItem('kaiper-lang', l); }catch(e){}
-  renderViews(); renderEvo(); renderLog(); renderSponsors();
+  renderViews(); renderPieces(); renderEvo(); renderLog(); renderSponsors();
   requestAnimationFrame(allThumbs);
 }
 $('#langBtn').addEventListener('click', function(e){ e.stopPropagation(); var o = $('#lang').classList.toggle('open'); this.setAttribute('aria-expanded', o); });
@@ -1164,7 +1276,7 @@ document.addEventListener('click', function(){ $('#lang').classList.remove('open
 $$('#lang li button').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); }); });
 
 /* ---------- hangar ---------- */
-var canIdx = 0, paraIdx = 0;
+var canIdx = 0, paraIdx = 0, v4Idx = 0, pcbIdx = 0;
 function viewer(list, idx, shot, thumbs, capT, capD, setIdx){
   var v = list[idx];
   if(shot.getAttribute('src') !== v.img){ shot.style.animation = 'none'; void shot.offsetWidth; shot.style.animation = ''; shot.src = v.img; }
@@ -1179,8 +1291,20 @@ function viewer(list, idx, shot, thumbs, capT, capD, setIdx){
   });
 }
 function renderViews(){
+  viewer(V4_VIEWS, v4Idx, $('#v4Shot'), $('#v4Thumbs'), $('#v4CapT'), $('#v4CapD'), function(i){ v4Idx = i; renderViews(); });
+  viewer(PCB_VIEWS, pcbIdx, $('#pcbShot'), $('#pcbThumbs'), $('#pcbCapT'), $('#pcbCapD'), function(i){ pcbIdx = i; renderViews(); });
   viewer(CAN_VIEWS, canIdx, $('#canShot'), $('#canThumbs'), $('#canCapT'), $('#canCapD'), function(i){ canIdx = i; renderViews(); });
   viewer(PARA_VIEWS, paraIdx, $('#paraShot'), $('#paraThumbs'), $('#paraCapT'), $('#paraCapD'), function(i){ paraIdx = i; renderViews(); });
+}
+function renderPieces(){
+  var host = $('#pieces'); host.innerHTML = '';
+  PIECES.forEach(function(p){
+    var c = el('article', 'card piece'), f = el('figure', 'pic'), im = el('img'), tx = el('div', 'tx'), b = el('b'), d = el('p');
+    im.src = p.img; im.alt = pick(p.t); im.loading = 'lazy'; f.appendChild(im);
+    f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', pick(p.t)); f.setAttribute('data-lb', p.img); f.setAttribute('data-cap', pick(p.t) + ' · ' + pick(p.d));
+    b.appendChild(el('small', '', p.n)); b.appendChild(document.createTextNode(pick(p.t))); d.textContent = pick(p.d);
+    tx.appendChild(b); tx.appendChild(d); c.appendChild(f); c.appendChild(tx); host.appendChild(c);
+  });
 }
 function renderEvo(){
   var host = $('#evo'); host.innerHTML = '';
@@ -1311,7 +1435,7 @@ function onScroll(){
 window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 var navLinks = $$('.nav a');
 var secObs = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting) navLinks.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); }); }); }, {rootMargin:'-45% 0px -50% 0px'});
-['mision','hangar','diario','equipo','conecta'].forEach(function(id){ secObs.observe(document.getElementById(id)); });
+['mision','hangar','pcb','diario','equipo','conecta'].forEach(function(id){ secObs.observe(document.getElementById(id)); });
 function toggleSheet(open){
   var s = $('#sheetnav'), b = $('#menuBtn');
   if(open === undefined) open = !s.classList.contains('open');
