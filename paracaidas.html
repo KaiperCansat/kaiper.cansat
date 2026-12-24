@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Simulador de paracaídas</title>
+<meta name="description" content="Simulador 3D del paracaídas de un CanSat: dobla, corta, cose, ata, pliega y suelta.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:16px/1.45 Saira,system-ui,sans-serif;color:#0b0b12;background:#fff;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) 310px}
+#view{position:relative;overflow:hidden;background:linear-gradient(#b9baff,#f1f1ff);touch-action:none;cursor:grab}
+canvas{position:absolute;inset:0;display:block}
+#cap{position:absolute;left:24px;top:18px;width:min(400px,calc(100% - 48px));pointer-events:none}
+h1{font-size:34px;line-height:1.05;margin:0 0 6px}
+#cap p{margin:0;font-size:17px}
+#hud{font-size:46px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.tag{position:absolute;left:0;top:0;background:#0b0b12;color:#fff;padding:1px 9px;border-radius:5px;font-weight:500;white-space:nowrap;pointer-events:none}
+aside{padding:18px;overflow:auto;border-left:1px solid #c9c9e6}
+aside label{display:block;margin-bottom:12px;font-weight:500}
+aside output{float:right;font-weight:700}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:#5050e8;cursor:pointer}
+input[type=number],select{width:100%;height:44px;font:inherit;padding:0 10px;border:1.5px solid #77778f;border-radius:6px;background:#fff;color:inherit}
+input[type=color]{width:100%;height:44px;padding:3px;border:1.5px solid #77778f;border-radius:6px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#msg{padding:10px 12px;border-radius:6px;background:#0b0b12;color:#fff;margin:0 0 14px}
+#msg.ok{background:#7070ff;color:#0b0b12}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+summary::before{content:"+";width:22px}details[open] summary::before{content:"–"}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:4px;border-bottom:1px solid #c9c9e6;text-align:right}
+footer{grid-column:1/-1;background:#0b0b12;color:#fff;padding:8px 18px 10px}
+#steps{display:flex;gap:4px;overflow-x:auto}
+button{font:inherit;font-weight:500;height:44px;padding:0 13px;border:0;border-radius:6px;background:none;color:#fff;cursor:pointer;white-space:nowrap}
+#steps button{flex:1 0 auto}
+button:hover{background:#2c2c40}
+#steps [aria-current=step],#play{background:#7070ff;color:#0b0b12}
+#bar{display:flex;gap:8px;align-items:center;margin-top:6px}#play{min-width:128px}
+:focus-visible{outline:3px solid #7070ff;outline-offset:2px}footer :focus-visible{outline-color:#fff;outline-offset:-3px}
+@media(max-width:760px){html,body{height:auto}body{display:block}#view{height:58vh;min-height:360px}aside{border:0}footer{position:sticky;bottom:0;z-index:2}#bar{flex-wrap:wrap;justify-content:space-between}#time{order:-1;flex:1 0 100%}h1{font-size:25px}#cap{left:16px;top:10px}#cap p{font-size:15px}#hud{font-size:30px}}
+</style>
+</head>
+<body>
+<div id="view"><div id="cap"><h1 id="title">Simulador de paracaídas</h1><p id="text">Cargando el 3D…</p><div id="hud"></div></div></div>
+<aside>
+  <label>Velocidad de bajada <output id="ov"></output><input id="speed" type="range" min="5" max="14" step="0.5" value="8"></label>
+  <label>Masa de la lata <output id="om"></output><input id="mass" type="range" min="200" max="500" step="5" value="330"></label>
+  <label>Altitud del lugar <output id="oa"></output><input id="alt" type="range" min="0" max="2000" step="50" value="600"></label>
+  <p id="msg" role="status"></p>
+  <label>Número de gajos<select id="n"><option>6</option><option selected>8</option><option>12</option></select></label>
+  <div class="two"><label>Color 1<input id="c1" type="color" value="#7070ff"></label><label>Color 2<input id="c2" type="color" value="#15151f"></label></div>
+  <details><summary>Medidas para cortar</summary><p id="cutinfo"></p><table id="cuts"></table></details>
+  <details><summary>Ya lo he probado de verdad</summary>
+    <p>Suéltalo ya abierto, sin viento y sin nadie debajo.</p>
+    <div class="two"><label>Altura (m)<input id="h" type="number" min="2" max="500" step="any"></label><label>Tiempo (s)<input id="t" type="number" min="0.1" step="any"></label></div>
+    <p id="fix" role="status">Escribe la altura y el tiempo de caída.</p></details>
+</aside>
+<footer><nav id="steps" aria-label="Pasos"></nav>
+<div id="bar"><button id="play">Pausa</button><button id="prev">Anterior</button><input id="time" type="range" min="0" max="10" step="0.001" value="0" aria-label="Avance de la animación"><button id="next">Siguiente</button></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),G=9.81,PI=Math.PI,SEAM=1,DROP=60,CD=.7;
+const f=(x,d=1)=>x.toLocaleString('es',{maximumFractionDigits:d}),f1=x=>x.toLocaleString('es',{minimumFractionDigits:1,maximumFractionDigits:1});
+const clamp=x=>Math.max(0,Math.min(1,x)),part=(p,a,b)=>clamp((p-a)/(b-a)),ease=x=>x*x*(3-2*x),mix=(a,b,k)=>a+(b-a)*k;
+
+// ---- Cálculo (cm salvo que se indique) ----
+let c={};
+const wid=s=>2*PI*c.R*Math.sin(Math.max(c.start,Math.min(c.len,s))/c.R)/c.n;
+function compute(){
+  const m=$('mass').value/1000,v=+$('speed').value,rho=1.225*(1-2.25577e-5*$('alt').value)**4.2559;
+  const S=2*m*G/(rho*CD*v*v),R=Math.sqrt(S/(2*PI))*100;
+  c={m,v,R,D:2*R,n:+$('n').value,start:R*Math.asin(.1),len:PI*R/2,cord:2.4*R};
+  c.down=Math.sqrt(c.cord**2-R*R);c.B=wid(c.len)+2*SEAM;c.T=c.len-c.start+2*SEAM;
+  // Caída real: el freno crece mientras se abre la tela
+  c.fall=[];let d=0,u=0,t=0;const dt=.01;
+  while(d<DROP){c.fall.push([d,u]);const o=ease(part(t,.3,1));u+=(G-G*(u/v)**2*Math.max(o*o,.02))*dt;d+=u*dt;t+=dt}
+  c.fall.push([DROP,u]);c.time=t;
+}
+// h = v²/g · ln cosh(g·t/v), desde parado y con la tela abierta
+const fallen=(v,t)=>{const x=G*t/v;return v*v/G*(x-Math.LN2+Math.log1p(Math.exp(-2*x)))};
+const terminal=(h,t)=>{if(h>=G*t*t/2*.98)return null;let a=.01,b=200;for(let i=0;i<80;i++){const q=(a+b)/2;fallen(q,t)<h?a=q:b=q}return a};
+
+// ---- Geometría de la tela ----
+const spin=(x,y,z,a)=>[x*Math.cos(a)+z*Math.sin(a),y,z*Math.cos(a)-x*Math.sin(a)];
+// Tela sobre la mesa, doblada por la línea central
+const sheet=(w,s,fold)=>{const a=fold*PI,z=s-(c.start+c.len)/2;return w<0?[w*Math.cos(a),-w*Math.sin(a)+.2*fold,z]:[w,0,z]};
+// Cúpula cosida hasta s0; el resto de cada gajo sigue recto
+function dome(j,s,w,s0,spread){
+  const R=c.R,a0=Math.min(s,s0)/R,over=Math.max(0,s-s0),r=R*Math.sin(a0)+over*Math.cos(a0);
+  const drop=x=>{const a=Math.min(x,s0)/R;return R*(1-Math.cos(a))+Math.max(0,x-s0)*Math.sin(a)};
+  const q=s0?Math.max(.001,1-over/(c.len*.3)):.001,b=r/q;
+  return spin(b*Math.sin(w/b),drop(c.len)-drop(s),r-b*(1-Math.cos(w/b))-(1-spread)*(c.start+c.len)/2,2*PI*j/c.n*spread);
+}
+// Tela en pila: gajos a cada lado, lados hacia dentro y acordeón en cuatro
+function stack(j,s,w,half,sides,zig){
+  const right=j<c.n/2?1:-1,h=half/2;let x=Math.abs(w),z=((j%(c.n/2))*2+(w>0?1:0))*.05;
+  if(x>h){const a=sides*PI*.97,top=c.n*.05,d=x-h,k=z-top;x=h+d*Math.cos(a)-k*Math.sin(a)*.2;z=top+d*Math.sin(a)+k*Math.cos(a)}
+  const seg=(c.len-c.start)/4,u=Math.max(0,s-c.start),i=Math.min(3,Math.floor(u/seg+1e-6)),a=zig*1.42,l=u-i*seg,up=i%2;
+  const y=u*Math.cos(a),fz=(up?seg-l:l)*Math.sin(a)-seg/2*Math.sin(a);
+  return [right*x,(c.len-c.start)*Math.cos(a)-y+z*Math.sin(a)*(up?1:-1)*.5,fz+z*Math.cos(a)];
+}
+function canopy(j,s,w,half,P){
+  const a=dome(j,s,w,P.zip*c.len,P.spread);
+  if(P.pack){const k=ease(part(P.pack,0,.45)),b=stack(j,s,w,half,ease(part(P.pack,.45,.68)),ease(part(P.pack,.68,1)));for(let i=0;i<3;i++)a[i]=mix(a[i],b[i],k)}
+  a[1]+=P.y;return a;
+}
+
+// ---- Pasos ----
+const full=()=>({kind:1,spread:1,zip:1,hem:1,cords:1,can:1,y:c.down+1.5});
+const STEPS=[
+ ['Diseña',()=>5,()=>`Mueve los controles y mira cómo cambia. Para ${f(c.v)} m/s, la boca mide ${f(c.D)} cm.`,()=>full()],
+ ['Dobla',()=>3.5,()=>`Corta un rectángulo de ${f(c.B)} × ${f(c.T)} cm y dóblalo por la mitad a lo largo.`,p=>({kind:0,fold:ease(part(p,.2,.9)),cut:0,mat:1})],
+ ['Corta',()=>6,()=>'Corta las dos capas a la vez, siguiendo la línea. Así los dos lados salen iguales.',p=>({kind:0,fold:1,cut:part(p,.05,.85),away:part(p,.85,1),mat:1})],
+ ['Abre',()=>3,()=>'Desdobla la tela. Ya tienes un gajo, con 1 cm de margen para coser.',p=>({kind:0,fold:1-ease(part(p,.1,.8)),cut:1,away:1,mat:1})],
+ ['Repite',()=>4,()=>`Haz ${c.n} gajos iguales, la mitad de cada color, y ponlos en estrella.`,p=>({kind:1,spread:ease(part(p,.1,.9)),zip:0,edge:1-ease(part(p,.6,1)),y:0,mat:1})],
+ ['Cose',()=>7,()=>'Une los bordes de arriba abajo. Al coserlos, la tela plana se curva sola. Deja abierto el agujero del centro.',p=>({kind:1,spread:1,zip:ease(part(p,.05,.95)),needle:p<.95,y:0,mat:1})],
+ ['Remata',()=>4,()=>`Dobla y cose el borde. Refuerza los ${c.n} puntos donde irán las cuerdas.`,p=>({kind:1,spread:1,zip:1,hem:part(p,.05,.9),y:0,mat:1})],
+ ['Ata',()=>5,()=>`Ata ${c.n} cuerdas iguales de ${f(c.cord)} cm, más 10 cm para nudos. Júntalas en una anilla y engánchala a la lata.`,p=>{const k=ease(part(p,0,.3));return{...full(),y:mix(0,c.down+1.5,k),cords:part(p,.3,.7),can:ease(part(p,.7,1)),mat:1-k}}],
+ ['Pliega',()=>8,()=>`Apila los gajos, ${c.n/2} a cada lado. Mete los lados hacia dentro y dobla en acordeón, en cuatro partes.`,p=>{const k=part(p,.04,.94);return{...full(),pack:k,y:mix(c.down+1.5,.9,ease(part(k,.2,1)))}}],
+ ['Suelta',()=>c.time+1.2,()=>'Caída desde 60 m a tiempo real.',p=>{const t=Math.min(c.time,p*(c.time+1.2)),o=ease(part(t,.3,1));return{...full(),t,pack:1-o,y:mix(.9,c.down+1.5,o)}}]
+];
+
+function boot(){
+const view=$('view'),ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,1.5));view.prepend(ren.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,1,20000),V=(x,y,z)=>new THREE.Vector3(x,y,z);
+scene.add(new THREE.HemisphereLight(0xffffff,0x9090c0,.75));const sun=new THREE.DirectionalLight(0xffffff,.65);sun.position.set(-40,90,60);scene.add(sun);
+const rig=new THREE.Group();scene.add(rig);
+const NU=8,NV=20;
+function grid(){
+  const g=new THREE.BufferGeometry(),ix=[];
+  for(let i=0;i<NV;i++)for(let k=0;k<NU;k++){const a=i*(NU+1)+k,b=a+NU+1;ix.push(a,b,a+1,b,b+1,a+1)}
+  g.setIndex(ix);g.setAttribute('position',new THREE.BufferAttribute(new Float32Array((NU+1)*(NV+1)*3),3));
+  const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({side:THREE.DoubleSide}));m.frustumCulled=false;rig.add(m);return m;
+}
+function fill(m,fn){const A=m.geometry.attributes.position;let o=0;for(let i=0;i<=NV;i++)for(let k=0;k<=NU;k++){A.array.set(fn(i/NV,k/NU*2-1),o);o+=3}A.needsUpdate=true;m.geometry.computeVertexNormals();m.visible=true}
+const gores=[...Array(12)].map(grid),waste=[grid(),grid()];
+// Hilo, cuerdas y agujas: cilindros entre dos puntos
+const UP=V(0,1,0),q=new THREE.Quaternion(),M=new THREE.Matrix4();
+function rods(color,max){
+  const m=new THREE.InstancedMesh(new THREE.CylinderGeometry(1,1,1,6),new THREE.MeshLambertMaterial({color}),max);m.frustumCulled=false;rig.add(m);
+  return{m,start(){m.count=0},add(a,b,r){if(m.count>=max)return;const A=V(...a),d=V(...b).sub(A),l=d.length()||.001;q.setFromUnitVectors(UP,d.clone().divideScalar(l));M.compose(A.addScaledVector(d,.5),q,V(r,l,r));m.setMatrixAt(m.count++,M)},end(){m.instanceMatrix.needsUpdate=true}};
+}
+const thread=rods(0xffffff,900),cord=rods(0x2b2b38,40),steel=rods(0xff3d7f,14);
+const box=(w,h,d,col)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:col}));
+const can=new THREE.Group();{
+  const cyl=(r,h,y,col)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,40),new THREE.MeshLambertMaterial({color:col}));m.position.y=y;can.add(m)};
+  cyl(3.3,11.5,-5.75,0x22222e);cyl(3.34,2.6,-4,0x7070ff);cyl(3.34,.5,-.2,0xffffff);cyl(3.34,.5,-11.2,0xffffff)}
+rig.add(can);
+const cutter=new THREE.Group(),blades=[1,-1].map(k=>{
+  const g=new THREE.Group(),b=box(.55,.18,6,0x55586e),h=new THREE.Mesh(new THREE.TorusGeometry(1.15,.32,8,24),new THREE.MeshLambertMaterial({color:0xff3d7f})),a=box(.5,.22,3,0xff3d7f);
+  b.position.z=2.6;a.position.set(k*.5,0,-1.6);a.rotation.y=-k*.3;h.rotation.x=PI/2;h.position.set(k*1.15,0,-3.9);g.add(b,a,h);cutter.add(g);return g});rig.add(cutter);
+const mat=new THREE.Group(),board=box(1,.5,1,0xe4e4ff),lines=new THREE.GridHelper(80,80,0x7070ff,0xb8b8ee);lines.position.y=.28;board.scale.set(80,1,80);mat.add(board,lines);scene.add(mat);
+// Suelo y poste con una marca cada medio metro
+const land=new THREE.Group(),ground=new THREE.Mesh(new THREE.CircleGeometry(9000,40),new THREE.MeshLambertMaterial({color:0x9c9ce0}));ground.rotation.x=-PI/2;land.add(ground);
+const tiles=new THREE.GridHelper(6000,60,0xffffff,0xc6c6f5);tiles.position.y=1;land.add(tiles);
+const pole=box(2,DROP*100,2,0xffffff);pole.position.y=DROP*50;land.add(pole);
+{const marks=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshLambertMaterial({color:0x15151f}),DROP*2+1);for(let i=0;i<=DROP*2;i++){M.compose(V(3,i*50,0),new THREE.Quaternion(),V(i%2?5:10,1.4,2.4));marks.setMatrixAt(i,M)}marks.frustumCulled=false;land.add(marks)}
+scene.add(land);
+const tags=[...Array(4)].map(()=>{const e=document.createElement('div');e.className='tag';view.append(e);return e});
+
+let T=0,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,yaw=.45,tilt=0,zoom=1,look=null,last=0,dirty=true,shown=-1;
+function render(dt){
+  const i=Math.min(STEPS.length-1,Math.floor(T)),p=T-i,P=STEPS[i][3](p),lab=[],edge=P.kind?(P.edge||0)*SEAM:SEAM;
+  const half=s=>wid(s)/2+edge,row=v=>mix(c.start-edge,c.len+edge,v);
+  [...gores,...waste].forEach(m=>m.visible=false);thread.start();cord.start();steel.start();cutter.visible=false;
+  can.visible=P.can>0;rig.rotation.set(0,0,0);rig.position.set(0,0,0);
+  if(!P.kind){
+    fill(gores[0],(v,u)=>sheet(u*half(row(v)),row(v),P.fold));
+    const a=c.start-SEAM,sc=mix(a,c.len+SEAM,P.cut);
+    if(!(P.away>=1))waste.forEach((m,k)=>fill(m,(v,u)=>{const s=row(v),w=mix(half(s),c.B/2,(u+1)/2),o=sheet(k?-w:w,s,P.fold),g=Math.max(0,sc-s);o[0]+=(g*.12+(P.away||0)*c.B)*(P.fold>.5||!k?1:-1);o[1]+=g*.05;return o}));
+    const top=s=>{const o=sheet(-half(s),s,P.fold);o[1]+=.25;return o};
+    if(i<3)for(let k=0;k<26;k++){const s=mix(a,c.len+SEAM,k/26),e=s+c.T/52;if(s>=sc&&P.fold>.98)thread.add(top(s),top(e),.12)}
+    if(i===2&&P.cut<1){const A=top(sc),B=top(sc+.3);cutter.visible=true;cutter.position.set(A[0],A[1]+.3,A[2]);cutter.rotation.y=Math.atan2(B[0]-A[0],B[2]-A[2]);const o=.12+.2*Math.abs(Math.sin(P.cut*34));blades[0].rotation.y=o;blades[1].rotation.y=-o}
+    if(i===1){lab.push([[P.fold<.5?0:c.B/4,0,c.T/2+2],f(P.fold<.5?c.B:c.B/2)+' cm']);lab.push([[c.B/2+3,0,0],f(c.T)+' cm'])}
+    if(i===3)lab.push([[0,0,c.T/2+2],f(c.B)+' cm'],[[0,0,-c.T/2-1.5],f(wid(c.start)+2*SEAM)+' cm'],[[c.B/2+3,0,0],f(c.T)+' cm']);
+  }else{
+    const at=(j,s,w)=>canopy(j,s,w,Math.max(half(s),.01),P),n=c.n,s0=P.zip*c.len;
+    for(let j=0;j<n;j++)fill(gores[j],(v,u)=>{const s=row(v),o=at(j,s,u*half(s));if(P.spread<1)o[1]+=j*.12*(1-P.spread);return o});
+    const out=(o,k)=>{const y=P.y;return[o[0]*k,(o[1]-y)*k+y,o[2]*k]};
+    if(!P.pack){
+      for(let j=0;j<n;j++)for(let k=0;k<22;k++){const s=mix(c.start,c.len,k/22);if(s<s0)thread.add(out(at(j,s,wid(s)/2),1.008),out(at(j,s+c.len/46,wid(s+c.len/46)/2),1.008),.13)}
+      if(P.needle)for(let j=0;j<n;j++){const s=Math.max(c.start,s0),a=at(j,s,wid(s)/2),b=[a[0]*1.12,a[1]+3.5,a[2]*1.12];steel.add(a,b,.2)}
+      const N=n*10;for(let k=0;k<N*(P.hem||0);k++){const j=Math.floor(k/10),h=wid(c.len),w=((k%10)/10-.5)*h;for(const s of[c.len-.7,c.start+.35]){const g=wid(s)/h;thread.add(out(at(j,s,w*g),1.01),out(at(j,s,(w+h*.055)*g),1.01),.12)}}
+      for(let j=0;j<n*(P.hem||0);j++)thread.add(out(at(j,c.len-1.7,wid(c.len-1.7)/2),1.01),out(at(j,c.len,wid(c.len)/2),1.01),.42);
+    }
+    if(P.cords){const knot=[0,1.5,0];for(let j=0;j<n;j++){const a=at(j,c.len,wid(c.len)/2);cord.add(a,a.map((x,k)=>mix(x,knot[k],P.cords)),.13)}}
+    if(P.can){can.position.set((1-P.can)*-30,0,0);if(P.can>=1)cord.add([0,0,0],[0,1.5,0],.4)}
+    if(i===0)lab.push([[0,P.y-1.5,c.R],f(c.D)+' cm'],[[7,-6,0],f(c.m*1000,0)+' g'],[[c.R*.62,P.y*.5,0],f(c.cord)+' cm']);
+    if(i===6)lab.push([[0,0,c.R+2],f(c.D)+' cm']);
+    if(i===7&&P.cords>=1)lab.push([[c.R*.62,P.y*.5,0],f(c.cord)+' cm']);
+  }
+  thread.end();cord.end();steel.end();
+  mat.visible=P.mat>0;mat.position.y=-.45-(1-(P.mat||0))*70;
+  land.visible=i===9;let hud='';
+  if(land.visible){
+    const[d,v]=c.fall[Math.min(c.fall.length-1,Math.round(P.t*100))],down=d>=DROP;
+    land.position.set(-c.R-14,-11.6-(DROP-d)*100,-10);rig.rotation.z=down?0:.06*Math.sin(P.t*2.2);
+    hud=down?`Llega a ${f1(v)} m/s en ${f1(c.time)} s`:`${f1(v)} m/s · ${f(DROP-d,0)} m`;
+    const m=Math.round(DROP-d);if(m>=0)lab.push([[land.position.x+11,land.position.y+m*100,-10],m+' m']);
+  }
+  $('hud').textContent=hud;
+  if(shown!==i){shown=i;$('title').textContent=STEPS[i][0];[...$('steps').children].forEach((b,k)=>k===i?(b.setAttribute('aria-current','step'),$('steps').scrollLeft=b.offsetLeft-60):b.removeAttribute('aria-current'))}
+  const say=STEPS[i][2]();if($('text').textContent!==say)$('text').textContent=say;
+  $('time').value=T;$('play').textContent=playing?'Pausa':T>=STEPS.length-.001?'Repetir':'Reproducir';
+  // Cámara: encuadre por paso, con la vista que elija la persona
+  const tall=c.R+c.down+15,hang=i===0||i>=7,want=hang?{y:(c.R+c.down-10)/2,e:tall*1.12,w:c.D+12,a:.16}:i<4?{y:0,e:c.T*1.35,w:c.B+12,a:1.05}:{y:i>4?c.R*.35:0,e:c.len*2.3,w:c.len*2.2,a:.72};
+  if(i===8){const k=ease(part(P.pack,.3,1));want.y=mix(want.y,-2,k);want.e=mix(want.e,26,k);want.a=mix(want.a,.45,k)}
+  if(!look)look={...want};const k=dt?1-Math.exp(-dt*4):1;for(const x in want)look[x]=mix(look[x],want[x],k);
+  const W=view.clientWidth,H=view.clientHeight,tan=Math.tan(16*PI/180),dist=Math.max(look.e/.82,look.w*H/W)/2/tan*zoom+c.R*.5,a=Math.max(-.2,Math.min(1.5,look.a+tilt));
+  const cy=look.y+look.e*.07;cam.position.set(dist*Math.cos(a)*Math.sin(yaw),cy+dist*Math.sin(a),dist*Math.cos(a)*Math.cos(yaw));cam.lookAt(0,cy,0);cam.updateMatrixWorld();
+  ren.render(scene,cam);
+  tags.forEach((e,k)=>{const l=lab[k];e.hidden=!l;if(!l)return;const v=V(...l[0]).project(cam);e.textContent=l[1];e.style.transform=`translate(${(v.x+1)*W/2}px,${(1-v.y)*H/2}px) translate(-50%,-50%)`});
+  return Object.keys(want).some(x=>Math.abs(look[x]-want[x])>.02);
+}
+function tick(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing){const i=Math.min(STEPS.length-1,Math.floor(T));T+=dt/STEPS[i][1]();if(T>=STEPS.length-.0005){T=STEPS.length-.0005;playing=false}dirty=true}
+  if(dirty)dirty=render(dt); // en pausa no gasta batería
+  requestAnimationFrame(tick);
+}
+const go=(t,run)=>{T=Math.max(0,Math.min(STEPS.length-.0005,t));playing=run;dirty=true};
+$('steps').innerHTML=STEPS.map(s=>`<button>${s[0]}</button>`).join('');
+[...$('steps').children].forEach((b,i)=>b.onclick=()=>go(i,true));
+$('play').onclick=()=>go(T>=STEPS.length-.001?0:T,!playing);
+$('prev').onclick=()=>go(Math.floor(T)-1,true);$('next').onclick=()=>go(Math.min(STEPS.length-1,Math.floor(T)+1),true);
+$('time').max=STEPS.length-.0005;$('time').oninput=e=>go(+e.target.value,false);
+const fingers=new Map();let pinch=0;
+view.onpointerdown=e=>{view.setPointerCapture(e.pointerId);fingers.set(e.pointerId,[e.clientX,e.clientY]);pinch=0};
+view.onpointermove=e=>{const o=fingers.get(e.pointerId);if(!o)return;if(fingers.size===1){yaw-=(e.clientX-o[0])*.008;tilt+=(e.clientY-o[1])*.006}fingers.set(e.pointerId,[e.clientX,e.clientY]);if(fingers.size===2){const[a,b]=[...fingers.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)setZoom(pinch/d);pinch=d}tilt=Math.max(-1.3,Math.min(1.3,tilt));dirty=true};
+view.onpointerup=view.onpointercancel=e=>fingers.delete(e.pointerId);
+const setZoom=k=>{zoom=Math.max(.4,Math.min(2.5,zoom*k));dirty=true};
+view.addEventListener('wheel',e=>{e.preventDefault();setZoom(Math.exp(e.deltaY*.001))},{passive:false});
+new ResizeObserver(()=>{ren.setSize(view.clientWidth,view.clientHeight);cam.aspect=view.clientWidth/view.clientHeight;cam.updateProjectionMatrix();dirty=true}).observe(view);
+paint=()=>{gores.forEach((m,j)=>m.material.color.set($(j%2?'c2':'c1').value));waste.forEach(m=>m.material.color.set($('c1').value));dirty=true};
+paint();requestAnimationFrame(t=>{last=t;tick(t)});
+}
+
+let paint=()=>{};
+function update(){
+  compute();
+  $('ov').textContent=f(c.v)+' m/s';$('om').textContent=f(c.m*1000,0)+' g';$('oa').textContent=$('alt').value+' m';
+  const lo=c.v*Math.sqrt(CD/.77),hi=c.v*Math.sqrt(CD/.62),ok=lo>=8&&hi<=12;$('msg').className=ok?'ok':'';
+  $('msg').textContent=`En la realidad, entre ${f(lo)} y ${f(hi)} m/s. `+(ok?'Dentro de los 8–12 m/s de las bases.':lo<8?'Puede bajar de los 8 m/s mínimos de las bases.':'Puede pasar de los 12 m/s máximos de las bases.');
+  $('cutinfo').textContent=`Tela doblada, medido desde el doblez. Incluye 1 cm de margen. Haz ${c.n} piezas.`;
+  $('cuts').innerHTML='<tr><th>Desde arriba</th><th>Desde el doblez</th></tr>'+[...Array(9)].map((_,i)=>{const y=c.T*i/8;return`<tr><td>${f1(y)} cm</td><td><b>${f1(wid(c.start-SEAM+y)/2+SEAM)} cm</b></td></tr>`}).join('');
+  const h=+$('h').value,t=+$('t').value;
+  if(h>0&&t>0){const v=terminal(h,t);$('fix').textContent=v?`Baja a ${f(v)} m/s. Para ${f(c.v)} m/s, multiplica su diámetro por ${f(v/c.v,2)}.`:'Con ese tiempo casi no frenó. Revisa las medidas y repite.'}
+  else $('fix').textContent='Escribe la altura y el tiempo de caída.';
+  paint();
+}
+['speed','mass','alt','n','c1','c2','h','t'].forEach(i=>$(i).addEventListener('input',update));
+update();
+// Comprobaciones: los gajos cosidos encajan y la caída llega a la velocidad pedida
+{const a=dome(0,c.len*.6,wid(c.len*.6)/2,c.len,1),b=dome(1,c.len*.6,-wid(c.len*.6)/2,c.len,1);
+console.assert(Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<1e-6,'costura');
+console.assert(Math.abs(c.fall[c.fall.length-1][1]-c.v)<.1,'velocidad');
+console.assert(Math.abs(terminal(fallen(8,2.5),2.5)-8)<1e-6,'prueba')}
+try{boot()}catch(e){console.error(e);$('text').textContent='No se ha podido abrir el 3D. Usa Chrome actualizado y con conexión, y recarga la página.'}
+}
+</script>
+</body>
+</html>
