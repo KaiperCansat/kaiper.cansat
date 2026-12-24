@@ -142,7 +142,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .stage.exploded .tag3d.ex,.stage.para .tag3d.pa{opacity:1}
 .tag3d b{color:var(--text);font-weight:500}
 .tag3d i{width:8px;height:8px;border-radius:2px;display:inline-block}
-.t-core{top:20%;right:0}.t-shell{top:48%;right:0}.t-sled{top:72%;right:0}.t-para{top:16%;right:0}.t-para2{top:24%;right:0}
+.t-core{top:20%;right:0}.t-guts{top:48%;right:0}.t-shell{top:76%;right:0}.t-para{top:16%;right:0}.t-para2{top:24%;right:0}
 .drag-hint{position:absolute;top:5%;right:3%;font:500 11px var(--mono);color:var(--dim);letter-spacing:.06em}
 
 /* ticker */
@@ -447,7 +447,7 @@ footer a:hover{color:var(--text)}
   .b-app{grid-template-columns:1fr}
   .bento{gap:10px}
   .b-soc{padding:14px 10px;gap:10px;min-width:0}.b-soc .ic{width:40px;height:40px;border-radius:13px}.b-soc b{font-size:clamp(10.5px,3.3vw,14px);letter-spacing:-.01em}.b-soc span span{display:none}
-  .t-core,.t-shell,.t-sled,.t-para,.t-para2,.drag-hint{display:none}
+  .t-core,.t-shell,.t-guts,.t-para,.t-para2,.drag-hint{display:none}
   .rail{grid-auto-columns:82%}
   .ver{grid-template-columns:44px 1fr}.ver .chip{grid-column:2;justify-self:start}
   .social .handle{display:none}
@@ -567,11 +567,11 @@ footer a:hover{color:var(--text)}
     <div class="stage rv d2" id="stage">
       <div class="orbit" aria-hidden="true"></div><div class="orbit o2" aria-hidden="true"></div>
       <canvas id="can3d" role="img" aria-label="Modelo 3D de Kaiper Core" data-i18n-aria="hero_3d"></canvas>
-      <img class="fallback" src="images/cut/v2-closed.webp" alt="">
+      <img class="fallback" src="images/v4/v4-glow.webp" alt="">
       <span class="drag-hint" aria-hidden="true" data-i18n="drag">↻ ARRASTRA PARA GIRAR</span>
-      <span class="tag3d ex t-core" aria-hidden="true"><i style="background:#1f4fd8"></i><b data-i18n="p_core">Núcleo</b></span>
-      <span class="tag3d ex t-shell" aria-hidden="true"><i style="background:#dfe3ea"></i><b data-i18n="p_shell">Corteza</b></span>
-      <span class="tag3d ex t-sled" aria-hidden="true"><i style="background:#f06d1f"></i><b data-i18n="p_sled">Bandeja</b></span>
+      <span class="tag3d ex t-core" aria-hidden="true"><i style="background:#7070ff"></i><b data-i18n="p_core">Núcleo</b></span>
+      <span class="tag3d ex t-guts" aria-hidden="true"><i style="background:#3d7bff"></i><b data-i18n="tag_guts"></b></span>
+      <span class="tag3d ex t-shell" aria-hidden="true"><i style="background:#4a4d5a"></i><b data-i18n="p_shell">Corteza</b></span>
       <span class="tag3d pa t-para" aria-hidden="true"><i style="background:#0594cc"></i><b data-i18n="tag_para">Paracaídas · Ø ≈ 34 cm</b></span>
       <span class="tag3d pa t-para2" aria-hidden="true"><i style="background:#888"></i><b data-i18n="tag_scale">A escala real</b></span>
       <div class="seg" role="group" aria-label="Vista" id="viewSeg">
@@ -615,7 +615,7 @@ footer a:hover{color:var(--text)}
           <span class="m-label" data-i18n="mp_label">Misión primaria</span>
           <h3 class="m-title" data-i18n="mp_title"></h3>
           <p data-i18n="mp_p"></p>
-          <div class="sensors"><span class="chip">BMP180</span><span class="chip">DHT22</span><span class="chip">GPS</span><span class="chip">APC220</span><span class="chip">microSD</span></div>
+          <div class="sensors"><span class="chip">BME280</span><span class="chip">GPS</span><span class="chip">APC220</span><span class="chip">microSD</span></div>
         </article>
         <p class="m-label rv" style="margin-top:6px" data-i18n="ms_label">Misión secundaria</p>
         <article class="card rv d1" id="echosight">
@@ -903,13 +903,14 @@ footer a:hover{color:var(--text)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/liquid-glass.js"></script>
-<script src="i18n-extra.js"></script>
+<script src="i18n-extra.js?v=2"></script>
 <script>
 /* =========================================================
    CONTENT — edit texts here (es · ca · en · zh)
    ========================================================= */
 var I18N = {
  es:{
+  tag_guts:"Placa, cámaras y pilas",
   v4_h:"La lata nueva: cada milímetro tiene su porqué", v4_p:"Rediseñada de cero alrededor de nuestra propia placa. Corteza negra facetada con el nombre KAIPER calado de lado a lado, que se ilumina en azul al encenderla. Dentro, un núcleo que sujeta la placa, dos cámaras opuestas, la radio, el GPS y cuatro pilas AA.", v4_s1:"de diámetro (máximo 66)", v4_s2:"de alto (máximo 115)", v4_s3:"piezas para imprimir en 3D", v4_d1:"65,6", v4_d2:"114,7", v4_s4:"cámaras, delante y detrás", v4_ok:"Diseño 3D listo", v4_wip:"Pendiente de imprimir", v4_note:"Lo que nos falta: el peso estimado es de unos 355 g y el máximo es 350 g, así que toca adelgazarla. La resistencia está calculada, todavía no probada.", v4_3d:"Abrirla en 3D", v4_parts:"Las 14 piezas, una a una", pcb_k:"03 — La placa", pcb_h:"Nuestra propia <em>PCB</em>", pcb_sub:"Adiós a los cables sueltos. La KAIPER EchoSight v1.0 es la placa que hemos diseñado para que toda la electrónica viva en una sola pieza, hecha a medida de la lata.", pcb_t:"Un cerebro de 50 × 90 mm", pcb_p:"Va de pie en el centro de la lata, atornillada al núcleo. Delante, los módulos sobre un dibujo de nuestro satélite y su planeta; detrás, los conectores con bloqueo para que nada se suelte en el lanzamiento.", pcb_1:"El cerebro. Sustituye al Arduino Uno: más memoria y menos peso.", pcb_2:"La brújula: dice hacia dónde miran las cámaras.", pcb_3:"Escucha a los otros CanSats a 433 MHz. Solo recibe.", pcb_4:"Guarda todos los datos a bordo, pase lo que pase con la radio.", pcb_5:"Dos reguladores separados: si fallan las cámaras, la misión primaria sigue.", pcb_6t:"Conectores", pcb_6:"Para la radio APC220, el GPS, el BME280, las dos cámaras y la tapa.", pcb_lay:"2 capas", pcb_ok:"Diseño terminado", pcb_wip:"Pendiente de fabricar",
   skip:"Saltar al contenido", nav_mission:"Misión", nav_inside:"El CanSat", nav_log:"Diario", nav_team:"Equipo", nav_connect:"Contacto", nav_cta:"Patrocínanos",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
@@ -922,11 +923,11 @@ var I18N = {
   mis_sub:"Alrededor de la Tierra hay miles de fragmentos que ya no sirven para nada y que amenazan a los satélites. En nuestro vuelo, Kaiper es el satélite de vigilancia y los otros 5 CanSats hacen de fragmentos: queremos detectarlos, identificarlos y localizarlos.",
   mp_label:"Misión primaria · obligatoria", mp_title:"Temperatura y presión, del cohete al suelo",
   mp_p:"Kaiper mide la temperatura y la presión del aire durante la caída y lo envía por radio a nuestra estación de tierra cada segundo. Todo queda guardado también en la microSD, pase lo que pase con la radio.",
-  ms_label:"Misión secundaria · <b>EchoSight</b> · detección de basura espacial", ms_name_t:"¿Por qué <b>EchoSight</b>?", ms_name_p:"Un delfín encuentra lo que no ve escuchando ecos. Kaiper hace lo mismo en su <b>océano invisible</b>. <b>Echo</b> son las señales de radio de los otros CanSats, el rastro que dejan al hablar con su estación de tierra. <b>Sight</b> es lo que ve nuestra cámara. Ningún sentido basta solo: la radio dice <i>quién</i> es y la foto dice <i>dónde</i> está. Nuestra pregunta científica es si con los dos sentidos identificamos más fragmentos que solo con fotos. Es lo mismo que le pasa a un satélite de vigilancia real: con un solo sensor se le escapan objetos.",
-  l1_q:"¿Quién está ahí arriba?", l1_t:"Detectar con fotos y radio", l1_p:"Una cámara ESP32-CAM hace una foto por segundo y la guarda en su propia microSD. A la vez, un receptor CC1101 (433 MHz) escucha por turnos los canales de los otros equipos y mide la intensidad. Un CanSat cuenta como detectado si sale en una foto o si recibimos su señal.", l1_s:"Dos sentidos",
-  l2_q:"¿Quién es cada uno?", l2_t:"Identificar cada fragmento", l2_p:"Cada equipo se reconoce por su paracaídas o por su canal de radio, y solo se cuenta una vez. Nuestra nota es clara: cuántos de los 5 identificamos, comparando solo fotos contra fotos más radio.", l2_s:"Se puede medir",
-  l3_q:"¿Dónde está?", l3_t:"Localizar y analizar en tierra", l3_p:"La foto y la IMU BNO055, que tiene magnetómetro, nos dan la dirección. El tamaño del paracaídas en la imagen nos da la distancia. El Arduino envía la hora a la cámara para casar cada foto con los datos del mismo instante.", l3_s:"Ciencia que puede fallar",
-  why_3:"Límites que ya conocemos, calculados y aún sin probar: la cámara solo será útil hasta unos 50–100 m, y dar una vuelta a los 5 canales de radio tarda unos 6 s. Por eso la radio sirve para identificar y la foto para medir la distancia.",
+  ms_label:"Misión secundaria · <b>EchoSight</b> · detección de basura espacial", ms_name_t:"¿Por qué <b>EchoSight</b>?", ms_name_p:"Un delfín encuentra lo que no ve escuchando ecos. Kaiper hace lo mismo en su <b>océano invisible</b>. <b>Sight</b> es lo que ven nuestras dos cámaras: <i>dónde</i> está un objeto. <b>Echo</b> es la radio: si ese objeto <i>emite</i> o está en silencio. Nuestra pregunta científica: ¿puede un satélite pequeño y barato detectar un objeto, localizarlo y saber si está activo o es candidato a basura espacial?",
+  l1_q:"¿Quién está ahí arriba?", l1_t:"Detectar con dos cámaras", l1_p:"Dos cámaras XIAO ESP32S3 Sense, una delante y otra detrás, harán unas 2 fotos por segundo. Objetivo: ver al menos el 80 % de los paracaídas a 50 m, con un 5 % de falsas alarmas como máximo.", l1_s:"≥ 80 % · 50 m",
+  l2_q:"¿Dónde está?", l2_t:"Localizar con la foto", l2_p:"La posición en la foto y la brújula BNO055 dan la dirección. El tamaño del paracaídas da la distancia. Objetivo: un error mediano de distancia del 20 % o menos, hasta 50 m.", l2_s:"≤ 20 % · 50 m",
+  l3_q:"¿Activo o basura?", l3_t:"Clasificar con la radio", l3_p:"Un receptor RFM69HCW escucha los canales a 433 MHz. Si vemos un objeto y oímos su canal, está activo. Si lo vemos y no lo oímos en tres vueltas de escucha, es candidato a basura, no basura demostrada. Objetivo: acertar al menos el 90 % de las veces, en pruebas a ciegas en tierra.", l3_s:"≥ 90 %",
+  why_3:"Límites que ya conocemos: en vuelo, la radio no dice qué objeto emite, así que necesitamos una lista previa con el paracaídas y el canal de cada equipo. Si no pasa ningún CanSat cerca, tendremos datos igualmente: pruebas en tierra, edificios conocidos y paracaídas simulados sobre fotos reales. Las cifras son objetivos, aún sin probar.",
   sim_h:"Simulador de descenso", sim_note:"Paracaídas para <b>8–11 m/s</b> · simulado a 9,5 m/s",
   r_alt:"Altitud", r_time:"Tiempo", r_temp:"Temperatura", r_pres:"Presión", r_chart:"Presión registrada",
   hg_k:"02 — El CanSat", hg_h:"Todo un satélite en <em>66 × 115 mm</em>", tab_can:"Kaiper v2", tab_para:"Paracaídas", tab_evo:"Evolución",
@@ -953,6 +954,7 @@ var I18N = {
   title:"Kaiper · Equipo CanSat · ESA CanSat 2027"
  },
  ca:{
+  tag_guts:"Placa, càmeres i piles",
   v4_h:"La llauna nova: cada mil·límetre té el seu perquè", v4_p:"Redissenyada de zero al voltant de la nostra pròpia placa. Escorça negra facetada amb el nom KAIPER calat de banda a banda, que s'il·lumina en blau quan s'encén. A dins, un nucli que subjecta la placa, dues càmeres oposades, la ràdio, el GPS i quatre piles AA.", v4_s1:"de diàmetre (màxim 66)", v4_s2:"d'alçada (màxim 115)", v4_s3:"peces per imprimir en 3D", v4_d1:"65,6", v4_d2:"114,7", v4_s4:"càmeres, davant i darrere", v4_ok:"Disseny 3D llest", v4_wip:"Pendent d'imprimir", v4_note:"El que ens falta: el pes estimat és d'uns 355 g i el màxim és 350 g, així que toca aprimar-la. La resistència està calculada, encara no provada.", v4_3d:"Obre-la en 3D", v4_parts:"Les 14 peces, una a una", pcb_k:"03 — La placa", pcb_h:"La nostra pròpia <em>PCB</em>", pcb_sub:"Adeu als cables solts. La KAIPER EchoSight v1.0 és la placa que hem dissenyat perquè tota l'electrònica visqui en una sola peça, feta a mida de la llauna.", pcb_t:"Un cervell de 50 × 90 mm", pcb_p:"Va dreta al centre de la llauna, cargolada al nucli. Al davant, els mòduls sobre un dibuix del nostre satèl·lit i el seu planeta; al darrere, els connectors amb bloqueig perquè res no es deixi anar en el llançament.", pcb_1:"El cervell. Substitueix l'Arduino Uno: més memòria i menys pes.", pcb_2:"La brúixola: diu cap on miren les càmeres.", pcb_3:"Escolta els altres CanSats a 433 MHz. Només rep.", pcb_4:"Desa totes les dades a bord, passi el que passi amb la ràdio.", pcb_5:"Dos reguladors separats: si fallen les càmeres, la missió primària continua.", pcb_6t:"Connectors", pcb_6:"Per a la ràdio APC220, el GPS, el BME280, les dues càmeres i la tapa.", pcb_lay:"2 capes", pcb_ok:"Disseny acabat", pcb_wip:"Pendent de fabricar",
   skip:"Salta al contingut", nav_mission:"Missió", nav_inside:"El CanSat", nav_log:"Diari", nav_team:"Equip", nav_connect:"Contacte", nav_cta:"Patrocina'ns",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
@@ -965,11 +967,11 @@ var I18N = {
   mis_sub:"Al voltant de la Terra hi ha milers de fragments que ja no serveixen per a res i que amenacen els satèl·lits. Al nostre vol, Kaiper és el satèl·lit de vigilància i els altres 5 CanSats fan de fragments: els volem detectar, identificar i localitzar.",
   mp_label:"Missió primària · obligatòria", mp_title:"Temperatura i pressió, del coet a terra",
   mp_p:"Kaiper mesura la temperatura i la pressió de l'aire durant la caiguda i ho envia per ràdio a la nostra estació de terra cada segon. Tot queda guardat també a la microSD, passi el que passi amb la ràdio.",
-  ms_label:"Missió secundària · <b>EchoSight</b> · detecció de brossa espacial", ms_name_t:"Per què <b>EchoSight</b>?", ms_name_p:"Un dofí troba el que no veu escoltant ecos. Kaiper fa el mateix al seu <b>oceà invisible</b>. <b>Echo</b> són els senyals de ràdio dels altres CanSats, el rastre que deixen quan parlen amb la seva estació de terra. <b>Sight</b> és el que veu la nostra càmera. Un sol sentit no n'hi ha prou: la ràdio diu <i>qui</i> és i la foto diu <i>on</i> és. La nostra pregunta científica és si amb els dos sentits identifiquem més fragments que només amb fotos. És el mateix que li passa a un satèl·lit de vigilància real: amb un sol sensor se li escapen objectes.",
-  l1_q:"Qui hi ha aquí dalt?", l1_t:"Detectar amb fotos i ràdio", l1_p:"Una càmera ESP32-CAM fa una foto per segon i la desa a la seva pròpia microSD. Alhora, un receptor CC1101 (433 MHz) escolta per torns els canals dels altres equips i en mesura la intensitat. Un CanSat compta com a detectat si surt en una foto o si rebem el seu senyal.", l1_s:"Dos sentits",
-  l2_q:"Qui és cadascú?", l2_t:"Identificar cada fragment", l2_p:"Cada equip es reconeix pel seu paracaigudes o pel seu canal de ràdio, i només es compta una vegada. La nostra nota és clara: quants dels 5 identifiquem, comparant només fotos amb fotos més ràdio.", l2_s:"Es pot mesurar",
-  l3_q:"On és?", l3_t:"Localitzar i analitzar a terra", l3_p:"La foto i la IMU BNO055, que té magnetòmetre, ens donen la direcció. La mida del paracaigudes a la imatge ens dona la distància. L'Arduino envia l'hora a la càmera per casar cada foto amb les dades del mateix instant.", l3_s:"Ciència que pot fallar",
-  why_3:"Límits que ja coneixem, calculats i encara sense provar: la càmera només serà útil fins a uns 50–100 m, i fer una volta als 5 canals de ràdio triga uns 6 s. Per això la ràdio serveix per identificar i la foto per mesurar la distància.",
+  ms_label:"Missió secundària · <b>EchoSight</b> · detecció de brossa espacial", ms_name_t:"Per què <b>EchoSight</b>?", ms_name_p:"Un dofí troba el que no veu escoltant ecos. Kaiper fa el mateix al seu <b>oceà invisible</b>. <b>Sight</b> és el que veuen les nostres dues càmeres: <i>on</i> és un objecte. <b>Echo</b> és la ràdio: si aquest objecte <i>emet</i> o està en silenci. La nostra pregunta científica: pot un satèl·lit petit i barat detectar un objecte, localitzar-lo i saber si està actiu o és candidat a brossa espacial?",
+  l1_q:"Qui hi ha aquí dalt?", l1_t:"Detectar amb dues càmeres", l1_p:"Dues càmeres XIAO ESP32S3 Sense, una davant i l'altra darrere, faran unes 2 fotos per segon. Objectiu: veure almenys el 80 % dels paracaigudes a 50 m, amb un 5 % de falses alarmes com a màxim.", l1_s:"≥ 80 % · 50 m",
+  l2_q:"On és?", l2_t:"Localitzar amb la foto", l2_p:"La posició dins la foto i la brúixola BNO055 donen la direcció. La mida del paracaigudes dona la distància. Objectiu: un error medià de distància del 20 % o menys, fins a 50 m.", l2_s:"≤ 20 % · 50 m",
+  l3_q:"Actiu o brossa?", l3_t:"Classificar amb la ràdio", l3_p:"Un receptor RFM69HCW escolta els canals a 433 MHz. Si veiem un objecte i sentim el seu canal, està actiu. Si el veiem i no el sentim en tres voltes d'escolta, és candidat a brossa, no brossa demostrada. Objectiu: encertar almenys el 90 % de les vegades, en proves a cegues a terra.", l3_s:"≥ 90 %",
+  why_3:"Límits que ja coneixem: en vol, la ràdio no diu quin objecte emet, així que ens cal una llista prèvia amb el paracaigudes i el canal de cada equip. Si no passa cap CanSat a prop, tindrem dades igualment: proves a terra, edificis coneguts i paracaigudes simulats sobre fotos reals. Les xifres són objectius, encara sense provar.",
   sim_h:"Simulador de descens", sim_note:"Paracaigudes per a <b>8–11 m/s</b> · simulat a 9,5 m/s",
   r_alt:"Altitud", r_time:"Temps", r_temp:"Temperatura", r_pres:"Pressió", r_chart:"Pressió registrada",
   hg_k:"02 — El CanSat", hg_h:"Tot un satèl·lit en <em>66 × 115 mm</em>", tab_can:"Kaiper v2", tab_para:"Paracaigudes", tab_evo:"Evolució",
@@ -996,6 +998,7 @@ var I18N = {
   title:"Kaiper · Equip CanSat · ESA CanSat 2027"
  },
  en:{
+  tag_guts:"Board, cameras and cells",
   v4_h:"The new can: every millimetre has a reason", v4_p:"Redesigned from scratch around our own circuit board. A faceted black shell with the KAIPER name cut right through both sides, glowing blue at power-on. Inside, a core holds the board, two opposite cameras, the radio, the GPS and four AA cells.", v4_s1:"diameter (66 max)", v4_s2:"height (115 max)", v4_s3:"parts to 3D-print", v4_d1:"65.6", v4_d2:"114.7", v4_s4:"cameras, front and back", v4_ok:"3D design ready", v4_wip:"Not printed yet", v4_note:"Still to do: the estimated mass is about 355 g and the limit is 350 g, so it has to slim down. Strength is calculated, not yet tested.", v4_3d:"Open it in 3D", v4_parts:"All 14 parts, one by one", pcb_k:"03 — The board", pcb_h:"Our very own <em>PCB</em>", pcb_sub:"Goodbye, loose wires. KAIPER EchoSight v1.0 is the board we designed so all the electronics live on a single piece, made to fit the can.", pcb_t:"A 50 × 90 mm brain", pcb_p:"It stands upright in the middle of the can, screwed to the core. On the front, the modules sit over artwork of our satellite and its planet; on the back, locking connectors so nothing comes loose at launch.", pcb_1:"The brain. It replaces the Arduino Uno: more memory, less weight.", pcb_2:"The compass: tells us where the cameras are pointing.", pcb_3:"Listens to the other CanSats at 433 MHz. Receive only.", pcb_4:"Saves all the data on board, whatever happens to the radio.", pcb_5:"Two separate regulators: if the cameras fail, the primary mission carries on.", pcb_6t:"Connectors", pcb_6:"For the APC220 radio, GPS, BME280, both cameras and the lid.", pcb_lay:"2 layers", pcb_ok:"Design finished", pcb_wip:"Not manufactured yet",
   skip:"Skip to content", nav_mission:"Mission", nav_inside:"The CanSat", nav_log:"Log", nav_team:"Team", nav_connect:"Contact", nav_cta:"Sponsor us",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
@@ -1008,11 +1011,11 @@ var I18N = {
   mis_sub:"Thousands of fragments circle the Earth, useless and a threat to working satellites. On our flight, Kaiper is the surveillance satellite and the other 5 CanSats play the debris: we want to detect, identify and locate them.",
   mp_label:"Primary mission · mandatory", mp_title:"Temperature and pressure, from the rocket to the ground",
   mp_p:"Kaiper measures air temperature and pressure as it falls and radios it to our ground station every second. Everything is also saved on the microSD, whatever happens to the radio.",
-  ms_label:"Secondary mission · <b>EchoSight</b> · space debris detection", ms_name_t:"Why <b>EchoSight</b>?", ms_name_p:"A dolphin finds what it cannot see by listening for echoes. Kaiper does the same in its <b>invisible ocean</b>. <b>Echo</b> is the radio signals of the other CanSats, the trace they leave while talking to their ground stations. <b>Sight</b> is what our camera sees. Neither sense is enough alone: radio tells us <i>who</i> it is, the photo tells us <i>where</i> it is. Our scientific question is whether both senses together identify more fragments than photos alone. A real surveillance satellite faces the same problem: with a single sensor, objects slip through.",
-  l1_q:"Who is up there?", l1_t:"Detecting with photos and radio", l1_p:"An ESP32-CAM takes one photo per second and saves it to its own microSD. Meanwhile, a CC1101 receiver (433 MHz) listens to the other teams' channels in turn and measures signal strength. A CanSat counts as detected if it shows up in a photo or if we receive its signal.", l1_s:"Two senses",
-  l2_q:"Which one is which?", l2_t:"Identifying each fragment", l2_p:"Each team is recognised by its parachute or its radio channel, and counted only once. Our score is simple: how many of the 5 we identify, comparing photos alone with photos plus radio.", l2_s:"Measurable",
-  l3_q:"Where is it?", l3_t:"Locating and analysing on the ground", l3_p:"The photo and the BNO055 IMU, which has a magnetometer, give us the direction. The size of the parachute in the image gives us the distance. The Arduino sends the time to the camera so each photo matches the data from the same instant.", l3_s:"Science that can fail",
-  why_3:"Limits we already know, calculated and not yet tested: the camera will only be useful up to about 50–100 m, and one pass over the 5 radio channels takes about 6 s. So radio is for identifying and photos are for measuring distance.",
+  ms_label:"Secondary mission · <b>EchoSight</b> · space debris detection", ms_name_t:"Why <b>EchoSight</b>?", ms_name_p:"A dolphin finds what it cannot see by listening for echoes. Kaiper does the same in its <b>invisible ocean</b>. <b>Sight</b> is what our two cameras see: <i>where</i> an object is. <b>Echo</b> is the radio: whether that object is <i>transmitting</i> or silent. Our scientific question: can a small, cheap satellite detect an object, locate it and tell whether it is active or a space debris candidate?",
+  l1_q:"Who is up there?", l1_t:"Detecting with two cameras", l1_p:"Two XIAO ESP32S3 Sense cameras, one at the front and one at the back, will take about 2 photos per second. Target: see at least 80% of parachutes at 50 m, with no more than 5% false alarms.", l1_s:"≥ 80 % · 50 m",
+  l2_q:"Where is it?", l2_t:"Locating with the photo", l2_p:"The position in the photo and the BNO055 compass give the direction. The size of the parachute gives the distance. Target: a median distance error of 20% or less, up to 50 m.", l2_s:"≤ 20 % · 50 m",
+  l3_q:"Active or debris?", l3_t:"Classifying with radio", l3_p:"An RFM69HCW receiver listens to the channels at 433 MHz. If we see an object and hear its channel, it is active. If we see it and do not hear it in three listening rounds, it is a debris candidate, not proven debris. Target: be right at least 90% of the time, in blind tests on the ground.", l3_s:"≥ 90 %",
+  why_3:"Limits we already know: in flight, radio does not say which object is transmitting, so we need a list beforehand with each team's parachute and channel. If no CanSat comes close we still get data: ground tests, known buildings and simulated parachutes on real photos. The figures are targets, not yet tested.",
   sim_h:"Descent simulator", sim_note:"Parachute built for <b>8–11 m/s</b> · simulated at 9.5 m/s",
   r_alt:"Altitude", r_time:"Time", r_temp:"Temperature", r_pres:"Pressure", r_chart:"Pressure log",
   hg_k:"02 — The CanSat", hg_h:"A whole satellite in <em>66 × 115 mm</em>", tab_can:"Kaiper v2", tab_para:"Parachute", tab_evo:"Evolution",
@@ -1039,6 +1042,7 @@ var I18N = {
   title:"Kaiper · CanSat Team · ESA CanSat 2027"
  },
  zh:{
+  tag_guts:"电路板、相机和电池",
   v4_h:"全新罐体：每一毫米都有理由", v4_p:"围绕我们自己的电路板从零重新设计。黑色菱面外壳，两侧镂空 KAIPER 字样，开机时亮起蓝光。内部的核心固定着电路板、两台相对的相机、无线电、GPS 和四节 AA 电池。", v4_s1:"直径（上限 66）", v4_s2:"高度（上限 115）", v4_s3:"个待 3D 打印的零件", v4_d1:"65.6", v4_d2:"114.7", v4_s4:"台相机，前后各一台", v4_ok:"3D 设计完成", v4_wip:"尚未打印", v4_note:"待完成：估计重量约 355 克，上限为 350 克，还需要减重。强度只是计算结果，尚未实测。", v4_3d:"打开 3D 模型", v4_parts:"全部 14 个零件", pcb_k:"03 — 电路板", pcb_h:"我们自己的 <em>PCB</em>", pcb_sub:"告别散乱的导线。KAIPER EchoSight v1.0 是我们为罐体量身设计的电路板，把所有电子元件集中在一块板上。", pcb_t:"50 × 90 毫米的大脑", pcb_p:"它竖立在罐体中央，用螺丝固定在核心上。正面是各个模块，背景是我们的卫星和行星图案；背面是带锁扣的连接器，发射时不会松脱。", pcb_1:"大脑。取代 Arduino Uno：内存更大，重量更轻。", pcb_2:"罗盘：告诉我们相机朝向哪里。", pcb_3:"在 433 MHz 监听其他 CanSat，只接收。", pcb_4:"无论无线电是否正常，都在板上保存全部数据。", pcb_5:"两个独立稳压器：即使相机故障，主要任务仍继续。", pcb_6t:"连接器", pcb_6:"连接 APC220 无线电、GPS、BME280、两台相机和顶盖。", pcb_lay:"双层", pcb_ok:"设计完成", pcb_wip:"尚未制造",
   skip:"跳到正文", nav_mission:"任务", nav_inside:"卫星", nav_log:"日志", nav_team:"团队", nav_connect:"联系", nav_cta:"赞助我们",
   hero_eyebrow:"ESA CanSat 2027 · Escola Vedruna Tona",
@@ -1051,11 +1055,11 @@ var I18N = {
   mis_sub:"地球周围有成千上万的碎片，它们毫无用处，还威胁着正在工作的卫星。在我们的飞行中，Kaiper 是监视卫星，另外 5 颗 CanSat 扮演碎片：我们要发现、识别并定位它们。",
   mp_label:"主要任务 · 必选", mp_title:"从火箭到地面的温度与气压",
   mp_p:"Kaiper 在下落时测量空气的温度和气压，并每秒通过无线电发送到我们的地面站。无论无线电是否正常，所有数据也都保存在 microSD 卡里。",
-  ms_label:"次要任务 · <b>EchoSight</b> · 太空垃圾探测", ms_name_t:"为什么叫 <b>EchoSight</b>？", ms_name_p:"海豚靠倾听回声找到看不见的东西。Kaiper 在它的<b>看不见的海洋</b>里做同样的事。<b>Echo</b>（回声）是其他 CanSat 的无线电信号，是它们与地面站通信时留下的痕迹。<b>Sight</b>（视觉）是我们的相机看到的画面。单靠一种感官不够：无线电告诉我们它是<i>谁</i>，照片告诉我们它在<i>哪里</i>。我们的科学问题是：两种感官结合，是否比仅用照片识别出更多碎片？真实的监视卫星也面临同样的问题：只用一个传感器，就会漏掉目标。",
-  l1_q:"天上有谁？", l1_t:"用照片和无线电发现目标", l1_p:"ESP32-CAM 相机每秒拍一张照片，保存到它自己的 microSD 卡。同时，CC1101 接收器（433 MHz）轮流监听其他队伍的频道并测量信号强度。只要某颗 CanSat 出现在照片里，或我们收到它的信号，就算发现。", l1_s:"两种感官",
-  l2_q:"谁是谁？", l2_t:"识别每一个碎片", l2_p:"每支队伍通过降落伞或无线电频道来辨认，且只计一次。评分很简单：5 个里我们识别出几个，并比较“仅照片”与“照片加无线电”。", l2_s:"可以量化",
-  l3_q:"它在哪里？", l3_t:"定位并在地面分析", l3_p:"照片加上带磁力计的 BNO055 惯性传感器给出方向。降落伞在图像中的大小给出距离。Arduino 把时间发给相机，让每张照片与同一时刻的数据对应。", l3_s:"可能失败的科学",
-  why_3:"我们已知的局限（仅为计算，尚未实测）：相机大约只在 50–100 米内有效，轮询一遍 5 个无线电频道约需 6 秒。因此无线电用于识别，照片用于测距。",
+  ms_label:"次要任务 · <b>EchoSight</b> · 太空垃圾探测", ms_name_t:"为什么叫 <b>EchoSight</b>？", ms_name_p:"海豚靠倾听回声找到看不见的东西。Kaiper 在它的<b>看不见的海洋</b>里做同样的事。<b>Sight</b>（视觉）是我们两台相机看到的画面：物体在<i>哪里</i>。<b>Echo</b>（回声）是无线电：这个物体是在<i>发射信号</i>，还是沉默。我们的科学问题是：一颗小而便宜的卫星，能否发现并定位一个物体，并判断它仍在工作，还是可能的太空垃圾？",
+  l1_q:"天上有谁？", l1_t:"用两台相机发现目标", l1_p:"两台 XIAO ESP32S3 Sense 相机，一前一后，每秒约拍 2 张照片。目标：在 50 米处至少看到 80% 的降落伞，误报不超过 5%。", l1_s:"≥ 80 % · 50 m",
+  l2_q:"它在哪里？", l2_t:"用照片定位", l2_p:"照片中的位置和 BNO055 罗盘给出方向，降落伞的大小给出距离。目标：50 米以内，距离误差中位数不超过 20%。", l2_s:"≤ 20 % · 50 m",
+  l3_q:"在工作还是垃圾？", l3_t:"用无线电分类", l3_p:"RFM69HCW 接收器监听 433 MHz 的频道。看到物体并听到它的频道，说明它在工作。看到它但三轮监听都没有听到，它就是太空垃圾候选，而不是已证实的垃圾。目标：在地面盲测中至少 90% 判断正确。", l3_s:"≥ 90 %",
+  why_3:"我们已知的局限：飞行中，无线电无法说明是哪个物体在发射，因此需要事先列出每支队伍的降落伞和频道。即使没有 CanSat 靠近，我们仍有数据：地面测试、已知建筑，以及在真实照片上加入的模拟降落伞。这些数字是目标，尚未实测。",
   sim_h:"下降模拟器", sim_note:"降落伞设计速度 <b>8–11 米/秒</b> · 模拟速度 9.5 米/秒",
   r_alt:"高度", r_time:"时间", r_temp:"温度", r_pres:"气压", r_chart:"气压记录",
   hg_k:"02 — 卫星", hg_h:"<em>66 × 115 毫米</em>里的一整颗卫星", tab_can:"Kaiper v2", tab_para:"降落伞", tab_evo:"演变",
@@ -1133,7 +1137,7 @@ var EVO = [
   p:L("Cilindro con ventilación, tapas naranjas y anillo verde. Sirvió para validar medidas reales en la impresora.","Cilindre amb ventilació, tapes taronja i anell verd. Va servir per validar mides reals a la impressora.","A vented cylinder with orange caps and a green ring. It let us check real tolerances on the printer.","带通风孔的圆柱，橙色端盖和绿色底环。用来验证打印机上的实际尺寸。")},
  {v:"v2 · 04 NOV", img:"images/cut/v2-closed.webp", alt:"images/cut/v2-cutaway.webp",
   t:L("Kaiper Core · tres piezas","Kaiper Core · tres peces","Kaiper Core · three parts","Kaiper Core · 三个部件"),
-  p:L("Corteza facetada, núcleo azul con panel perforado y bandeja naranja. Es el modelo 3D de la portada.","Escorça facetada, nucli blau amb panell perforat i safata taronja. És el model 3D de la portada.","Faceted shell, blue core with a perforated panel and an orange sled. It's the 3D model on the home screen.","菱面外壳、带打孔板的蓝色核心和橙色托盘。就是首页的 3D 模型。")},
+  p:L("Corteza facetada, núcleo azul con panel perforado y bandeja naranja.","Escorça facetada, nucli blau amb panell perforat i safata taronja.","Faceted shell, blue core with a perforated panel and an orange sled.","菱面外壳、带打孔板的蓝色核心和橙色托盘。")},
  {v:"v3 · 10 NOV", img:"images/cut/v3-closed.webp", alt:"images/cut/v3-exploded.webp",
   t:L("Kaiper v2 · todo encaja","Kaiper v2 · tot encaixa","Kaiper v2 · everything fits","Kaiper v2 · 完美契合"),
   p:L("Diseñada alrededor del kit real: portapilas de 9 V, bandeja de sensores y tapa grabada «ESA CanSat 2027».","Dissenyada al voltant del kit real: portapiles de 9 V, safata de sensors i tapa gravada «ESA CanSat 2027».","Designed around the real kit: 9 V battery holder, sensor tray and a lid engraved “ESA CanSat 2027”.","围绕真实套件设计：9V 电池座、传感器托盘和刻有“ESA CanSat 2027”的顶盖。")},
@@ -1187,7 +1191,7 @@ var LOG = [
   photos:[["images/pcbway/01-hero.jpg"],["images/pcbway/07-first-signal.jpg"]]},
  {date:"2026-11-04", cover:"images/cut/v2-cutaway.webp", cut:true,
   title:L("Kaiper Core: tres piezas, una lata","Kaiper Core: tres peces, una llauna","Kaiper Core: three parts, one can","Kaiper Core：三个部件，一个罐"),
-  text:L("Primera lata pensada como sistema: corteza, núcleo y bandeja. De aquí sale el modelo 3D de la portada.","Primera llauna pensada com a sistema: escorça, nucli i safata. D'aquí surt el model 3D de la portada.","Our first can designed as a system: shell, core and sled. The 3D model on the home screen comes from here.","第一个作为系统设计的罐体：外壳、核心和托盘。首页的 3D 模型就来自这里。"),
+  text:L("Primera lata pensada como sistema: corteza, núcleo y bandeja. De aquí salió el primer modelo 3D de la portada.","Primera llauna pensada com a sistema: escorça, nucli i safata. D'aquí va sortir el primer model 3D de la portada.","Our first can designed as a system: shell, core and sled. The first 3D model on our home page came from here.","第一个作为系统设计的罐体：外壳、核心和托盘。首页的第一个 3D 模型就来自这里。"),
   photos:[["images/cut/v2-closed.webp",1],["images/cut/v2-exploded.webp",1],["images/cut/v2-cutaway.webp",1]]},
  {date:"2026-11-02", cover:"images/photos/serial-monitor.webp",
   title:L("Primera señal: «Hola, soc el CanSat Kaiper!»","Primer senyal: «Hola, soc el CanSat Kaiper!»","First signal: “Hola, soc el CanSat Kaiper!”","第一个信号：“你好，我是 CanSat Kaiper！”"),
@@ -1559,21 +1563,19 @@ const rim = new THREE.DirectionalLight(0x7aa5ff, 2.2); rim.position.set(-2, 1, -
 const pivot = new THREE.Group(); scene.add(pivot);
 const tilt = new THREE.Group(); tilt.rotation.z = -0.22; tilt.rotation.x = 0.18; pivot.add(tilt);
 const parts = {}, base = {};
-const paraGroup = new THREE.Group(); paraGroup.visible = false; paraGroup.position.y = 0.5; tilt.add(paraGroup);
+const paraGroup = new THREE.Group(); paraGroup.visible = false; paraGroup.position.y = 0.66; tilt.add(paraGroup);
 const PARA_SCALE = 1 / 0.115;   /* can is normalised to 1 unit = 115 mm; parachute model is in metres → true scale */
 let explode = 0, explodeT = 0, para = 0, paraT = 0;
 const easeInOut = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
 const easeOutBack = x => { const c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
 
 const loader = new GLTFLoader();
-loader.load('images/kaiper.glb', (g) => {
+loader.load('images/kaiper-v4.glb', (g) => {
   const root = g.scene;
-  const box = new THREE.Box3().setFromObject(root), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
-  const s = 1 / size.y; root.scale.setScalar(s); root.position.set(-c.x * s, -c.y * s, -c.z * s);
-  tilt.add(root);
+  tilt.add(root);   /* exported normalised: can body = 1 unit, centred */
   root.traverse(o => {
-    if(o.isMesh){ o.material.envMapIntensity = 1.1; o.material.roughness = Math.min(Math.max(o.material.roughness ?? .5, .35), .6); o.material.metalness = Math.min(o.material.metalness ?? 0, .15); }
-    if(['shell','core','sled'].includes(o.name)){ parts[o.name] = o; base[o.name] = o.position.clone(); }
+    if(o.isMesh){ o.material.envMapIntensity = 1.1; o.material.roughness = Math.min(Math.max(o.material.roughness ?? .5, .35), .6); o.material.metalness = Math.min(o.material.metalness ?? 0, .7); o.material.emissiveIntensity = 1.6; }
+    if(['shell','core','guts'].includes(o.name)){ parts[o.name] = o; base[o.name] = o.position.clone(); }
   });
   frame();
 }, undefined, fail);
@@ -1597,8 +1599,8 @@ function frame(){
   renderer.setSize(r.width, r.height, false);
   cam.aspect = r.width / r.height;
   const e = easeInOut(para);
-  const span = THREE.MathUtils.lerp(1 + explode * 0.9, 5.4, e);
-  const ty = THREE.MathUtils.lerp(0, 2.05, e);
+  const span = THREE.MathUtils.lerp(1.3 + explode * 1.45, 5.4, e);
+  const ty = THREE.MathUtils.lerp(0.14, 2.05, e);
   const dist = (span * 0.8) / Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
   cam.position.set(0, ty + e * 2.2, dist / Math.min(1, cam.aspect));
   cam.lookAt(0, ty, 0); cam.updateProjectionMatrix();
@@ -1642,8 +1644,8 @@ function loop(now){
   const pE = explode, pP = para;
   explode += (explodeT - explode) * Math.min(1, dt * 5);
   para += (paraT - para) * Math.min(1, dt * 2.6);
-  if(parts.core) parts.core.position.y = base.core.y + explode * 0.42 / worldScale(parts.core);
-  if(parts.sled) parts.sled.position.y = base.sled.y - explode * 0.36 / worldScale(parts.sled);
+  if(parts.core) parts.core.position.y = base.core.y + explode * 0.78 / worldScale(parts.core);
+  if(parts.shell) parts.shell.position.y = base.shell.y - explode * 0.85 / worldScale(parts.shell);
   /* the parachute deploys from the anchor on the lid, at true scale; the assembly straightens and sways */
   paraGroup.visible = para > 0.01;
   paraGroup.scale.setScalar(Math.max(0.001, PARA_SCALE * easeOutBack(Math.min(1, para * 1.05))));
