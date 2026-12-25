@@ -9,34 +9,34 @@
 <style>
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;font:16px/1.45 Saira,system-ui,sans-serif;color:#0b0b12;background:#fff;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) 310px}
-#view{position:relative;overflow:hidden;background:linear-gradient(#b9baff,#f1f1ff);touch-action:none;cursor:grab}
+body{margin:0;font:16px/1.45 Saira,system-ui,sans-serif;color:#080a0d;background:#fff;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) 310px}
+#view{position:relative;overflow:hidden;background:linear-gradient(#b9d1ff,#f1f6ff);touch-action:none;cursor:grab}
 canvas{position:absolute;inset:0;display:block}
 #cap{position:absolute;left:24px;top:18px;width:min(400px,calc(100% - 48px));pointer-events:none}
 h1{font-size:34px;line-height:1.05;margin:0 0 6px}
 #cap p{margin:0;font-size:17px}
 #hud{font-size:46px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
-.tag{position:absolute;left:0;top:0;background:#0b0b12;color:#fff;padding:1px 9px;border-radius:5px;font-weight:500;white-space:nowrap;pointer-events:none}
-aside{padding:18px;overflow:auto;border-left:1px solid #c9c9e6}
+.tag{position:absolute;left:0;top:0;background:#080a0d;color:#fff;padding:1px 9px;border-radius:5px;font-weight:500;white-space:nowrap;pointer-events:none}
+aside{padding:18px;overflow:auto;border-left:1px solid #c9d3e6}
 aside label{display:block;margin-bottom:12px;font-weight:500}
 aside output{float:right;font-weight:700}
-input[type=range]{width:100%;height:32px;margin:0;accent-color:#5050e8;cursor:pointer}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:#2f6ce4;cursor:pointer}
 input[type=number],select{width:100%;height:44px;font:inherit;padding:0 10px;border:1.5px solid #77778f;border-radius:6px;background:#fff;color:inherit}
 input[type=color]{width:100%;height:44px;padding:3px;border:1.5px solid #77778f;border-radius:6px;background:#fff}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#msg{padding:10px 12px;border-radius:6px;background:#0b0b12;color:#fff;margin:0 0 14px}
-#msg.ok{background:#7070ff;color:#0b0b12}
+#msg{padding:10px 12px;border-radius:6px;background:#080a0d;color:#fff;margin:0 0 14px}
+#msg.ok{background:#4483ff;color:#080a0d}
 summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
 summary::before{content:"+";width:22px}details[open] summary::before{content:"–"}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:4px;border-bottom:1px solid #c9c9e6;text-align:right}
-footer{grid-column:1/-1;background:#0b0b12;color:#fff;padding:8px 18px 10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:4px;border-bottom:1px solid #c9d3e6;text-align:right}
+footer{grid-column:1/-1;background:#080a0d;color:#fff;padding:8px 18px 10px}
 #steps{display:flex;gap:4px;overflow-x:auto}
 button{font:inherit;font-weight:500;height:44px;padding:0 13px;border:0;border-radius:6px;background:none;color:#fff;cursor:pointer;white-space:nowrap}
 #steps button{flex:1 0 auto}
-button:hover{background:#2c2c40}
-#steps [aria-current=step],#play{background:#7070ff;color:#0b0b12}
+button:hover{background:#2c3340}
+#steps [aria-current=step],#play{background:#4483ff;color:#080a0d}
 #bar{display:flex;gap:8px;align-items:center;margin-top:6px}#play{min-width:128px}
-:focus-visible{outline:3px solid #7070ff;outline-offset:2px}footer :focus-visible{outline-color:#fff;outline-offset:-3px}
+:focus-visible{outline:3px solid #4483ff;outline-offset:2px}footer :focus-visible{outline-color:#fff;outline-offset:-3px}
 @media(max-width:760px){html,body{height:auto}body{display:block}#view{height:58vh;min-height:360px}aside{border:0}footer{position:sticky;bottom:0;z-index:2}#bar{flex-wrap:wrap;justify-content:space-between}#time{order:-1;flex:1 0 100%}h1{font-size:25px}#cap{left:16px;top:10px}#cap p{font-size:15px}#hud{font-size:30px}}
 </style>
 </head>
@@ -48,7 +48,7 @@ button:hover{background:#2c2c40}
   <label>Altitud del lugar <output id="oa"></output><input id="alt" type="range" min="0" max="2000" step="50" value="600"></label>
   <p id="msg" role="status"></p>
   <label>Número de gajos<select id="n"><option>6</option><option selected>8</option><option>12</option></select></label>
-  <div class="two"><label>Color 1<input id="c1" type="color" value="#7070ff"></label><label>Color 2<input id="c2" type="color" value="#15151f"></label></div>
+  <div class="two"><label>Color 1<input id="c1" type="color" value="#4483ff"></label><label>Color 2<input id="c2" type="color" value="#0f1216"></label></div>
   <details><summary>Medidas para cortar</summary><p id="cutinfo"></p><table id="cuts"></table></details>
   <details><summary>Ya lo he probado de verdad</summary>
     <p>Suéltalo ya abierto, sin viento y sin nadie debajo.</p>

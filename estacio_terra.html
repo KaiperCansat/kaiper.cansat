@@ -9,13 +9,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <style>
-  :root{ --bg:#03040c; --navy:#090c2c; --deep:#0d1033; --ice:#aeb6ff; --ice-soft:#cdd3ff; --foam:#eef0ff; --coral:#7070ff; --mint:#9be08f; --mute:#969dc4; --line:rgba(160,170,255,0.28); --card:rgba(20,24,58,0.62); }
+  :root{ --bg:#020409; --navy:#060f20; --deep:#091325; --ice:#aecaff; --ice-soft:#cddeff; --foam:#eef4ff; --coral:#4483ff; --mint:#9be08f; --mute:#96a6c4; --line:rgba(160,193,255,0.28); --card:rgba(14,24,42,0.62); }
   *{ box-sizing:border-box; margin:0; padding:0; }
   [hidden]{ display:none !important; }
   html{ scroll-behavior:smooth; }
-  body{ background:radial-gradient(900px 520px at 6% -4%,rgba(112,112,255,0.15),transparent 60%),radial-gradient(700px 520px at 100% 32%,rgba(112,112,255,0.12),transparent 60%),var(--bg); background-attachment:fixed; color:var(--foam); font-family:'Manrope','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  body{ background:radial-gradient(900px 520px at 6% -4%,rgba(68,131,255,0.15),transparent 60%),radial-gradient(700px 520px at 100% 32%,rgba(68,131,255,0.12),transparent 60%),var(--bg); background-attachment:fixed; color:var(--foam); font-family:'Manrope','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
   h1,h2,.kv{ font-family:'Unbounded','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif; }
-  .nav{ position:sticky; top:0; z-index:20; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); background:rgba(4,6,12,0.72); border-bottom:1px solid var(--line); }
+  .nav{ position:sticky; top:0; z-index:20; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); background:rgba(3,5,9,0.72); border-bottom:1px solid var(--line); }
   .nav .in{ max-width:1180px; margin:0 auto; padding:0.82rem 5vw; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
   .brand{ display:flex; align-items:center; gap:0.6rem; font-family:'Unbounded',sans-serif; font-weight:700; letter-spacing:0.04em; }
   .brand img{ width:26px; height:26px; object-fit:contain; }
@@ -25,15 +25,15 @@
   .wrap{ max-width:1180px; margin:0 auto; padding:0 5vw 4rem; }
   .hero{ padding:2.6rem 0 1.4rem; }
   .eyebrow{ font:600 0.82rem 'Manrope',sans-serif; letter-spacing:0.06em; text-transform:uppercase; color:var(--ice); }
-  h1{ font-size:clamp(2rem,5.4vw,3.9rem); line-height:1.02; font-weight:700; letter-spacing:-0.02em; margin-top:0.6rem; background:linear-gradient(120deg,#fff 40%,#7070ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:clamp(2rem,5.4vw,3.9rem); line-height:1.02; font-weight:700; letter-spacing:-0.02em; margin-top:0.6rem; background:linear-gradient(120deg,#fff 40%,#4483ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
   .sub{ color:var(--ice-soft); max-width:620px; margin-top:0.8rem; font-size:1.02rem; }
   .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.1rem 1.2rem; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
   .ctrl{ display:flex; flex-wrap:wrap; gap:1rem 2rem; align-items:center; }
   .grp{ display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; }
   .gl{ font:600 0.82rem 'Manrope',sans-serif; letter-spacing:0.04em; text-transform:uppercase; color:var(--mute); margin-right:0.3rem; }
   .btn{ display:inline-flex; align-items:center; gap:0.4rem; background:rgba(255,255,255,0.03); color:var(--foam); border:1px solid var(--line); border-radius:10px; padding:0.55rem 0.95rem; cursor:pointer; font:500 0.88rem 'Manrope',sans-serif; text-decoration:none; transition:border-color .15s, background .15s; }
-  .btn:hover{ border-color:var(--ice); background:rgba(112,112,255,0.08); }
-  .btn.main{ background:var(--coral); border-color:var(--coral); color:#05061a; font-weight:600; }
+  .btn:hover{ border-color:var(--ice); background:rgba(68,131,255,0.08); }
+  .btn.main{ background:var(--coral); border-color:var(--coral); color:#040913; font-weight:600; }
   .btn.ext::after{ content:'↗'; opacity:0.7; }
   .btn.off, .btn[disabled]{ opacity:0.35; pointer-events:none; cursor:not-allowed; }
   .status{ width:100%; display:flex; align-items:center; flex-wrap:wrap; gap:0.55rem; font-size:0.88rem; color:var(--ice-soft); padding-top:0.9rem; border-top:1px solid var(--line); }
@@ -396,7 +396,7 @@ function trackSVG(rows){
   var zs = p.map(function(q){ return q.z; }).filter(function(v){ return v !== null && v !== undefined; });
   var zmin = zs.length ? Math.min.apply(null, zs) : 0, zmax = zs.length ? Math.max.apply(null, zs) : 1;
   function col(z){ var t = (z === null || z === undefined) ? 0 : (z - zmin) / ((zmax - zmin) || 1); return 'rgb('+Math.round(143+112*t)+','+Math.round(217-106*t)+','+Math.round(232-155*t)+')'; }
-  var g = '<rect x="0.5" y="0.5" width="'+(W-1)+'" height="'+(H-1)+'" rx="12" fill="rgba(4,6,12,0.5)" stroke="rgba(143,217,232,0.15)"/>';
+  var g = '<rect x="0.5" y="0.5" width="'+(W-1)+'" height="'+(H-1)+'" rx="12" fill="rgba(3,5,9,0.5)" stroke="rgba(143,217,232,0.15)"/>';
   for(var q = 1; q < 4; q++) g += '<line x1="'+(W*q/4)+'" x2="'+(W*q/4)+'" y1="0" y2="'+H+'" stroke="rgba(143,217,232,0.06)"/><line y1="'+(H*q/4)+'" y2="'+(H*q/4)+'" x1="0" x2="'+W+'" stroke="rgba(143,217,232,0.06)"/>';
   var step = Math.max(1, Math.floor(p.length / 600));
   for(var i = step; i < p.length; i += step){
@@ -404,7 +404,7 @@ function trackSVG(rows){
     g += '<line x1="'+PX(j).toFixed(1)+'" y1="'+PY(j).toFixed(1)+'" x2="'+PX(i).toFixed(1)+'" y2="'+PY(i).toFixed(1)+'" stroke="'+col(p[i].z)+'" stroke-width="3.2" stroke-linecap="round"/>';
   }
   var e = p.length - 1;
-  g += '<circle cx="'+PX(0).toFixed(1)+'" cy="'+PY(0).toFixed(1)+'" r="6" fill="#04060c" stroke="#eef8f8" stroke-width="2"/>';
+  g += '<circle cx="'+PX(0).toFixed(1)+'" cy="'+PY(0).toFixed(1)+'" r="6" fill="#030509" stroke="#eef8f8" stroke-width="2"/>';
   g += '<circle cx="'+PX(e).toFixed(1)+'" cy="'+PY(e).toFixed(1)+'" r="11" fill="rgba(255,111,77,0.25)"/><circle cx="'+PX(e).toFixed(1)+'" cy="'+PY(e).toFixed(1)+'" r="5.5" fill="#ff6f4d"/>';
   g += '<text x="'+(PX(0) + 10).toFixed(1)+'" y="'+(PY(0) - 10).toFixed(1)+'" fill="#eef8f8" font-size="12" '+F+'>'+T('t_start')+'</text>';
   if(e > 0) g += '<text x="'+(PX(e) + 12).toFixed(1)+'" y="'+(PY(e) + 4).toFixed(1)+'" fill="#ff6f4d" font-size="12" font-weight="600" '+F+'>'+T('t_now')+'</text>';
@@ -441,7 +441,7 @@ function updateMap(fix){
     MAP.layerSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, attribution:'Tiles © Esri'});
     MAP.layerRoad = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'});
     MAP.line = L.polyline([], {color:'#8fd9e8', weight:4, opacity:0.95}).addTo(MAP);
-    MAP.start = L.circleMarker(cur, {radius:6, color:'#eef8f8', weight:2, fillColor:'#04060c', fillOpacity:1}).addTo(MAP);
+    MAP.start = L.circleMarker(cur, {radius:6, color:'#eef8f8', weight:2, fillColor:'#030509', fillOpacity:1}).addTo(MAP);
     MAP.cur = L.circleMarker(cur, {radius:8, color:'#ffffff', weight:2, fillColor:'#ff6f4d', fillOpacity:1}).addTo(MAP);
     MAP.on('dragstart', function(){ S.follow = false; syncFollow(); });
     applyMapType();
